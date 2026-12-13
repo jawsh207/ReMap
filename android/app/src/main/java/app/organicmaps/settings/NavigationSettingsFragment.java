@@ -1,5 +1,4 @@
 package app.organicmaps.settings;
-import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
 import androidx.annotation.Keep;
@@ -14,7 +13,6 @@ import app.organicmaps.sdk.routing.RoutingController;
 import app.organicmaps.sdk.routing.RoutingOptions;
 import app.organicmaps.sdk.settings.UnitLocale;
 import app.organicmaps.sdk.util.Config;
-import app.organicmaps.util.Utils;
 
 @Keep
 public class NavigationSettingsFragment extends BaseXmlSettingsFragment
@@ -33,7 +31,6 @@ public class NavigationSettingsFragment extends BaseXmlSettingsFragment
     initMeasureUnitsPrefsCallbacks();
     initPerspectivePrefsCallbacks();
     initAutoZoomPrefsCallbacks();
-    initAndroidAutoSupportPrefsCallback();
     initAutoRerouteCallback();
   }
 
@@ -56,11 +53,6 @@ public class NavigationSettingsFragment extends BaseXmlSettingsFragment
     {
       getSettingsActivity().stackFragment(VoiceInstructionsSettingsFragment.class,
                                           getString(R.string.pref_tts_enable_title), null);
-    }
-    else if (key.equals(getString(R.string.pref_android_auto_support)))
-    {
-      if (!Utils.isAndroidAutoSupported(requireContext()))
-        Utils.openUrl(requireContext(), "https://www.comaps.app/support/how-to-use-android-auto/");
     }
     return super.onPreferenceTreeClick(preference);
   }
@@ -123,20 +115,5 @@ public class NavigationSettingsFragment extends BaseXmlSettingsFragment
       Framework.nativeSetAutoZoomEnabled((boolean) newValue);
       return true;
     });
-  }
-
-  private void initAndroidAutoSupportPrefsCallback()
-  {
-    Preference aASupportPref = getPreference(getString(R.string.pref_android_auto_support));
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
-    {
-      boolean androidAutoState = Utils.isAndroidAutoSupported(requireContext());
-      aASupportPref.setSummary(androidAutoState ? R.string.pref_aa_support_summary_yes : R.string.pref_aa_support_summary_no);
-      aASupportPref.setIcon(androidAutoState ? R.drawable.ic_car_enabled : R.drawable.ic_car_disabled);
-    }
-    else
-    {
-      aASupportPref.setVisible(false);
-    }
   }
 }

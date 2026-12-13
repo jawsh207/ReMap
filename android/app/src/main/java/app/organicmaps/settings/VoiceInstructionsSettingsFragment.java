@@ -53,9 +53,6 @@ public class VoiceInstructionsSettingsFragment extends BaseXmlSettingsFragment
   private ListPreference mPrefLanguages;
   @NonNull
   @SuppressWarnings("NotNullFieldNotInitialized")
-  private Preference mTtsLangInfo;
-  @NonNull
-  @SuppressWarnings("NotNullFieldNotInitialized")
   private Preference mTtsVoiceTest;
 
   private List<String> mTtsTestStringArray;
@@ -83,12 +80,10 @@ public class VoiceInstructionsSettingsFragment extends BaseXmlSettingsFragment
       mTtsPrefLanguages.setVisible(false);
       mTtsPrefStreetNames.setVisible(false);
       mTtsVolume.setVisible(false);
-      mTtsLangInfo.setSummary(R.string.prefs_languages_information_off);
       mTtsVoiceTest.setVisible(false);
       return true;
     }
 
-    mTtsLangInfo.setSummary(R.string.prefs_languages_information);
     mTtsPrefLanguages.setVisible(true);
     mTtsPrefStreetNames.setVisible(true);
     mTtsVolume.setVisible(true);
@@ -144,7 +139,6 @@ public class VoiceInstructionsSettingsFragment extends BaseXmlSettingsFragment
     mTtsPrefEnabled = getPreference(getString(R.string.pref_tts_enabled));
     mTtsPrefLanguages = getPreference(getString(R.string.pref_tts_language));
     mTtsPrefStreetNames = findPreference(getString(R.string.pref_tts_street_names));
-    mTtsLangInfo = getPreference(getString(R.string.pref_tts_info));
 
     Preference mTtsOpenSystemSettings = getPreference(getString(R.string.pref_tts_open_system_settings));
     mTtsOpenSystemSettings.setOnPreferenceClickListener(pref -> {
@@ -246,14 +240,12 @@ public class VoiceInstructionsSettingsFragment extends BaseXmlSettingsFragment
       mTtsPrefLanguages.setSummary(null);
       mTtsVolume.setVisible(false);
       mTtsVoiceTest.setVisible(false);
-      mTtsLangInfo.setSummary(R.string.prefs_languages_information_off);
 
       enableListeners(true);
       return;
     }
 
     final boolean enabled = TtsPlayer.isEnabled();
-    mTtsLangInfo.setSummary(enabled ? R.string.prefs_languages_information : R.string.prefs_languages_information_off);
 
     final CharSequence[] entries = new CharSequence[languages.size()];
     final CharSequence[] values = new CharSequence[languages.size()];

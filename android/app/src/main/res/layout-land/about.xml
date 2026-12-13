@@ -157,26 +157,12 @@
           app:layout_constraintTop_toTopOf="parent" />
       </androidx.constraintlayout.widget.ConstraintLayout>
 
-      <androidx.constraintlayout.widget.ConstraintLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_margin="@dimen/margin_half"
-        android:orientation="horizontal">
-        <com.google.android.material.button.MaterialButton
-          android:id="@+id/report"
-          style="@style/MwmWidget.M3.Button.Secondary"
-          android:layout_width="0dp"
-          android:layout_height="wrap_content"
-          android:text="@string/report_a_bug"
-          android:textAlignment="center"
-          android:layout_marginEnd="@dimen/margin_base_plus"
-          app:layout_constraintBottom_toBottomOf="parent"
-          app:layout_constraintEnd_toEndOf="parent"
-          app:layout_constraintHorizontal_bias="0.5"
-          app:layout_constraintStart_toStartOf="parent"
-          app:layout_constraintTop_toTopOf="parent"
-          app:layout_constraintVertical_bias="0.5" />
-      </androidx.constraintlayout.widget.ConstraintLayout>
+      <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/report"
+        android:textAlignment="viewStart"
+        style="@style/MwmWidget.TextView.Item"
+        android:text="@string/report_a_bug"
+        app:drawableStartCompat="@drawable/ic_report_a_bug" />
 
       <com.google.android.material.textview.MaterialTextView
         android:id="@+id/faq"

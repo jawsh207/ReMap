@@ -9,13 +9,11 @@
     android:widgetLayout="@layout/preference_switch"
     app:icon="@drawable/ic_search_recent_st"
     app:singleLineTitle="false" />
-  <SwitchPreferenceCompat
-    android:defaultValue="true"
-    android:key="@string/pref_play_services"
-    android:summary="@string/pref_use_google_play"
-    android:title="@string/google_play_services"
-    android:widgetLayout="@layout/preference_switch"
-    app:icon="@drawable/ic_wifi_find"
+  <Preference
+    android:key="@string/pref_privacy_policy"
+    android:title="@string/privacy_policy"
+    app:fragment="app.organicmaps.help.PrivacyPolicyFragment"
+    app:icon="@drawable/ic_privacy"
     app:singleLineTitle="false" />
 
 </androidx.preference.PreferenceScreen>

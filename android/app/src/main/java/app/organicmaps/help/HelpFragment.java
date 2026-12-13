@@ -1,6 +1,5 @@
 package app.organicmaps.help;
 
-import android.content.res.Configuration;
 import android.os.Bundle;
 import android.text.util.Linkify;
 import android.view.LayoutInflater;
@@ -45,8 +44,6 @@ public class HelpFragment extends BaseMwmFragment implements View.OnClickListene
       version += " " + BuildConfig.GIT_HASH;
     ((MaterialTextView) root.findViewById(R.id.version)).setText(version);
 
-    final boolean isLandscape = getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE;
-
     final String dataVersion = DateUtils.getShortDateFormatter().format(Framework.getDataVersion());
     final MaterialTextView osmPresentationView = root.findViewById(R.id.osm_presentation);
     if (osmPresentationView != null)
@@ -58,7 +55,7 @@ public class HelpFragment extends BaseMwmFragment implements View.OnClickListene
     setupItem(R.id.faq, true, root);
     setupItem(R.id.web, true, root);
     setupItem(R.id.openstreetmap, true, root);
-    setupItem(R.id.report, isLandscape, root);
+    setupItem(R.id.report, true, root);
     setupItem(R.id.copyright, false, root);
 
     if (BuildConfig.REVIEW_URL.isEmpty())
@@ -67,7 +64,8 @@ public class HelpFragment extends BaseMwmFragment implements View.OnClickListene
       setupItem(R.id.rate, true, root);
 
     root.findViewById(R.id.privacy_policy)
-        .setOnClickListener(v -> Utils.openUrl(requireActivity(), getString(R.string.app_site_url)));
+        .setOnClickListener(v -> ((HelpActivity) requireActivity())
+                                    .stackFragment(PrivacyPolicyFragment.class, getString(R.string.privacy_policy), null));
 
     shareLauncher = SharingUtils.RegisterLauncher(this);
 

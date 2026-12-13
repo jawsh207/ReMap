@@ -1,7 +1,5 @@
 package app.organicmaps.sdk.settings;
 
-import java.util.Locale;
-
 public class UnitLocale
 {
   // This constants should be equal with platform/settings.hpp
@@ -11,14 +9,8 @@ public class UnitLocale
 
   private static int getDefaultUnits()
   {
-    final String code = Locale.getDefault().getCountry();
-    // USA, UK, Liberia, Burma
-    String[] arr = {"US", "GB", "LR", "MM"};
-    for (String s : arr)
-      if (s.equalsIgnoreCase(code))
-        return UNITS_FOOT;
-
-    return UNITS_METRIC;
+    // ReMap uses miles by default, whatever the device locale is.
+    return UNITS_FOOT;
   }
 
   private static native int getCurrentUnits();

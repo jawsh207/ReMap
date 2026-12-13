@@ -216,12 +216,8 @@ public final class Config
 
   public static boolean useGoogleServices()
   {
-    return getBool(KEY_PREF_USE_GS, false);
-  }
-
-  public static void setUseGoogleService(boolean use)
-  {
-    setBool(KEY_PREF_USE_GS, use);
+    // ReMap is meant to work without Google services, so this stays off for good.
+    return false;
   }
 
   public static boolean isRoutingDisclaimerAccepted()

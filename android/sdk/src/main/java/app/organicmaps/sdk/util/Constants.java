@@ -27,6 +27,7 @@ public final class Constants
     public static final String CODE_REPO = "https://github.com/jawsh207/ReMap";
 
     public static final String COPYRIGHT = "file:///android_asset/copyright.html";
+    public static final String PRIVACY = "file:///android_asset/privacy.html";
     public static final String FAQ = "file:///android_asset/faq.html";
     public static final String OPENING_HOURS_MANUAL = "file:///android_asset/opening_hours_how_to_edit.html";
 
