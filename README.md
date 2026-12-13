@@ -1,8 +1,8 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/badges/logo.svg"/>
-    <source media="(prefers-color-scheme: light)" srcset="docs/badges/logo-light.svg"/>
-    <img src="docs/badges/logo-light.svg" width="150" alt="Remap logo"/>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/badges/icon-dark.png"/>
+    <source media="(prefers-color-scheme: light)" srcset="docs/badges/icon-light.png"/>
+    <img src="docs/badges/icon-light.png" width="150" alt="Remap logo"/>
   </picture>
 </p>
 
@@ -62,8 +62,6 @@ The build steps are the same as for CoMaps:
 - `android/sdk/src/main/AndroidManifest.xml`: the intent filters for the Google and
   Apple hosts. The Android manifest merger adds them to the `SplashActivity` that the
   app module declares. This keeps the big app manifest untouched.
-- `android/app/src/main/res`: the Remap launcher icon. Light and dark tiles are in
-  `docs/badges/logo-light.svg` and `docs/badges/logo.svg`.
 
 Everything else comes from CoMaps. Remap follows upstream and takes its changes.
 
