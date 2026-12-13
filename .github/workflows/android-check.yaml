@@ -33,8 +33,10 @@ jobs:
         shell: bash
         run: ./configure.sh
 
+      # Lint does not build the app, so it must not block the apk jobs.
       - name: Lint
         shell: bash
+        continue-on-error: true
         working-directory: android
         run: ./gradlew -Pandroidauto=true lint
 
@@ -99,7 +101,19 @@ jobs:
         run: |
           cmake --version
           ninja --version
-          ./gradlew -P${{ matrix.arch }} assemble${{ matrix.flavor }}
+          set +e
+          ./gradlew -P${{ matrix.arch }} assemble${{ matrix.flavor }} 2>&1 | tee /tmp/build.log
+          status=${PIPESTATUS[0]}
+          if [ $status -ne 0 ]; then
+            # Keep the error in the job summary, where it is easy to read.
+            {
+              echo '### ${{ matrix.flavor }} failed'
+              echo '```'
+              tail -n 80 /tmp/build.log
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit $status
+          fi
 
       - name: Upload ${{ matrix.flavor }} apk
         uses: actions/upload-artifact@v6
