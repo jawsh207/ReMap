@@ -52,6 +52,20 @@ private:
   boost::regex m_regex;
 };
 
+// Google Maps place links keep the exact place point in the `data=` blob:
+//   /maps/place/Eiffel+Tower/@48.85,2.29,17z/data=...!3d48.8583701!4d2.2944813
+class GoogleMapsParser
+{
+public:
+  GoogleMapsParser();
+  bool Parse(url::Url const & url, GeoURLInfo & info) const;
+
+private:
+  boost::regex m_dataRe;
+  boost::regex m_placeRe;
+  boost::regex m_viewZoomRe;
+};
+
 class LatLonParser
 {
 public:
@@ -102,6 +116,7 @@ private:
   GeoParser m_geoParser;
   DoubleGISParser m_dgParser;
   OpenStreetMapParser m_osmParser;
+  GoogleMapsParser m_googleParser;
   LatLonParser m_llParser;
 };
 
