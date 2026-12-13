@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Adaptive icon foreground.
+
+  The icon art comes from docs/badges/icon-dark.png. The launcher draws the
+  108dp layer, and its mask keeps the middle 72dp. An 18dp inset on each side
+  puts the bitmap in that 72dp box, so the mask fits the tile.
+-->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@mipmap/ic_launcher_foreground"
+    android:insetLeft="18dp"
+    android:insetTop="18dp"
+    android:insetRight="18dp"
+    android:insetBottom="18dp"/>
