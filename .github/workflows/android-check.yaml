@@ -126,7 +126,7 @@ jobs:
       - name: Check the native library is in the apk
         shell: bash
         run: |
-          apk=$(find android/app/build/outputs/apk -name 'CoMaps-*.apk' | head -n 1)
+          apk=$(find android/app/build/outputs/apk -name 'ReMap-*.apk' | head -n 1)
           echo "Checking $apk"
           unzip -l "$apk" | grep -q "lib/${{ matrix.abi }}/liborganicmaps.so"
           echo "liborganicmaps.so is present for ${{ matrix.abi }}"
@@ -135,5 +135,5 @@ jobs:
         uses: actions/upload-artifact@v6
         with:
           name: android-${{ matrix.flavor }}
-          path: android/app/build/outputs/apk/**/CoMaps-*.apk
+          path: android/app/build/outputs/apk/**/ReMap-*.apk
           if-no-files-found: error
