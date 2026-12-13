@@ -143,7 +143,7 @@
     <string name="description">Напомене</string>
     <!-- Email Subject when sharing bookmark list -->
     <string name="share_bookmarks_email_subject">ReMap маркери</string>
-    <string name="share_bookmarks_email_body">Здраво! \n \nУ прилогу су моји маркери; молим те да их отвориш у ReMap-у. Ако га немаш већ инсталираног, можеш да га преузмеш одавде: https://www.comaps.app/download/ \n \nУживај у путовању са ReMap-ом!</string>
+    <string name="share_bookmarks_email_body">Здраво! \n \nУ прилогу су моји маркери; молим те да их отвориш у ReMap-у. Ако га немаш већ инсталираног, можеш да га преузмеш одавде: https://github.com/jawsh207/ReMap \n \nУживај у путовању са ReMap-ом!</string>
     <!-- message title of loading file -->
     <string name="load_kmz_title">Учитавање маркера</string>
     <!-- Kmz file successful loading -->
@@ -162,8 +162,8 @@
     <string name="cant_change_this_setting">Извините, подешавање локације за чување мапа је тренутно онемогућено</string>
     <!-- Alert message that downloading is in progress. -->
     <string name="downloading_is_active">Преузимање мапа је у току</string>
-    <!-- Share my position using SMS, %1$@ contains om:// and %2$@ https://comaps.app link WITHOUT NAME. @NOTE non-ascii symbols in the link will result in max 70 characters SMS instead of 140. -->
-    <string name="my_position_share_sms">Види моју тренутну локацију у ReMap-у! %1$s или %2$s Још не користиш offline мапе? Преузми их овде: https://www.comaps.app/download/</string>
+    <!-- Share my position using SMS, %1$@ contains om:// and %2$@ https://github.com/jawsh207/ReMap link WITHOUT NAME. @NOTE non-ascii symbols in the link will result in max 70 characters SMS instead of 140. -->
+    <string name="my_position_share_sms">Види моју тренутну локацију у ReMap-у! %1$s или %2$s Још не користиш offline мапе? Преузми их овде: https://github.com/jawsh207/ReMap</string>
     <!-- Subject for emailed position -->
     <string name="my_position_share_email_subject">Хеј, види моју тренутну локацију на ReMap мапи!</string>
     <!-- Share button text which opens menu with more buttons, like Message, EMail, Facebook etc. -->
@@ -474,7 +474,7 @@
     <!-- To indicate the operator of ATMs, bicycle rentals, electric vehicle charging stations... -->
     <string name="operator">Оператор: %s</string>
     <string name="editor_category_unsuitable_title">Не можете да пронађете одговарајућу категорију?</string>
-    <string name="editor_category_unsuitable_text">ReMap омогућава додавање једноставних категорија за тачке на мапи, што искључује градове, путеве, језера, тлоцрте зграда, итд. Молимо Вас да такве категорије додате директно на <a href="https://www.openstreetmap.org">OpenStreetMap.org</a>. Прочитајте наше <a href="https://www.comaps.app/support/advanced-map-editing/">упутство</a> за детаљне инструкције, корак по корак.</string>
+    <string name="editor_category_unsuitable_text">ReMap омогућава додавање једноставних категорија за тачке на мапи, што искључује градове, путеве, језера, тлоцрте зграда, итд. Молимо Вас да такве категорије додате директно на <a href="https://www.openstreetmap.org">OpenStreetMap.org</a>. Прочитајте наше <a href="https://github.com/jawsh207/ReMap">упутство</a> за детаљне инструкције, корак по корак.</string>
     <string name="downloader_no_downloaded_maps_title">Нисте преузели ни једну мапу</string>
     <string name="downloader_no_downloaded_maps_message">Преузмите мапе да бисте претраживали и користили навигацију без интернета</string>
     <string name="current_location_unknown_error_title">Тренутна локација није позната</string>
@@ -546,7 +546,7 @@
     <string name="placepage_remove_stop">Уклони међуодредиште</string>
     <string name="placepage_add_stop">Међуодредиште</string>
     <string name="dialog_error_storage_title">Проблем са приступом меморији</string>
-    <string name="dialog_error_storage_message">Екстерна меморија није доступна. SD картица је можда уклоњена, оштећена, или је фајл систем само за читање. Молим Вас, проверите Вашу SD картицу или нас контактирајте на support@comaps.app</string>
+    <string name="dialog_error_storage_message">Екстерна меморија није доступна. SD картица је можда уклоњена, оштећена, или је фајл систем само за читање. Молим Вас, проверите Вашу SD картицу или нас контактирајте на https://github.com/jawsh207/ReMap/issues</string>
     <string name="setting_emulate_bad_storage">Симулирај неисправну меморију</string>
     <string name="error_enter_correct_name">Молим Вас да унесете исправан назив</string>
     <string name="bookmark_lists">Листе маркера</string>
@@ -802,8 +802,8 @@
     <string name="limited_accuracy">Ограничена тачност</string>
     <string name="editor_focus_map_on_location">Превуците мапу да поставите крст на локацију места или посла.</string>
     <string name="precise_location_is_disabled_long_text">Да би се осигурала тачна навигација омогућите прецизну локацију у подешавањима</string>
-    <string name="translated_om_site_url">https://comaps.app/</string>
-    <string name="tts_info_link">https://www.comaps.app/support/tts-configuration-guide-for-android/</string>
+    <string name="translated_om_site_url">https://github.com/jawsh207/ReMap</string>
+    <string name="tts_info_link">https://github.com/jawsh207/ReMap</string>
     <string name="editor_osm_history">Ваша историја уређивања</string>
     <string name="editor_osm_notes">Ваши подаци о мапи</string>
     <string name="aa_request_permission_activity_text">ReMap у Android Auto-у је потребна дозвола за локацију да ефикасно раде</string>
@@ -811,7 +811,6 @@
     <string name="comma_separated_pair">%1$s, %2$s</string>
     <string name="social_media">Друштвени медији</string>
     <string name="building">Зграда</string>
-    <string name="instagram_url">https://www.instagram.com/comaps.app/</string>
     <string name="app_site_url">https://github.com/jawsh207/ReMap</string>
     <string name="telegram_url">https://t.me/ReMapApp/</string>
     <string name="error_enter_correct_fediverse_page">Унесите важеће корисничко име Мастодона или веб адресу</string>

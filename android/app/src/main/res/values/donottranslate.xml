@@ -96,6 +96,7 @@
   <string name="type.psurface.unpaved_good" translatable="false">psurface-unpaved_good</string>
   <string name="type.route.shuttle_train" translatable="false">route-shuttle_train</string>
 
+  <string name="github" translatable="false">GitHub</string>
   <string name="bluesky" translatable="false">Bluesky</string>
   <string name="codeberg" translatable="false">Codeberg</string>
   <string name="editor_line_social_network" translatable="false">LINE</string>

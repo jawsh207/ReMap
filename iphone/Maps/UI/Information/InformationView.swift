@@ -20,10 +20,6 @@ struct InformationView: View {
     @State private var showPrivacyPolicy: Bool = false
     
     
-    /// If the therms of use  should be shown in the Safari view
-    @State private var showTermsOfUse: Bool = false
-    
-    
     /// The app name
     private var appName: String? {
         return Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String
@@ -87,26 +83,6 @@ struct InformationView: View {
                     }
                     .tint(.alternativeAccent)
                     
-                    Button {
-                        openUrl(URL(string: "https://www.comaps.app/news/")!)
-                    } label: {
-                        Label("news", systemImage: "newspaper")
-                    }
-                    .tint(.alternativeAccent)
-                    
-                    Button {
-                        openUrl(URL(string: String(localized: "translated_om_site_url") + "community/#volunteer-section")!)
-                    } label: {
-                        Label("volunteer", systemImage: "person.wave.2")
-                    }
-                    .tint(.alternativeAccent)
-                    
-                    Button {
-                        openUrl(URL(string: "https://apps.apple.com/app/comaps/id6747180809?action=write-review")!)
-                    } label: {
-                        Label("rate_the_app", systemImage: "star")
-                    }
-                    .tint(.alternativeAccent)
                 }
                 
                 Section {
@@ -156,16 +132,7 @@ struct InformationView: View {
                             Text("privacy_policy")
                         }
                         .sheet(isPresented: $showPrivacyPolicy) {
-                            SafariView(url: URL(string: String(localized: "translated_om_site_url") + "privacy/")!, dismissButton: .close)
-                        }
-                        
-                        Button {
-                            showTermsOfUse = true
-                        } label: {
-                            Text("terms_of_use")
-                        }
-                        .sheet(isPresented: $showTermsOfUse) {
-                            SafariView(url: URL(string: String(localized: "translated_om_site_url") + "terms/")!, dismissButton: .close)
+                            SafariView(url: URL(string: String(localized: "translated_om_site_url"))!, dismissButton: .close)
                         }
                         
                         NavigationLink {

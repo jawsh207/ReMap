@@ -149,7 +149,7 @@
     <string name="description">Notities</string>
     <!-- Email Subject when sharing bookmark list -->
     <string name="share_bookmarks_email_subject">Mijn ReMap-favorieten</string>
-    <string name="share_bookmarks_email_body">Hallo! \n \nBijgevoegd zijn mijn favorieten. Je kunt ze openen in ReMap. Heb je ReMap niet geïnstalleerd? Download het dan hier: https://www.comaps.app/nl/download/ \n \nVeel plezier met ReMap en een goede reis!</string>
+    <string name="share_bookmarks_email_body">Hallo! \n \nBijgevoegd zijn mijn favorieten. Je kunt ze openen in ReMap. Heb je ReMap niet geïnstalleerd? Download het dan hier: https://github.com/jawsh207/ReMap \n \nVeel plezier met ReMap en een goede reis!</string>
     <!-- message title of loading file -->
     <string name="load_kmz_title">Favorieten laden</string>
     <!-- Kmz file successful loading -->
@@ -168,8 +168,8 @@
     <string name="cant_change_this_setting">Sorry, instellingen voor kaartopslag zijn momenteel uitgeschakeld</string>
     <!-- Alert message that downloading is in progress. -->
     <string name="downloading_is_active">De kaart wordt nu gedownload</string>
-    <!-- Share my position using SMS, %1$@ contains om:// and %2$@ https://comaps.app link WITHOUT NAME. @NOTE non-ascii symbols in the link will result in max 70 characters SMS instead of 140. -->
-    <string name="my_position_share_sms">Bekijk mijn huidige locatie op ReMap! %1$s of %2$s Heb je geen offline kaarten? Download ze hier: https://www.comaps.app/nl/download/</string>
+    <!-- Share my position using SMS, %1$@ contains om:// and %2$@ https://github.com/jawsh207/ReMap link WITHOUT NAME. @NOTE non-ascii symbols in the link will result in max 70 characters SMS instead of 140. -->
+    <string name="my_position_share_sms">Bekijk mijn huidige locatie op ReMap! %1$s of %2$s Heb je geen offline kaarten? Download ze hier: https://github.com/jawsh207/ReMap</string>
     <!-- Subject for emailed position -->
     <string name="my_position_share_email_subject">Hoi, bekijk mijn huidige locatie op ReMap!</string>
     <!-- Share button text which opens menu with more buttons, like Message, EMail, Facebook etc. -->
@@ -480,7 +480,7 @@
     <!-- To indicate the operator of ATMs, bicycle rentals, electric vehicle charging stations... -->
     <string name="operator">Exploitant: %s</string>
     <string name="editor_category_unsuitable_title">Geen passende categorie gevonden?</string>
-    <string name="editor_category_unsuitable_text">ReMap kan alleen eenvoudige puntcategorieën toevoegen, dus geen steden, wegen, meren, contouren van gebouwen, enz. Voeg dergelijke categorieën direct toe aan <a href="https://www.openstreetmap.org">OpenStreetMap.org</a>. Lees onze <a href="https://www.comaps.app/support/advanced-map-editing/">handleiding</a> voor gedetailleerde stapsgewijze instructies.</string>
+    <string name="editor_category_unsuitable_text">ReMap kan alleen eenvoudige puntcategorieën toevoegen, dus geen steden, wegen, meren, contouren van gebouwen, enz. Voeg dergelijke categorieën direct toe aan <a href="https://www.openstreetmap.org">OpenStreetMap.org</a>. Lees onze <a href="https://github.com/jawsh207/ReMap">handleiding</a> voor gedetailleerde stapsgewijze instructies.</string>
     <string name="downloader_no_downloaded_maps_title">Je hebt geen kaarten gedownload</string>
     <string name="downloader_no_downloaded_maps_message">Download kaarten om offline te zoeken en navigeren</string>
     <string name="current_location_unknown_error_title">Huidige locatie is onbekend</string>
@@ -553,7 +553,7 @@
     <string name="placepage_remove_stop">Verwijder tussenstop</string>
     <string name="placepage_add_stop">Tussenstop toevoegen</string>
     <string name="dialog_error_storage_title">Probleem met opslagtoegang</string>
-    <string name="dialog_error_storage_message">Externe opslag is niet toegankelijk. De SD-kaart is mogelijk verwijderd, beschadigd of het bestandssysteem is alleen-lezen. Controleer de SD-kaart of neem contact met ons op via support@comaps.app</string>
+    <string name="dialog_error_storage_message">Externe opslag is niet toegankelijk. De SD-kaart is mogelijk verwijderd, beschadigd of het bestandssysteem is alleen-lezen. Controleer de SD-kaart of neem contact met ons op via https://github.com/jawsh207/ReMap/issues</string>
     <string name="setting_emulate_bad_storage">Defecte opslag emuleren</string>
     <string name="error_enter_correct_name">Voer een geldige naam in</string>
     <string name="bookmark_lists">Favorietenlijsten</string>
@@ -719,7 +719,7 @@
     <!-- OpenStreetMap text on splash screen -->
     <string name="splash_subtitle">Kaartgegevens van OpenStreetMap</string>
     <!-- Translated ReMap site, add new translations here: https://translate.codeberg.org/projects/comaps/website -->
-    <string name="translated_om_site_url">https://comaps.app/nl/</string>
+    <string name="translated_om_site_url">https://github.com/jawsh207/ReMap</string>
     <!-- Link to OSM wiki for Editor, Profile and About pages -->
     <string name="osm_wiki_about_url">https://wiki.openstreetmap.org/wiki/NL:Wat_is_OpenStreetMap%3F</string>
     <!-- App Tip #00 -->
@@ -814,8 +814,7 @@
     <string name="telegram_url">https://t.me/ReMapApp/</string>
     <string name="comma_separated_pair">%1$s, %2$s</string>
     <string name="level_value_generic">Verdieping: %s</string>
-    <string name="instagram_url">https://www.instagram.com/comaps.app/</string>
-    <string name="tts_info_link">https://www.comaps.app/support/tts-configuration-guide-for-android/</string>
+    <string name="tts_info_link">https://github.com/jawsh207/ReMap</string>
     <string name="app_site_url">https://github.com/jawsh207/ReMap</string>
     <string name="saved">Opgeslagen</string>
     <string name="pref_left_button_disable">Deactiveren</string>
@@ -1006,6 +1005,6 @@
     <string name="crashed">ReMap moet herstarten</string>
     <string name="restart">ReMap nu herstarten</string>
     <string name="send_report">Foutrapport versturen</string>
-    <string name="crash_explainer"><![CDATA[Er is een fout opgetreden in ReMap. Overweeg om een foutrapport te sturen naar onze ontwikkelaars om te helpen het probleem op te lossen. Alle foutrapporten bevatten je huidige locatie en recente zoekgeschiedenis. Je logbestand wordt volgens ons <a href="https://www.comaps.app/nl/privacy/">privacybeleid</a> behandeld.]]></string>
+    <string name="crash_explainer"><![CDATA[Er is een fout opgetreden in ReMap. Overweeg om een foutrapport te sturen naar onze ontwikkelaars om te helpen het probleem op te lossen. Alle foutrapporten bevatten je huidige locatie en recente zoekgeschiedenis. Je logbestand wordt volgens ons <a href="https://github.com/jawsh207/ReMap">privacybeleid</a> behandeld.]]></string>
     <string name="crash_enable_logging">Je kunt ook logboekregistratie inschakelen zodat er meer informatie beschikbaar is als zich weer een crash voordoet. Logboeken blijven op je apparaat tot je besluit om ze te versturen. Logboekregistratie kan weer uitgeschakeld worden in de instellingen van ReMap.</string>
 </resources>

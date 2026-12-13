@@ -143,7 +143,7 @@
     <string name="description">Detalii</string>
     <!-- Email Subject when sharing bookmark list -->
     <string name="share_bookmarks_email_subject">Locurile mele preferate din ReMap</string>
-    <string name="share_bookmarks_email_body">Bună!\n\nAtașate sunt marcajele mele; te rog să le deschizi în ReMap. Dacă nu îl ai instalat, îl poți descărca de aici: https://www.comaps.app/download/\n\nSă călătorești plăcut cu ReMap!</string>
+    <string name="share_bookmarks_email_body">Bună!\n\nAtașate sunt marcajele mele; te rog să le deschizi în ReMap. Dacă nu îl ai instalat, îl poți descărca de aici: https://github.com/jawsh207/ReMap\n\nSă călătorești plăcut cu ReMap!</string>
     <!-- message title of loading file -->
     <string name="load_kmz_title">Se încarcă locurile preferatel</string>
     <!-- Kmz file successful loading -->
@@ -162,8 +162,8 @@
     <string name="cant_change_this_setting">Opțiunile pentru stocarea hărților sunt dezactivate în acest moment</string>
     <!-- Alert message that downloading is in progress. -->
     <string name="downloading_is_active">Harta este în curs de descărcare</string>
-    <!-- Share my position using SMS, %1$@ contains om:// and %2$@ https://comaps.app link WITHOUT NAME. @NOTE non-ascii symbols in the link will result in max 70 characters SMS instead of 140. -->
-    <string name="my_position_share_sms">Poți vedea poziția mea pe harta ReMap! %1$s sau %2$s Nu ai descărcat aplicația? O poți descărca de aici: https://www.comaps.app/download/</string>
+    <!-- Share my position using SMS, %1$@ contains om:// and %2$@ https://github.com/jawsh207/ReMap link WITHOUT NAME. @NOTE non-ascii symbols in the link will result in max 70 characters SMS instead of 140. -->
+    <string name="my_position_share_sms">Poți vedea poziția mea pe harta ReMap! %1$s sau %2$s Nu ai descărcat aplicația? O poți descărca de aici: https://github.com/jawsh207/ReMap</string>
     <!-- Subject for emailed position -->
     <string name="my_position_share_email_subject">Poți vedea poziția mea pe harta ReMap!</string>
     <!-- Share button text which opens menu with more buttons, like Message, EMail, Facebook etc. -->
@@ -476,7 +476,7 @@
     <!-- To indicate the operator of ATMs, bicycle rentals, electric vehicle charging stations... -->
     <string name="operator">Operator: %s</string>
     <string name="editor_category_unsuitable_title">Nu găsiți o categorie potrivită?</string>
-    <string name="editor_category_unsuitable_text">ReMap permite adăugarea doar a unor categorii de puncte simple, ceea ce înseamnă că nu există orașe, drumuri, lacuri, contururi de clădiri, etc. Vă rugăm să adăugați astfel de categorii direct la <a href="https://www.openstreetmap.org">OpenStreetMap.org</a>. Consultați <a href="https://www.comaps.app/support/advanced-map-editing/">ghidul nostru</a> pentru instrucțiuni detaliate pas cu pas.</string>
+    <string name="editor_category_unsuitable_text">ReMap permite adăugarea doar a unor categorii de puncte simple, ceea ce înseamnă că nu există orașe, drumuri, lacuri, contururi de clădiri, etc. Vă rugăm să adăugați astfel de categorii direct la <a href="https://www.openstreetmap.org">OpenStreetMap.org</a>. Consultați <a href="https://github.com/jawsh207/ReMap">ghidul nostru</a> pentru instrucțiuni detaliate pas cu pas.</string>
     <string name="downloader_no_downloaded_maps_title">Nu ai descărcat nicio hartă</string>
     <string name="downloader_no_downloaded_maps_message">Descarcă hărți pentru a căuta un loc și a naviga fără conectare la internet</string>
     <string name="current_location_unknown_error_title">Poziția actuală este necunoscută</string>
@@ -549,7 +549,7 @@
     <string name="placepage_remove_stop">Scoateți opritorul</string>
     <string name="placepage_add_stop">Adaugă oprire</string>
     <string name="dialog_error_storage_title">Problemă de acces la spațiul de stocare</string>
-    <string name="dialog_error_storage_message">Spațiul de stocare extern nu este disponibil. Probabil cardul SD nu este introdus, este deteriorat sau sistemul de fișiere este doar pentru citire. Verifică sau contactează-ne la support@comaps.app</string>
+    <string name="dialog_error_storage_message">Spațiul de stocare extern nu este disponibil. Probabil cardul SD nu este introdus, este deteriorat sau sistemul de fișiere este doar pentru citire. Verifică sau contactează-ne la https://github.com/jawsh207/ReMap/issues</string>
     <string name="setting_emulate_bad_storage">Simulare arhivă deteriorată</string>
     <string name="error_enter_correct_name">Introdu un nume corect</string>
     <string name="bookmark_lists">Liste</string>
@@ -800,10 +800,9 @@
     <!-- preference string for using auto theme only in navigation mode -->
     <string name="nav_auto">Auto în navigație</string>
     <string name="telegram_url">https://t.me/ReMapApp/</string>
-    <string name="instagram_url">https://www.instagram.com/comaps.app/</string>
     <string name="osm_wiki_about_url">https://wiki.openstreetmap.org/wiki/About_OpenStreetMap</string>
-    <string name="translated_om_site_url">https://comaps.app/</string>
-    <string name="tts_info_link">https://www.comaps.app/support/tts-configuration-guide-for-android/</string>
+    <string name="translated_om_site_url">https://github.com/jawsh207/ReMap</string>
+    <string name="tts_info_link">https://github.com/jawsh207/ReMap</string>
     <string name="panoramax">Imagine Panoramax</string>
     <string name="app_site_url">https://github.com/jawsh207/ReMap</string>
     <string name="saved">Salvat</string>

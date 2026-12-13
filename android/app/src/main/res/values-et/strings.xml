@@ -143,7 +143,7 @@
     <string name="description">Märkmed</string>
     <!-- Email Subject when sharing bookmark list -->
     <string name="share_bookmarks_email_subject">Minu lemmikud ReMapis</string>
-    <string name="share_bookmarks_email_body">Tere! \n\nManuses on minu lemmikud rakendusest ReMap. Palun ava need kui Sul ReMap on nutiseadmesse paigaldatud. Või kui ei ole, laadi rakendus alla oma iOSi või Androidi seadmesse, järgides seda linki: https://www.comaps.app/download/ \n \nNaudi reisimist ReMapiga!</string>
+    <string name="share_bookmarks_email_body">Tere! \n\nManuses on minu lemmikud rakendusest ReMap. Palun ava need kui Sul ReMap on nutiseadmesse paigaldatud. Või kui ei ole, laadi rakendus alla oma iOSi või Androidi seadmesse, järgides seda linki: https://github.com/jawsh207/ReMap \n \nNaudi reisimist ReMapiga!</string>
     <!-- message title of loading file -->
     <string name="load_kmz_title">Laadin lemmikuid</string>
     <!-- Kmz file successful loading -->
@@ -162,8 +162,8 @@
     <string name="cant_change_this_setting">Vabandust, kaardi salvestuse seadistused on hetkel keelatud</string>
     <!-- Alert message that downloading is in progress. -->
     <string name="downloading_is_active">Kaardi allalaadimine on hetkel pooleli</string>
-    <!-- Share my position using SMS, %1$@ contains om:// and %2$@ https://comaps.app link WITHOUT NAME. @NOTE non-ascii symbols in the link will result in max 70 characters SMS instead of 140. -->
-    <string name="my_position_share_sms">Hei, vaata minu praegust asukohta ReMapi kaardil! %1$s või %2$s Võrguühenduseta kaardid puuduvad? Laadi siit: https://www.comaps.app/download/</string>
+    <!-- Share my position using SMS, %1$@ contains om:// and %2$@ https://github.com/jawsh207/ReMap link WITHOUT NAME. @NOTE non-ascii symbols in the link will result in max 70 characters SMS instead of 140. -->
+    <string name="my_position_share_sms">Hei, vaata minu praegust asukohta ReMapi kaardil! %1$s või %2$s Võrguühenduseta kaardid puuduvad? Laadi siit: https://github.com/jawsh207/ReMap</string>
     <!-- Subject for emailed position -->
     <string name="my_position_share_email_subject">Hei, vaata minu praegust asukohta ReMapi kaardil!</string>
     <!-- Share button text which opens menu with more buttons, like Message, EMail, Facebook etc. -->
@@ -476,7 +476,7 @@
     <!-- To indicate the operator of ATMs, bicycle rentals, electric vehicle charging stations... -->
     <string name="operator">Käitaja: %s</string>
     <string name="editor_category_unsuitable_title">Ei leia sobivat kategooriat?</string>
-    <string name="editor_category_unsuitable_text">ReMap võimaldab lisada ainult lihtsaid huvipunkte, see tähendab, et ei mingeid linnu, teid, järvi, hoonete piirjooni jne. Palun lisa sellised kategooriad otse <a href="https://www.openstreetmap.org">OpenStreetMap.org</a> saidis. Vaata meie <a href="https://www.comaps.app/support/advanced-map-editing/">juhendit</a> üksikasjalike samm-sammuliste juhiste saamiseks.</string>
+    <string name="editor_category_unsuitable_text">ReMap võimaldab lisada ainult lihtsaid huvipunkte, see tähendab, et ei mingeid linnu, teid, järvi, hoonete piirjooni jne. Palun lisa sellised kategooriad otse <a href="https://www.openstreetmap.org">OpenStreetMap.org</a> saidis. Vaata meie <a href="https://github.com/jawsh207/ReMap">juhendit</a> üksikasjalike samm-sammuliste juhiste saamiseks.</string>
     <string name="downloader_no_downloaded_maps_title">Sa ei ole kaarte alla laadinud</string>
     <string name="downloader_no_downloaded_maps_message">Laadi alla kaardid asukoha otsimiseks ja võrguühenduseta tee juhatamiseks</string>
     <string name="current_location_unknown_error_title">Praegune asukoht pole teada</string>
@@ -549,7 +549,7 @@
     <string name="placepage_remove_stop">Eemalda peatus</string>
     <string name="placepage_add_stop">Lisa peatus</string>
     <string name="dialog_error_storage_title">Probleem ligipääsul andmeruumile</string>
-    <string name="dialog_error_storage_message">Väline andmeruum pole juurdepääsetav. SD-kaart võib olla eemaldatud, kahjustatud või failisüsteem on kirjutuskaitstud. Palun kontrolli oma SD-kaarti või võta meiega ühendust aadressil support@comaps.app</string>
+    <string name="dialog_error_storage_message">Väline andmeruum pole juurdepääsetav. SD-kaart võib olla eemaldatud, kahjustatud või failisüsteem on kirjutuskaitstud. Palun kontrolli oma SD-kaarti või võta meiega ühendust aadressil https://github.com/jawsh207/ReMap/issues</string>
     <string name="setting_emulate_bad_storage">Imiteeri vigast andmeruumi</string>
     <string name="error_enter_correct_name">Palun sisesta korrektne nimi</string>
     <string name="bookmark_lists">Lemmikute loendid</string>
@@ -806,12 +806,11 @@
     <string name="level_value_generic">Korrus: %s</string>
     <string name="menu">Menüü</string>
     <string name="osm_wiki_about_url">https://wiki.openstreetmap.org/wiki/About_OpenStreetMap</string>
-    <string name="translated_om_site_url">https://comaps.app/et/</string>
-    <string name="tts_info_link">https://www.comaps.app/support/tts-configuration-guide-for-android/</string>
+    <string name="translated_om_site_url">https://github.com/jawsh207/ReMap</string>
+    <string name="tts_info_link">https://github.com/jawsh207/ReMap</string>
     <string name="comma_separated_pair">%1$s, %2$s</string>
     <string name="about_developed_by_enthusiasts">Täielikult avatud lähtekoodiga, kasumit mittetaotlev, läbipaistva otsustusprotsessiga ning rahastamisega.</string>
     <string name="app_site_url">https://github.com/jawsh207/ReMap</string>
-    <string name="instagram_url">https://www.instagram.com/comaps.app/</string>
     <string name="telegram_url">https://t.me/ReMapApp/</string>
     <string name="error_enter_correct_fediverse_page">Sisesta korrektne Mastodoni kasutajanimi või veebiaadress</string>
     <string name="error_enter_correct_bluesky_page">Sisesta korrektne Bluesky kasutajanimi või veebiaadress</string>

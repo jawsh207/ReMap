@@ -147,7 +147,7 @@
     <string name="description">Notes</string>
     <!-- Email Subject when sharing bookmark list -->
     <string name="share_bookmarks_email_subject">Els meus preferits de ReMap</string>
-    <string name="share_bookmarks_email_body">Hola! \n \nAdjunto els meus marcadors de l\'aplicació ReMap. Obriu-los si teniu el ReMap instal·lat. O, si no teniu l\'aplicació, baixeu-la per al vostre dispositiu iOS o Android seguint aquest enllaç: https://www.comaps.app/download/ \n \nGaudiu viatjant amb ReMap!</string>
+    <string name="share_bookmarks_email_body">Hola! \n \nAdjunto els meus marcadors de l\'aplicació ReMap. Obriu-los si teniu el ReMap instal·lat. O, si no teniu l\'aplicació, baixeu-la per al vostre dispositiu iOS o Android seguint aquest enllaç: https://github.com/jawsh207/ReMap \n \nGaudiu viatjant amb ReMap!</string>
     <!-- message title of loading file -->
     <string name="load_kmz_title">Carregant Preferits</string>
     <!-- Kmz file successful loading -->
@@ -166,8 +166,8 @@
     <string name="cant_change_this_setting">Ho sentim, la configuració de l\'emmagatzematge de mapes està desactivada</string>
     <!-- Alert message that downloading is in progress. -->
     <string name="downloading_is_active">La baixada del mapa és en curs</string>
-    <!-- Share my position using SMS, %1$@ contains om:// and %2$@ https://comaps.app link WITHOUT NAME. @NOTE non-ascii symbols in the link will result in max 70 characters SMS instead of 140. -->
-    <string name="my_position_share_sms">Mira la meva ubicació en l\'ReMap! %1$s o %2$s No teniu mapes sense connexió? Baixeu-los aquí: https://www.comaps.app/download/</string>
+    <!-- Share my position using SMS, %1$@ contains om:// and %2$@ https://github.com/jawsh207/ReMap link WITHOUT NAME. @NOTE non-ascii symbols in the link will result in max 70 characters SMS instead of 140. -->
+    <string name="my_position_share_sms">Mira la meva ubicació en l\'ReMap! %1$s o %2$s No teniu mapes sense connexió? Baixeu-los aquí: https://github.com/jawsh207/ReMap</string>
     <!-- Subject for emailed position -->
     <string name="my_position_share_email_subject">Ep, mireu la meva ubicació actual en el mapa del ReMap!</string>
     <!-- Share button text which opens menu with more buttons, like Message, EMail, Facebook etc. -->
@@ -481,7 +481,7 @@
     <!-- To indicate the operator of ATMs, bicycle rentals, electric vehicle charging stations... -->
     <string name="operator">Operador: %s</string>
     <string name="editor_category_unsuitable_title">No trobeu una categoria adequada?</string>
-    <string name="editor_category_unsuitable_text">ReMap només permet afegir categories de punts simples, no pot afegir ciutats, carreteres, llacs, contorns d\'edificis, etc. Si us plau, afegiu aquestes categories directament a <a href="https://www.openstreetmap.org">OpenStreetMap.org</a>. Consulteu la nostra <a href="https://www.comaps.app/support/advanced-map-editing/">guia</a> per obtenir instruccions detallades pas a pas.</string>
+    <string name="editor_category_unsuitable_text">ReMap només permet afegir categories de punts simples, no pot afegir ciutats, carreteres, llacs, contorns d\'edificis, etc. Si us plau, afegiu aquestes categories directament a <a href="https://www.openstreetmap.org">OpenStreetMap.org</a>. Consulteu la nostra <a href="https://github.com/jawsh207/ReMap">guia</a> per obtenir instruccions detallades pas a pas.</string>
     <string name="downloader_no_downloaded_maps_title">No heu baixat cap mapa</string>
     <string name="downloader_no_downloaded_maps_message">Baixeu mapes per a cercar una ubicació i usar la navegació sense connexió</string>
     <string name="current_location_unknown_error_title">Es desconeix la ubicació actual</string>
@@ -554,7 +554,7 @@
     <string name="placepage_remove_stop">Elimina parada</string>
     <string name="placepage_add_stop">Afegeix una parada</string>
     <string name="dialog_error_storage_title">S\'ha produït un problema en l\'accés a l\'emmagatzematge</string>
-    <string name="dialog_error_storage_message">L\'emmagatzematg extern no és accessible. La targeta SD potser s\'ha retirat, malmès, o el sistema de fitxer és de només lectura. Comproveu la targeta SD o contacteu amb nosaltres a support@comaps.app</string>
+    <string name="dialog_error_storage_message">L\'emmagatzematg extern no és accessible. La targeta SD potser s\'ha retirat, malmès, o el sistema de fitxer és de només lectura. Comproveu la targeta SD o contacteu amb nosaltres a https://github.com/jawsh207/ReMap/issues</string>
     <string name="setting_emulate_bad_storage">Emula un emmagatzematge malmès</string>
     <string name="error_enter_correct_name">Introduïu un nom correcte</string>
     <string name="bookmark_lists">Llista de Preferits</string>
@@ -723,7 +723,7 @@
     <!-- OpenStreetMap text on splash screen -->
     <string name="splash_subtitle">Dades del mapa de l\'OpenStreetMap</string>
     <!-- Translated ReMap site -->
-    <string name="translated_om_site_url">https://comaps.app/ca/</string>
+    <string name="translated_om_site_url">https://github.com/jawsh207/ReMap</string>
     <!-- Link to OSM wiki for Editor, Profile and About pages -->
     <string name="osm_wiki_about_url">https://wiki.openstreetmap.org/wiki/Ca:About_OpenStreetMap</string>
     <!-- App Tip #00 -->
@@ -815,8 +815,7 @@
     <string name="level_value_generic">Nivell: %s</string>
     <string name="login_osm">Inicia sessió a l’OpenStreetMap</string>
     <string name="wikimedia_commons">Wikimedia Commons</string>
-    <string name="instagram_url">https://www.instagram.com/comaps.app/</string>
-    <string name="tts_info_link">https://www.comaps.app/support/tts-configuration-guide-for-android/</string>
+    <string name="tts_info_link">https://github.com/jawsh207/ReMap</string>
     <string name="telegram_url">https://t.me/ReMapApp/</string>
     <string name="comma_separated_pair">%1$s, %2$s</string>
     <string name="panoramax">Imatge Panoramax</string>
@@ -1011,6 +1010,6 @@
     <string name="crashed">ReMap necessita reiniciar-se</string>
     <string name="restart">Reiniciar ReMap ara</string>
     <string name="send_report">Enviar l\'informe d\'error</string>
-    <string name="crash_explainer"><![CDATA[S\'ha produït un error a ReMap. Per resoldre el problema, ens ajudaria molt si poguessis enviar un informe d\'errors als nostres desenvolupadors. Tots els informes d\'errors contenen la teva ubicació actual i l\'historial de cerca recent. L\'informe enviat per correu electrònic es gestionarà d\'acord amb les nostres <a href="https://www.comaps.app/ca/privacy/">normes de privadesa</a>.]]></string>
+    <string name="crash_explainer"><![CDATA[S\'ha produït un error a ReMap. Per resoldre el problema, ens ajudaria molt si poguessis enviar un informe d\'errors als nostres desenvolupadors. Tots els informes d\'errors contenen la teva ubicació actual i l\'historial de cerca recent. L\'informe enviat per correu electrònic es gestionarà d\'acord amb les nostres <a href="https://github.com/jawsh207/ReMap">normes de privadesa</a>.]]></string>
     <string name="crash_enable_logging">També pots activar el registre per tal que hi hagi més informació disponible la propera vegada que es produeixi un error. Els registres romandran al dispositiu fins que decideixis enviar-los. Pots tornar a desactivar el registre a la configuració de ReMap.</string>
 </resources>

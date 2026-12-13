@@ -135,7 +135,7 @@
     <string name="description">Noti</string>
     <!-- Email Subject when sharing bookmark list -->
     <string name="share_bookmarks_email_subject">ReMap bookmarks maqsuma miegħek</string>
-    <string name="share_bookmarks_email_body">Helow! \n \nMehmuża huma il-bookmarks; iftaħhom ġo ReMap. Jekk mhuwiex installat tista tniżżlu min hawn: https://www.comaps.app/download/ \n \nĦu pjaċir ivvjaġġa ġo ReMap!</string>
+    <string name="share_bookmarks_email_body">Helow! \n \nMehmuża huma il-bookmarks; iftaħhom ġo ReMap. Jekk mhuwiex installat tista tniżżlu min hawn: https://github.com/jawsh207/ReMap \n \nĦu pjaċir ivvjaġġa ġo ReMap!</string>
     <!-- message title of loading file -->
     <string name="load_kmz_title">Tgħobijja tal-bookmarks</string>
     <!-- Kmz file successful loading -->
@@ -154,8 +154,8 @@
     <string name="cant_change_this_setting">Jiddispjaċina, is-settings tal-ħażna tal-mapep bħalissa huma diżattivati</string>
     <!-- Alert message that downloading is in progress. -->
     <string name="downloading_is_active">It-tniżżil tal-mappa qed isir bħalissa</string>
-    <!-- Share my position using SMS, %1$@ contains om:// and %2$@ https://comaps.app link WITHOUT NAME. @NOTE non-ascii symbols in the link will result in max 70 characters SMS instead of 140. -->
-    <string name="my_position_share_sms">Ara il-lokażżjoni kurrenti tiegħi ġo ReMap! %1$s or %2$s M\'għandekx mapep offlajn? Niżżel hawn: https://www.comaps.app/download/</string>
+    <!-- Share my position using SMS, %1$@ contains om:// and %2$@ https://github.com/jawsh207/ReMap link WITHOUT NAME. @NOTE non-ascii symbols in the link will result in max 70 characters SMS instead of 140. -->
+    <string name="my_position_share_sms">Ara il-lokażżjoni kurrenti tiegħi ġo ReMap! %1$s or %2$s M\'għandekx mapep offlajn? Niżżel hawn: https://github.com/jawsh207/ReMap</string>
     <!-- Subject for emailed position -->
     <string name="my_position_share_email_subject">Merħba, ara il-lokażżjoni kurrenti tiegħi fuq il-mappa ta\'ReMap!</string>
     <!-- Share button text which opens menu with more buttons, like Message, EMail, Facebook etc. -->
@@ -348,7 +348,7 @@
     <string name="button_plan">Pjan</string>
     <string name="placepage_add_stop">Żid Waqfa</string>
     <string name="dialog_error_storage_title">Problema tal-aċċess għall-ħażna</string>
-    <string name="dialog_error_storage_message">Il-ħżin estern mhuwiex aċċessibbli. Il-kard tal-SD setgħet tneħħiet, saritilha l-ħsara, jew is-sistema tal-fajl tinqara biss. Jekk jogħġbok, iċċekkja l-karta tal-SD tiegħek jew ikkuntattjana fuq support@comaps.app</string>
+    <string name="dialog_error_storage_message">Il-ħżin estern mhuwiex aċċessibbli. Il-kard tal-SD setgħet tneħħiet, saritilha l-ħsara, jew is-sistema tal-fajl tinqara biss. Jekk jogħġbok, iċċekkja l-karta tal-SD tiegħek jew ikkuntattjana fuq https://github.com/jawsh207/ReMap/issues</string>
     <string name="error_enter_correct_name">Daħħal isem korrett</string>
     <string name="bookmark_lists">Listi</string>
     <string name="bookmark_lists_hide_all">Aħbi kollox</string>
@@ -469,7 +469,7 @@
     <string name="sort">Issortja…</string>
     <string name="enable_show_on_lock_screen_description">Meta tkun attivata, l-applikazzjoni taħdem fuq il-lockscreen anki meta t-tagħmir ikun imsakkar.</string>
     <string name="editor_about_osm">L-editjar tiegħek jittella’ fid-database pubblika <a href="https://wiki.openstreetmap.org/wiki/About_OpenStreetMap">ta’ OpenStreetMap</a>. Jekk jogħġbok iżżidx informazzjoni personali jew bid-drittijiet tal-awtur.</string>
-    <string name="editor_category_unsuitable_text">ReMap jippermetti li jiżdiedu kategoriji punti sempliċi biss, li jfisser l-ebda bliet, toroq, lagi, linji ġenerali tal-bini, eċċ. Jekk jogħġbok żid dawn il-kategoriji direttament mal-<a href="https://www.openstreetmap.org">OpenStreetMap.org</a>. Iċċekkja l-<a href="https://www.comaps.app/support/advanced-map-editing/">gwida</a> tagħna għal struzzjonijiet dettaljati.</string>
+    <string name="editor_category_unsuitable_text">ReMap jippermetti li jiżdiedu kategoriji punti sempliċi biss, li jfisser l-ebda bliet, toroq, lagi, linji ġenerali tal-bini, eċċ. Jekk jogħġbok żid dawn il-kategoriji direttament mal-<a href="https://www.openstreetmap.org">OpenStreetMap.org</a>. Iċċekkja l-<a href="https://github.com/jawsh207/ReMap">gwida</a> tagħna għal struzzjonijiet dettaljati.</string>
     <string name="learn_more">Tgħallem iktar</string>
     <string name="editor_share_to_all_dialog_message_1">Kun ċert li ma daħħalt l-ebda informazzjoni privata jew personali</string>
     <string name="error_enter_correct_instagram_page">Daħħal isem l-utent jew indirizz tal-web validu ta’ Instagram</string>
@@ -617,9 +617,8 @@
     <string name="twentyfour_seven">24/7</string>
     <string name="telegram_url">https://t.me/ReMapApp/</string>
     <string name="osm_wiki_about_url">https://wiki.openstreetmap.org/wiki/About_OpenStreetMap</string>
-    <string name="translated_om_site_url">https://comaps.app/</string>
-    <string name="tts_info_link">https://www.comaps.app/support/tts-configuration-guide-for-android/</string>
-    <string name="instagram_url">https://www.instagram.com/comaps.app/</string>
+    <string name="translated_om_site_url">https://github.com/jawsh207/ReMap</string>
+    <string name="tts_info_link">https://github.com/jawsh207/ReMap</string>
     <string name="panoramax">Ritratt Panoramax</string>
     <string name="app_site_url">https://github.com/jawsh207/ReMap</string>
     <string name="saved">Salvat</string>

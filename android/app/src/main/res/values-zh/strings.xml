@@ -149,7 +149,7 @@
     <string name="description">注记</string>
     <!-- Email Subject when sharing bookmark list -->
     <string name="share_bookmarks_email_subject">我的 ReMap 收藏</string>
-    <string name="share_bookmarks_email_body">您好！\n\n附件是我的收藏，请在 ReMap 中打开。如果您没有安装 ReMap，可以在这里下载：https://www.comaps.app/download/\n\n祝您使用 ReMap 旅行愉快！</string>
+    <string name="share_bookmarks_email_body">您好！\n\n附件是我的收藏，请在 ReMap 中打开。如果您没有安装 ReMap，可以在这里下载：https://github.com/jawsh207/ReMap\n\n祝您使用 ReMap 旅行愉快！</string>
     <!-- message title of loading file -->
     <string name="load_kmz_title">正在加载收藏</string>
     <!-- Kmz file successful loading -->
@@ -168,8 +168,8 @@
     <string name="cant_change_this_setting">抱歉，地图存储设置当前已禁用</string>
     <!-- Alert message that downloading is in progress. -->
     <string name="downloading_is_active">地图下载正在进行中</string>
-    <!-- Share my position using SMS, %1$@ contains om:// and %2$@ https://comaps.app link WITHOUT NAME. @NOTE non-ascii symbols in the link will result in max 70 characters SMS instead of 140. -->
-    <string name="my_position_share_sms">嘿，在 ReMap 上查看我目前的位置吧！请打开 %1$s 或 %2$s 链接，还没安装离线地图？在此下载: https://www.comaps.app/download/</string>
+    <!-- Share my position using SMS, %1$@ contains om:// and %2$@ https://github.com/jawsh207/ReMap link WITHOUT NAME. @NOTE non-ascii symbols in the link will result in max 70 characters SMS instead of 140. -->
+    <string name="my_position_share_sms">嘿，在 ReMap 上查看我目前的位置吧！请打开 %1$s 或 %2$s 链接，还没安装离线地图？在此下载: https://github.com/jawsh207/ReMap</string>
     <!-- Subject for emailed position -->
     <string name="my_position_share_email_subject">嗨，到 ReMap 查看我当前的位置！</string>
     <!-- Share button text which opens menu with more buttons, like Message, EMail, Facebook etc. -->
@@ -490,7 +490,7 @@
     <!-- To indicate the operator of ATMs, bicycle rentals, electric vehicle charging stations... -->
     <string name="operator">运营方：%s</string>
     <string name="editor_category_unsuitable_title">找不到合适的类别吗？</string>
-    <string name="editor_category_unsuitable_text">ReMap 只能添加简单的点类别，无法添加城镇、道路、湖泊、建筑轮廓等类别。请直接向 <a href="https://www.openstreetmap.org">OpenStreetMap.org</a> 添加此类类别。请查看我们的<a href="https://www.comaps.app/support/advanced-map-editing/">指南</a>，了解详细的步骤说明。</string>
+    <string name="editor_category_unsuitable_text">ReMap 只能添加简单的点类别，无法添加城镇、道路、湖泊、建筑轮廓等类别。请直接向 <a href="https://www.openstreetmap.org">OpenStreetMap.org</a> 添加此类类别。请查看我们的<a href="https://github.com/jawsh207/ReMap">指南</a>，了解详细的步骤说明。</string>
     <string name="downloader_no_downloaded_maps_title">您尚未下载任何地图</string>
     <string name="downloader_no_downloaded_maps_message">下载地图以离线搜索和导航</string>
     <string name="current_location_unknown_error_title">当前位置未知</string>
@@ -563,7 +563,7 @@
     <string name="placepage_remove_stop">删除站点</string>
     <string name="placepage_add_stop">添加经停点</string>
     <string name="dialog_error_storage_title">存储空间访问问题</string>
-    <string name="dialog_error_storage_message">外部存储空间不可用，很可能是因为 SD 卡已移除、损毁，或者文件系统为只读状态。请进行检查，然后通过 support@comaps.app 联系我们</string>
+    <string name="dialog_error_storage_message">外部存储空间不可用，很可能是因为 SD 卡已移除、损毁，或者文件系统为只读状态。请进行检查，然后通过 https://github.com/jawsh207/ReMap/issues 联系我们</string>
     <string name="setting_emulate_bad_storage">模拟不良存储空间</string>
     <string name="error_enter_correct_name">请输入正确的名称</string>
     <string name="bookmark_lists">收藏列表</string>
@@ -726,7 +726,7 @@
     <!-- OpenStreetMap text on splash screen -->
     <string name="splash_subtitle">地图数据来自 OpenStreetMap</string>
     <!-- Translated ReMap site, add new translations here: https://translate.codeberg.org/projects/comaps/website -->
-    <string name="translated_om_site_url">https://www.comaps.app/zh-Hans/</string>
+    <string name="translated_om_site_url">https://github.com/jawsh207/ReMap</string>
     <!-- Link to OSM wiki for Editor, Profile and About pages -->
     <string name="osm_wiki_about_url">https://wiki.openstreetmap.org/wiki/Zh-hans:关于</string>
     <!-- App Tip #00 -->
@@ -815,11 +815,10 @@
     <string name="uri_open_location_failed">未安装可以打开位置的应用</string>
     <!-- preference string for using auto theme only in navigation mode -->
     <string name="nav_auto">在导航中自动</string>
-    <string name="tts_info_link">https://www.comaps.app/support/tts-configuration-guide-for-android/</string>
+    <string name="tts_info_link">https://github.com/jawsh207/ReMap</string>
     <string name="comma_separated_pair">%1$s, %2$s</string>
     <string name="app_site_url">https://github.com/jawsh207/ReMap</string>
     <string name="telegram_url">https://t.me/ReMapApp/</string>
-    <string name="instagram_url">https://www.instagram.com/comaps.app/</string>
     <string name="error_enter_correct_fediverse_page">请输入有效的 Mastodon 用户名或网址</string>
     <string name="error_enter_correct_bluesky_page">请输入有效的 Bluesky 用户名或网址</string>
     <string name="saved">已保存</string>

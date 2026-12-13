@@ -1,12 +1,7 @@
 import SwiftUI
 
 enum SocialMedia: CaseIterable, Identifiable {
-    case codeberg
-    case mastodon
-    case matrix
-    case lemmy
-    case bluesky
-    case pixelfed
+    case github
     case email
     
     
@@ -24,18 +19,8 @@ enum SocialMedia: CaseIterable, Identifiable {
     /// The description text
     var description: String {
         switch self {
-            case .codeberg:
+            case .github:
                 return String(localized: "social_codeberg")
-            case .mastodon:
-                return String(localized: "social_mastodon")
-            case .matrix:
-                return String(localized: "social_matrix")
-            case .lemmy:
-                return String(localized: "social_lemmy")
-            case .bluesky:
-                return String(localized: "social_bluesky")
-            case .pixelfed:
-                return String(localized: "social_pixelfed")
             case .email:
                 return String(localized: "social_email")
         }
@@ -45,18 +30,8 @@ enum SocialMedia: CaseIterable, Identifiable {
     /// The url
     var url: URL {
         switch self {
-            case .codeberg:
-                return URL(string: "https://codeberg.org/comaps/")!
-            case .mastodon:
-                return URL(string: "https://floss.social/@CoMaps")!
-            case .matrix:
-                return URL(string: "https://matrix.to/#/#comaps:matrix.org")!
-            case .lemmy:
-                return URL(string: "https://sopuli.xyz/c/CoMaps")!
-            case .bluesky:
-                return URL(string: "https://bsky.app/profile/comaps.app")!
-            case .pixelfed:
-                return URL(string: "https://pixelfed.social/CoMaps")!
+            case .github:
+                return URL(string: "https://github.com/jawsh207/ReMap")!
             case .email:
                 return URL(string: "mailto:\(SocialMedia.emailAddress)")!
         }
@@ -66,18 +41,8 @@ enum SocialMedia: CaseIterable, Identifiable {
     /// The image text
     var image: Image {
         switch self {
-            case .codeberg:
-                return Image(.Brands.codeberg)
-            case .mastodon:
-                return Image(.Brands.mastodon)
-            case .matrix:
-                return Image(.Brands.matrix)
-            case .lemmy:
-                return Image(.Brands.lemmy)
-            case .bluesky:
-                return Image(.Brands.bluesky)
-            case .pixelfed:
-                return Image(.Brands.pixelfed)
+            case .github:
+                return Image(systemName: "chevron.left.forwardslash.chevron.right")
             case .email:
                 return Image(systemName: "envelope.fill")
         }

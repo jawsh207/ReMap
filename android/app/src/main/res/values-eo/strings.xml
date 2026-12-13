@@ -10,7 +10,7 @@
     <string name="download_has_failed">Elŝutado malsukcesis, frapu por provi denove</string>
     <string name="downloading">Elŝutado…</string>
     <string name="pref_alt_map_lang_handling_ignore_alternatives">Ne uzi aliajn lingvojn</string>
-    <string name="editor_category_unsuitable_text">ReMap nur povas aldoni simplajn lokojn, kaj ne urbojn, vojojn, lagojn, formojn de konstruaĵoj, ktp. Bonvolu aldoni tiajn aĵojn senpere al <a href="https://www.openstreetmap.org">OpenStreetMap.org</a>. Vidu nian <a href="https://www.comaps.app/support/advanced-map-editing/">gvidilon</a> por pli da instrukcioj.</string>
+    <string name="editor_category_unsuitable_text">ReMap nur povas aldoni simplajn lokojn, kaj ne urbojn, vojojn, lagojn, formojn de konstruaĵoj, ktp. Bonvolu aldoni tiajn aĵojn senpere al <a href="https://www.openstreetmap.org">OpenStreetMap.org</a>. Vidu nian <a href="https://github.com/jawsh207/ReMap">gvidilon</a> por pli da instrukcioj.</string>
     <string name="pref_alt_map_lang_handling_local_only">Preferi sisteman lingvon, kiu estas loka</string>
     <string name="offline_explanation_title">Senretaj mapoj</string>
     <string name="offline_explanation_text">Vi devas elŝuti mapon por vidi kaj navigi la lokon.\nElŝutu mapojn de lokoj vi volas vojaĝi.</string>
@@ -63,7 +63,7 @@
     <string name="address">Adreso</string>
     <string name="cant_change_this_setting">Agordoj de mapstokado estas nuntempe malŝaltitaj</string>
     <string name="downloading_is_active">Mapo elŝutiĝas nun</string>
-    <string name="my_position_share_sms">Vidu mian lokon per ReMap! %1$s aŭ %2$s. Ĉu vi ne havas senretajn mapojn? Elŝutu je https://www.comaps.app/download/</string>
+    <string name="my_position_share_sms">Vidu mian lokon per ReMap! %1$s aŭ %2$s. Ĉu vi ne havas senretajn mapojn? Elŝutu je https://github.com/jawsh207/ReMap</string>
     <string name="bookmark_share_email_subject">Sekvu la ligilo %1$s aŭ enigu la koordinatojn %2$s en vian mapapon por vidi tiun ĉi lokon.</string>
     <string name="my_position_share_email">Sekvu la ligilo %1$s aŭ enigu la koordinatojn %2$s en vian mapapon por vidi mian pozicion.</string>
     <string name="dialog_routing_error_location_not_found">Ne povas krei vojon. Viaj nunaj koordinatoj ne troviĝis per GPS.</string>
@@ -109,7 +109,7 @@
     <string name="downloader_check_updates_eol">Mapĝisdatigoj ne plu disponeblas por ĉi tiu versio de la apo. Bonvolu ĝisdatigi la apon!</string>
     <string name="downloader_check_updates_error">Eraro okazis dum kontrolado de ĝisdatigoj</string>
     <string name="description">Notoj</string>
-    <string name="share_bookmarks_email_body">Saluton!\n\nMi sendas miajn favoratojn. Bonvolu malfermi ilin per ReMap. Se ĝi ne estas instalita, vi povas elŝuti ĝin ĉi tie: https://www.comaps.app/download/\n\nĜuu vojaĝadon per ReMap!</string>
+    <string name="share_bookmarks_email_body">Saluton!\n\nMi sendas miajn favoratojn. Bonvolu malfermi ilin per ReMap. Se ĝi ne estas instalita, vi povas elŝuti ĝin ĉi tie: https://github.com/jawsh207/ReMap\n\nĜuu vojaĝadon per ReMap!</string>
     <string name="load_kmz_title">Ŝargante favoratojn</string>
     <string name="load_kmz_successful">Ŝargado de favoratoj sukcesis! Vi povas trovi ilin sur la mapo aŭ en la fenestro de favoratoj.</string>
     <string name="pref_backup_now_summary_empty_lists">Neniu favorato por sekurkopii</string>
@@ -321,9 +321,8 @@
     <string name="pref_left_button_disable">Malŝalti</string>
     <string name="pref_maplanguage_local">Loka lingvo</string>
     <string name="telegram_url">https://t.me/ReMapApp/</string>
-    <string name="instagram_url">https://www.instagram.com/comaps.app/</string>
-    <string name="tts_info_link">https://www.comaps.app/support/tts-configuration-guide-for-android/</string>
-    <string name="translated_om_site_url">https://comaps.app/eo/</string>
+    <string name="tts_info_link">https://github.com/jawsh207/ReMap</string>
+    <string name="translated_om_site_url">https://github.com/jawsh207/ReMap</string>
     <string name="osm_wiki_about_url">https://wiki.openstreetmap.org/wiki/About_OpenStreetMap</string>
     <string name="volume">Volumo</string>
     <string name="open_in_app">Malfermi en alia apo</string>
@@ -577,7 +576,7 @@
     <string name="routing_add_start_point">Serĉu aŭ frapu la mapon por aldoni deirpunkton de la itinero</string>
     <string name="routing_add_finish_point">Serĉu aŭ frapu la mapon por aldoni celpunkton</string>
     <string name="dialog_error_storage_title">Problemo pri aliro al la stokado</string>
-    <string name="dialog_error_storage_message">Ekstera stokado ne estas alirebla. La SD-karto eble estis forigita aŭ difektita, aŭ ĝia dosiersistemo estas nurlegebla. Bonvolu kontroli vian SD-karton aŭ kontakti nin ĉe support@comaps.app</string>
+    <string name="dialog_error_storage_message">Ekstera stokado ne estas alirebla. La SD-karto eble estis forigita aŭ difektita, aŭ ĝia dosiersistemo estas nurlegebla. Bonvolu kontroli vian SD-karton aŭ kontakti nin ĉe https://github.com/jawsh207/ReMap/issues</string>
     <string name="notification_channel_downloader">Map-elŝutilo</string>
     <string name="pref_tts_speedcams_auto">Averti pri troa rapideco</string>
     <string name="pref_tts_speedcams_always">Ĉiam averti</string>
@@ -743,6 +742,6 @@
     <string name="crashed">ReMap devas rekomenciĝi</string>
     <string name="restart">Restartigi ReMap nun</string>
     <string name="send_report">Sendi cimraporton</string>
-    <string name="crash_explainer"><![CDATA[Eraro okazis en ReMap. Bonvolu konsideri sendi cimraporton al niaj programistoj por helpi solvi la problemon. Ĉiuj cimraportoj enhavas vian nunan lokon kaj vian lastatempan serĉhistorion. Via retpoŝte sendita protokoldosiero estos traktata laŭ nia <a href="https://www.comaps.app/eo/privacy/">privateca politiko</a>.]]></string>
+    <string name="crash_explainer"><![CDATA[Eraro okazis en ReMap. Bonvolu konsideri sendi cimraporton al niaj programistoj por helpi solvi la problemon. Ĉiuj cimraportoj enhavas vian nunan lokon kaj vian lastatempan serĉhistorion. Via retpoŝte sendita protokoldosiero estos traktata laŭ nia <a href="https://github.com/jawsh207/ReMap">privateca politiko</a>.]]></string>
     <string name="crash_enable_logging">Vi ankaŭ povas ebligi protokoladon, tiel ke pli da informoj estos disponeblaj la venontan fojon kiam okazos kraŝo. La protokoloj restos en via aparato ĝis vi elektos sendi ilin. Protokoladon eblas denove malŝalti en la agordoj de ReMap.</string>
 </resources>

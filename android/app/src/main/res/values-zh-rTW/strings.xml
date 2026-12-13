@@ -149,7 +149,7 @@
     <string name="description">註釋</string>
     <!-- Email Subject when sharing bookmark list -->
     <string name="share_bookmarks_email_subject">我的 ReMap 最愛</string>
-    <string name="share_bookmarks_email_body">您好！\n\n附件是我的最愛，請在 ReMap 中打開。如果您沒有安裝 ReMap，可以在這裡下載: https://www.comaps.app/download/\n\n祝您使用 ReMap 旅行愉快！</string>
+    <string name="share_bookmarks_email_body">您好！\n\n附件是我的最愛，請在 ReMap 中打開。如果您沒有安裝 ReMap，可以在這裡下載: https://github.com/jawsh207/ReMap\n\n祝您使用 ReMap 旅行愉快！</string>
     <!-- message title of loading file -->
     <string name="load_kmz_title">正在載入最愛</string>
     <!-- Kmz file successful loading -->
@@ -168,8 +168,8 @@
     <string name="cant_change_this_setting">很抱歉，地圖儲存設定目前已停用</string>
     <!-- Alert message that downloading is in progress. -->
     <string name="downloading_is_active">地圖下載進行中</string>
-    <!-- Share my position using SMS, %1$@ contains om:// and %2$@ https://comaps.app link WITHOUT NAME. @NOTE non-ascii symbols in the link will result in max 70 characters SMS instead of 140. -->
-    <string name="my_position_share_sms">嘿，在 ReMap 查看我的目前的位置吧！請打開 %1$s 或 %2$s 鏈接，還沒安裝離線地圖？在此下載: https://www.comaps.app/download/</string>
+    <!-- Share my position using SMS, %1$@ contains om:// and %2$@ https://github.com/jawsh207/ReMap link WITHOUT NAME. @NOTE non-ascii symbols in the link will result in max 70 characters SMS instead of 140. -->
+    <string name="my_position_share_sms">嘿，在 ReMap 查看我的目前的位置吧！請打開 %1$s 或 %2$s 鏈接，還沒安裝離線地圖？在此下載: https://github.com/jawsh207/ReMap</string>
     <!-- Subject for emailed position -->
     <string name="my_position_share_email_subject">嗨，到 ReMap 查看我目前的位置！</string>
     <!-- Share button text which opens menu with more buttons, like Message, EMail, Facebook etc. -->
@@ -490,7 +490,7 @@
     <!-- To indicate the operator of ATMs, bicycle rentals, electric vehicle charging stations... -->
     <string name="operator">操作員: %s</string>
     <string name="editor_category_unsuitable_title">找不到合適的類別？</string>
-    <string name="editor_category_unsuitable_text">ReMap 只允許加入簡單的點類別，即無法添加城鎮、道路、湖泊、建築輪廓等類別。請直接向 <a href="https://www.openstreetmap.org">OpenStreetMap.org</a> 新增此類類別。請查看我們的<a href="https://www.comaps.app/support/advanced-map-editing/">指南</a>，以了解詳細的步驟說明。</string>
+    <string name="editor_category_unsuitable_text">ReMap 只允許加入簡單的點類別，即無法添加城鎮、道路、湖泊、建築輪廓等類別。請直接向 <a href="https://www.openstreetmap.org">OpenStreetMap.org</a> 新增此類類別。請查看我們的<a href="https://github.com/jawsh207/ReMap">指南</a>，以了解詳細的步驟說明。</string>
     <string name="downloader_no_downloaded_maps_title">您尚未下載任何地圖</string>
     <string name="downloader_no_downloaded_maps_message">下載地圖來尋找位置和離線瀏覽</string>
     <string name="current_location_unknown_error_title">目前位置未知</string>
@@ -563,7 +563,7 @@
     <string name="placepage_remove_stop">刪除停止</string>
     <string name="placepage_add_stop">新增中途點</string>
     <string name="dialog_error_storage_title">儲存空間存儲問題</string>
-    <string name="dialog_error_storage_message">外部儲存空間不可用，很可能是因為 SD 卡已移除、毀損，或檔案系統處於唯讀狀態。請進行檢查，然後透過 support@comaps.app 聯絡我們</string>
+    <string name="dialog_error_storage_message">外部儲存空間不可用，很可能是因為 SD 卡已移除、毀損，或檔案系統處於唯讀狀態。請進行檢查，然後透過 https://github.com/jawsh207/ReMap/issues 聯絡我們</string>
     <string name="setting_emulate_bad_storage">模擬不良儲存空間</string>
     <string name="error_enter_correct_name">請輸入正確的名稱</string>
     <string name="bookmark_lists">最愛列表</string>
@@ -726,7 +726,7 @@
     <!-- OpenStreetMap text on splash screen -->
     <string name="splash_subtitle">地圖資料來自 OpenStreetMap</string>
     <!-- Translated ReMap site, add new translations here: https://translate.codeberg.org/projects/comaps/website -->
-    <string name="translated_om_site_url">https://comaps.app/zh-Hant/</string>
+    <string name="translated_om_site_url">https://github.com/jawsh207/ReMap</string>
     <!-- Link to OSM wiki for Editor, Profile and About pages -->
     <string name="osm_wiki_about_url">https://wiki.openstreetmap.org/wiki/Zh-hant:關於OpenStreetMap</string>
     <!-- App Tip #00 -->
@@ -815,10 +815,9 @@
     <string name="uri_open_location_failed">沒有安裝可以打開該位置的應用程式</string>
     <!-- preference string for using auto theme only in navigation mode -->
     <string name="nav_auto">自動導航</string>
-    <string name="instagram_url">https://www.instagram.com/comaps.app/</string>
     <string name="comma_separated_pair">%1$s, %2$s</string>
     <string name="telegram_url">https://t.me/ReMapApp/</string>
-    <string name="tts_info_link">https://www.comaps.app/support/tts-configuration-guide-for-android/</string>
+    <string name="tts_info_link">https://github.com/jawsh207/ReMap</string>
     <string name="app_site_url">https://github.com/jawsh207/ReMap</string>
     <string name="saved">已儲存</string>
     <string name="error_enter_correct_fediverse_page">請輸入有效的 Mastodon 使用者名稱或網址</string>
@@ -1008,6 +1007,6 @@
     <string name="crashed">需要重新啟動 ReMap</string>
     <string name="restart">現在重新啟動 ReMap</string>
     <string name="send_report">傳送臭蟲報告</string>
-    <string name="crash_explainer"><![CDATA[ReMap 發生錯誤，請考慮傳送臭蟲報告給開發者，幫助我們解決問題。所有的臭蟲報告都會有目前位置與最近搜尋歷史，會依據 <a href="https://www.comaps.app/privacy/">隱私政策</a>處理您的傳送的 log 檔案。]]></string>
+    <string name="crash_explainer"><![CDATA[ReMap 發生錯誤，請考慮傳送臭蟲報告給開發者，幫助我們解決問題。所有的臭蟲報告都會有目前位置與最近搜尋歷史，會依據 <a href="https://github.com/jawsh207/ReMap">隱私政策</a>處理您的傳送的 log 檔案。]]></string>
     <string name="crash_enable_logging">您也可以啟用記錄功能，當下次當機時能夠提供更多資訊。Logs 會保存在您的裝置上，直到您要傳送為止。您可以在 ReMap 設定關閉記錄功能。</string>
 </resources>

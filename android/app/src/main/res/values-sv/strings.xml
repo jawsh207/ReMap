@@ -161,8 +161,8 @@
     <string name="cant_change_this_setting">Inställningarna för kartlagring är för närvarande inaktiverade</string>
     <!-- Alert message that downloading is in progress. -->
     <string name="downloading_is_active">Kartnedladdning pågår</string>
-    <!-- Share my position using SMS, %1$@ contains om:// and %2$@ https://comaps.app link WITHOUT NAME. @NOTE non-ascii symbols in the link will result in max 70 characters SMS instead of 140. -->
-    <string name="my_position_share_sms">Se min nuvarande position i ReMap! %1$s eller %2$s Har du inga offlinekartor? Ladda ner här: https://www.comaps.app/download/</string>
+    <!-- Share my position using SMS, %1$@ contains om:// and %2$@ https://github.com/jawsh207/ReMap link WITHOUT NAME. @NOTE non-ascii symbols in the link will result in max 70 characters SMS instead of 140. -->
+    <string name="my_position_share_sms">Se min nuvarande position i ReMap! %1$s eller %2$s Har du inga offlinekartor? Ladda ner här: https://github.com/jawsh207/ReMap</string>
     <!-- Subject for emailed position -->
     <string name="my_position_share_email_subject">Hej, se min nuvarande position på ReMap-kartan!</string>
     <!-- Share button text which opens menu with more buttons, like Message, EMail, Facebook etc. -->
@@ -464,7 +464,7 @@
     <!-- To indicate the operator of ATMs, bicycle rentals, electric vehicle charging stations... -->
     <string name="operator">Operatör: %s</string>
     <string name="editor_category_unsuitable_title">Hittar du ingen lämplig kategori?</string>
-    <string name="editor_category_unsuitable_text">I ReMap kan du bara lägga till enkla punktobjekt, inte städer, vägar, sjöar, byggnadskonturer och liknande. Lägg till sådana objekt direkt på <a href="https://www.openstreetmap.org">OpenStreetMap.org</a>. I vår <a href="https://www.comaps.app/support/advanced-map-editing/">guide</a> finns detaljerade steg-för-steg-instruktioner.</string>
+    <string name="editor_category_unsuitable_text">I ReMap kan du bara lägga till enkla punktobjekt, inte städer, vägar, sjöar, byggnadskonturer och liknande. Lägg till sådana objekt direkt på <a href="https://www.openstreetmap.org">OpenStreetMap.org</a>. I vår <a href="https://github.com/jawsh207/ReMap">guide</a> finns detaljerade steg-för-steg-instruktioner.</string>
     <string name="downloader_no_downloaded_maps_title">Du har inte laddat ner några kartor</string>
     <string name="downloader_no_downloaded_maps_message">Ladda ner kartor för att söka och navigera offline</string>
     <string name="current_location_unknown_error_title">Din nuvarande position är okänd</string>
@@ -530,7 +530,7 @@
     <string name="placepage_remove_stop">Ta bort stoppet</string>
     <string name="placepage_add_stop">Lägg till stopp</string>
     <string name="dialog_error_storage_title">Lagringsåtkomstproblem</string>
-    <string name="dialog_error_storage_message">Extern lagring är inte tillgänglig. SD-kortet kan ha tagits bort eller skadats, eller så är filsystemet skrivskyddat. Kontrollera SD-kortet eller kontakta oss på support@comaps.app</string>
+    <string name="dialog_error_storage_message">Extern lagring är inte tillgänglig. SD-kortet kan ha tagits bort eller skadats, eller så är filsystemet skrivskyddat. Kontrollera SD-kortet eller kontakta oss på https://github.com/jawsh207/ReMap/issues</string>
     <string name="setting_emulate_bad_storage">Simulera fel på lagringen</string>
     <string name="error_enter_correct_name">Ange ett korrekt namn</string>
     <string name="bookmark_lists">Favoritlistor</string>
@@ -681,7 +681,7 @@
     <!-- OpenStreetMap text on splash screen -->
     <string name="splash_subtitle">Kartdata från OpenStreetMap</string>
     <!-- Translated ReMap site -->
-    <string name="translated_om_site_url">https://comaps.app/sv/</string>
+    <string name="translated_om_site_url">https://github.com/jawsh207/ReMap</string>
     <!-- App Tip #00 -->
     <string name="app_tip_00">Tack för att du använder våra kartor som skapas av gemenskapen!</string>
     <!-- App tip #01 -->
@@ -778,15 +778,14 @@
     <string name="level_value_generic">Nivå: %s</string>
     <string name="download_map_title">Ladda ner översiktskartan för hela världen</string>
     <string name="disconnect_usb_cable_title">Koppla ur USB-kabel</string>
-    <string name="tts_info_link">https://www.comaps.app/support/tts-configuration-guide-for-android/</string>
+    <string name="tts_info_link">https://github.com/jawsh207/ReMap</string>
     <string name="editor_add_phone">Lägg till telefonnummer</string>
     <string name="delete_place_empty_comment_error">Vänligen förklara varför platsen raderas</string>
     <string name="empty_street_name_error">Ange ett gatunamn</string>
     <string name="connection_failure">Anslutningsfel</string>
     <string name="disk_error_title">Diskfel</string>
     <string name="enable_show_on_lock_screen">Visa på låsskärmen</string>
-    <string name="share_bookmarks_email_body">Hej!\n\nJag bifogar mina favoriter. Öppna dem i ReMap. Om du inte har appen installerad kan du ladda ner den här: https://www.comaps.app/download/\n\nTrevlig resa med ReMap!</string>
-    <string name="instagram_url">https://www.instagram.com/comaps.app/</string>
+    <string name="share_bookmarks_email_body">Hej!\n\nJag bifogar mina favoriter. Öppna dem i ReMap. Om du inte har appen installerad kan du ladda ner den här: https://github.com/jawsh207/ReMap\n\nTrevlig resa med ReMap!</string>
     <string name="telegram_url">https://t.me/ReMapApp/</string>
     <string name="osm_wiki_about_url">https://wiki.openstreetmap.org/wiki/Sv:Om_OpenStreetMap</string>
     <string name="change_map_locale">Kartspråk</string>

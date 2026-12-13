@@ -145,7 +145,7 @@
     <string name="description">Нататкі</string>
     <!-- Email Subject when sharing bookmark list -->
     <string name="share_bookmarks_email_subject">З вамі падзяліліся закладкамі Ogranic Maps</string>
-    <string name="share_bookmarks_email_body">Вітаю! \n \nУ далучаным файле мае закладкі з праграмы ReMap. Калі ласка, адкрыйце іх, калі ў вас усталяваны ReMap. Калі не, спампуйце праграму для вашай прылады iOS альбо Andriod па спасылцы: https://www.comaps.app/download/ \n \nПрыемных падарожжаў з ReMap!</string>
+    <string name="share_bookmarks_email_body">Вітаю! \n \nУ далучаным файле мае закладкі з праграмы ReMap. Калі ласка, адкрыйце іх, калі ў вас усталяваны ReMap. Калі не, спампуйце праграму для вашай прылады iOS альбо Andriod па спасылцы: https://github.com/jawsh207/ReMap \n \nПрыемных падарожжаў з ReMap!</string>
     <!-- message title of loading file -->
     <string name="load_kmz_title">Загрузка закладак</string>
     <!-- Kmz file successful loading -->
@@ -163,7 +163,7 @@
     <!-- Alert message that we can't run Map Storage settings due to some reasons. -->
     <string name="cant_change_this_setting">На жаль, налады сховішча карты зараз адключаны.</string>
     <!-- Alert message that downloading is in progress. -->
-    <string name="my_position_share_sms">Гэй, глядзі дзе я зараз на карце ReMap! %1$s або %2$s Няма афлайн-карт? Спампуй тут: https://www.comaps.app/download/</string>
+    <string name="my_position_share_sms">Гэй, глядзі дзе я зараз на карце ReMap! %1$s або %2$s Няма афлайн-карт? Спампуй тут: https://github.com/jawsh207/ReMap</string>
     <!-- Subject for emailed position -->
     <string name="my_position_share_email_subject">Гэй, глядзі дзе я зараз на мапе ReMap!</string>
     <!-- Share button text which opens menu with more buttons, like Message, EMail, Facebook etc. -->
@@ -470,7 +470,7 @@
     <!-- To indicate the operator of ATMs, bicycle rentals, electric vehicle charging stations... -->
     <string name="operator">Аператар: %s</string>
     <string name="editor_category_unsuitable_title">Няма прыдатнай катэгорыі?</string>
-    <string name="editor_category_unsuitable_text">ReMap дазваляе дадаваць на карту толькі простыя тыпы аб\'ектаў, гэта значыць без гарадоў, дарог, азёр і будынкаў. Калі ласка, дадавайце такія катэгорыі на сайце <a href="https://www.openstreetmap.org/">OpenStreetMap.org </a>. Мы таксама рэкамендуем азнаёміцца з <a href="https://www.comaps.app/support/advanced-map-editing/">падрабязнымі інструкцыямі і іншымі праграмамі для рэдагавання карты</a>.</string>
+    <string name="editor_category_unsuitable_text">ReMap дазваляе дадаваць на карту толькі простыя тыпы аб\'ектаў, гэта значыць без гарадоў, дарог, азёр і будынкаў. Калі ласка, дадавайце такія катэгорыі на сайце <a href="https://www.openstreetmap.org/">OpenStreetMap.org </a>. Мы таксама рэкамендуем азнаёміцца з <a href="https://github.com/jawsh207/ReMap">падрабязнымі інструкцыямі і іншымі праграмамі для рэдагавання карты</a>.</string>
     <string name="downloader_no_downloaded_maps_title">Вы не спампавалі ніводнай карты</string>
     <string name="downloader_no_downloaded_maps_message">Спампуйце карты, каб шукаць месцы і карыстацца навігацыяй без інтэрнэту.</string>
     <string name="current_location_unknown_error_title">Месцазнаходжанне невядома.</string>
@@ -539,7 +539,7 @@
     <string name="placepage_remove_stop">Выдаліць прыпынак</string>
     <string name="placepage_add_stop">Дадаць прыпынак</string>
     <string name="dialog_error_storage_title">Праблема з доступам да сховішча</string>
-    <string name="dialog_error_storage_message">Знешняе сховішча недаступна. Магчыма, SD-карта была вынята або пашкоджана ці файлавая сістэма даступна толькі для чытання. Праверце SD-карту або зважыцеся з намі праз support@comaps.app</string>
+    <string name="dialog_error_storage_message">Знешняе сховішча недаступна. Магчыма, SD-карта была вынята або пашкоджана ці файлавая сістэма даступна толькі для чытання. Праверце SD-карту або зважыцеся з намі праз https://github.com/jawsh207/ReMap/issues</string>
     <string name="setting_emulate_bad_storage">Эмуляваць дрэннае сховішча</string>
     <string name="error_enter_correct_name">Увядзіце правільную назву</string>
     <string name="bookmark_lists">Спісы</string>
@@ -703,7 +703,7 @@
     <!-- Telegram group url for the "?" About page -->
     <string name="telegram_url">https://t.me/ReMap_RU</string>
     <!-- Translated ReMap site -->
-    <string name="translated_om_site_url">https://comaps.app/ru/</string>
+    <string name="translated_om_site_url">https://github.com/jawsh207/ReMap</string>
     <!-- App Tip #00 -->
     <string name="app_tip_00">Дзякуй за выкарыстанне нашых карт, створаных супольнасцю!</string>
     <!-- App tip #01 -->
@@ -799,7 +799,7 @@
     <string name="disk_error">Немагчыма стварыць папку і перамясціць файлы на ўнутраную памяць прылады або SD-карту</string>
     <string name="error_enter_correct_facebook_page">Увядзіце сапраўдны вэб-адрас уліковага запісу ці імя старонкі Facebook</string>
     <string name="error_enter_correct_instagram_page">Увядзіце сапраўднае імя карыстальніка або спасылку Instagram</string>
-    <string name="tts_info_link">https://www.comaps.app/support/tts-configuration-guide-for-android/</string>
+    <string name="tts_info_link">https://github.com/jawsh207/ReMap</string>
     <plurals name="bookmarks_detect_message">
         <item quantity="one">Знойдзены %d файл. Вы можаце ўбачыць яго пасля пераўтварэння.</item>
         <item quantity="few">Знойдзена %d файлы. Вы можаце ўбачыць іх пасля пераўтварэння.</item>
@@ -810,7 +810,6 @@
     <string name="wikimedia_commons">Вікісховішча</string>
     <string name="comma_separated_pair">%1$s, %2$s</string>
     <string name="osm_wiki_about_url">https://wiki.openstreetmap.org/wiki/RU:О_проекте</string>
-    <string name="instagram_url">https://www.instagram.com/comaps.app/</string>
     <string name="panoramax">Фота Panoramax</string>
     <string name="app_site_url">https://github.com/jawsh207/ReMap</string>
     <string name="saved">Захавана</string>

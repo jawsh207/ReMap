@@ -149,7 +149,7 @@
     <string name="description">Notes</string>
     <!-- Email Subject when sharing bookmark list -->
     <string name="share_bookmarks_email_subject">Mes Favoris ReMap</string>
-    <string name="share_bookmarks_email_body">Bonjour,\n \nVous trouverez ci-joint mes Favoris, veuillez les ouvrir dans l’application ReMap. Si vous ne l’avez pas encore installée, vous pouvez télécharger l\'application depuis : https://www.comaps.app/download/ \n \nBon voyage avec ReMap !</string>
+    <string name="share_bookmarks_email_body">Bonjour,\n \nVous trouverez ci-joint mes Favoris, veuillez les ouvrir dans l’application ReMap. Si vous ne l’avez pas encore installée, vous pouvez télécharger l\'application depuis : https://github.com/jawsh207/ReMap \n \nBon voyage avec ReMap !</string>
     <!-- message title of loading file -->
     <string name="load_kmz_title">Chargement des favoris</string>
     <!-- Kmz file successful loading -->
@@ -168,8 +168,8 @@
     <string name="cant_change_this_setting">Désolé, le stockage des cartes n’est pas activé dans les paramètres actuellement</string>
     <!-- Alert message that downloading is in progress. -->
     <string name="downloading_is_active">Le téléchargement de la carte est en cours</string>
-    <!-- Share my position using SMS, %1$@ contains om:// and %2$@ https://comaps.app link WITHOUT NAME. @NOTE non-ascii symbols in the link will result in max 70 characters SMS instead of 140. -->
-    <string name="my_position_share_sms">Hé, regardez ma position actuelle sur ReMap ! %1$s ou %2$s. Les cartes hors ligne ne sont pas installées ? Téléchargez-les ici : https://www.comaps.app/download/</string>
+    <!-- Share my position using SMS, %1$@ contains om:// and %2$@ https://github.com/jawsh207/ReMap link WITHOUT NAME. @NOTE non-ascii symbols in the link will result in max 70 characters SMS instead of 140. -->
+    <string name="my_position_share_sms">Hé, regardez ma position actuelle sur ReMap ! %1$s ou %2$s. Les cartes hors ligne ne sont pas installées ? Téléchargez-les ici : https://github.com/jawsh207/ReMap</string>
     <!-- Share a position using EMail, %1$@ is https://comaps.at link WITH NAME and %2$@ is the geo url containing only coordinates  -->
   <string name="bookmark_share_email_subject">Suis ce lien %1$s ou copie ces coordonnées %2$s dans ton appli de cartes pour voir cette position.</string>
     <!-- Subject for emailed position -->
@@ -489,7 +489,7 @@
     <!-- To indicate the operator of ATMs, bicycle rentals, electric vehicle charging stations... -->
     <string name="operator">Opérateur : %s</string>
     <string name="editor_category_unsuitable_title">Vous ne trouvez pas de catégorie appropriée ?</string>
-    <string name="editor_category_unsuitable_text">ReMap ne permet d\'ajouter que des points simples ; il ne permet pas d\'ajouter des villes, des routes, des lacs, les contours des bâtiments, etc. Veuillez ajouter ces catégories directement sur <a href="https://www.openstreetmap.org">OpenStreetMap.org</a>. Consultez notre <a href="https://www.comaps.app/support/advanced-map-editing/">guide</a> pour obtenir des instructions détaillées étape par étape.</string>
+    <string name="editor_category_unsuitable_text">ReMap ne permet d\'ajouter que des points simples ; il ne permet pas d\'ajouter des villes, des routes, des lacs, les contours des bâtiments, etc. Veuillez ajouter ces catégories directement sur <a href="https://www.openstreetmap.org">OpenStreetMap.org</a>. Consultez notre <a href="https://github.com/jawsh207/ReMap">guide</a> pour obtenir des instructions détaillées étape par étape.</string>
     <string name="downloader_no_downloaded_maps_title">Vous n’avez téléchargé aucune carte</string>
     <string name="downloader_no_downloaded_maps_message">Télécharger des cartes pour rechercher un lieu et utiliser la navigation hors ligne</string>
     <string name="current_location_unknown_error_title">L’emplacement actuel est inconnu</string>
@@ -561,7 +561,7 @@
     <string name="placepage_remove_stop">Supprimer l’arrêt</string>
     <string name="placepage_add_stop">Ajouter un arrêt</string>
     <string name="dialog_error_storage_title">Problème d’accès au stockage</string>
-    <string name="dialog_error_storage_message">Le stockage externe n’est pas disponible. La carte SD a probablement été enlevée, endommagée ou le système est en lecture seule. Veuillez vérifier votre carte SD ou nous contacter via support@comaps.app</string>
+    <string name="dialog_error_storage_message">Le stockage externe n’est pas disponible. La carte SD a probablement été enlevée, endommagée ou le système est en lecture seule. Veuillez vérifier votre carte SD ou nous contacter via https://github.com/jawsh207/ReMap/issues</string>
     <string name="setting_emulate_bad_storage">Émuler le mauvais stockage</string>
     <string name="error_enter_correct_name">Veuillez saisir un nom correct</string>
     <string name="bookmark_lists">Listes de favoris</string>
@@ -730,7 +730,7 @@
     <!-- OpenStreetMap text on splash screen -->
     <string name="splash_subtitle">Données cartographiques d’OpenStreetMap</string>
     <!-- Translated ReMap site, add new translations here: https://translate.codeberg.org/projects/comaps/website -->
-    <string name="translated_om_site_url">https://comaps.app/fr/</string>
+    <string name="translated_om_site_url">https://github.com/jawsh207/ReMap</string>
     <!-- Link to OSM wiki for Editor, Profile and About pages -->
     <string name="osm_wiki_about_url">https://wiki.openstreetmap.org/wiki/FR:À_propos_d’OpenStreetMap</string>
     <!-- App Tip #00 -->
@@ -819,13 +819,12 @@
     <string name="uri_open_location_failed">Aucune application installée ne permet d’ouvrir l’emplacement</string>
     <!-- preference string for using auto theme only in navigation mode -->
     <string name="nav_auto">Auto dans la navigation</string>
-    <string name="tts_info_link">https://www.comaps.app/support/tts-configuration-guide-for-android/</string>
+    <string name="tts_info_link">https://github.com/jawsh207/ReMap</string>
     <string name="wikimedia_commons">Wikimedia Commons</string>
     <string name="comma_separated_pair">%1$s, %2$s</string>
     <string name="navigation_stop_button">Stop</string>
     <string name="telegram_url">https://t.me/ReMapApp</string>
     <string name="app_site_url">https://github.com/jawsh207/ReMap</string>
-    <string name="instagram_url">https://www.instagram.com/comaps.app/</string>
     <string name="error_enter_correct_bluesky_page">Saisissez un nom d’utilisateur ou une adresse web Bluesky correct</string>
     <string name="error_enter_correct_fediverse_page">Saisissez un nom d’utilisateur ou une adresse web Mastodon correct</string>
     <string name="saved">Enregistré</string>
@@ -1014,6 +1013,6 @@
     <string name="crashed">ReMap doit être redémarré</string>
     <string name="restart">Redémarrer ReMap maintenant</string>
     <string name="send_report">Envoyer un rapport de bogue</string>
-    <string name="crash_explainer"><![CDATA[Une erreur s\'est produite dans ReMap. Nous vous invitons à envoyer un rapport de bogue à nos développeurs afin de nous aider à résoudre ce problème. Tous les rapports de bogue contiennent votre position actuelle et l\'historique de vos recherches récentes. Le fichier journal que vous nous envoyez par e-mail sera traité conformément à notre <a href="https://www.comaps.app/privacy/">politique de confidentialité</a>.]]></string>
+    <string name="crash_explainer"><![CDATA[Une erreur s\'est produite dans ReMap. Nous vous invitons à envoyer un rapport de bogue à nos développeurs afin de nous aider à résoudre ce problème. Tous les rapports de bogue contiennent votre position actuelle et l\'historique de vos recherches récentes. Le fichier journal que vous nous envoyez par e-mail sera traité conformément à notre <a href="https://github.com/jawsh207/ReMap">politique de confidentialité</a>.]]></string>
     <string name="crash_enable_logging">Vous pouvez également activer la journalisation afin de disposer de plus d\'informations la prochaine fois qu\'un plantage se produira. Les fichiers journaux resteront sur votre appareil jusqu\'à ce que vous décidiez de les envoyer. Vous pouvez désactiver la journalisation dans les paramètres de ReMap.</string>
 </resources>

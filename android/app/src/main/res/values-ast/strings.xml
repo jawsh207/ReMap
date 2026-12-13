@@ -154,10 +154,9 @@
     <string name="select_option">Esbilla una opción</string>
     <string name="choose_color">Escueyi un color</string>
     <string name="telegram_url">https://t.me/ReMapApp/</string>
-    <string name="translated_om_site_url">https://comaps.app/</string>
+    <string name="translated_om_site_url">https://github.com/jawsh207/ReMap</string>
     <string name="osm_wiki_about_url">https://wiki.openstreetmap.org/wiki/About_OpenStreetMap</string>
-    <string name="tts_info_link">https://www.comaps.app/support/tts-configuration-guide-for-android/</string>
-    <string name="instagram_url">https://www.instagram.com/comaps.app/</string>
+    <string name="tts_info_link">https://github.com/jawsh207/ReMap</string>
     <string name="wikimedia_commons">Wikimedia Commons</string>
     <string name="panoramax">Panoramax Foto</string>
     <string name="app_site_url">https://github.com/jawsh207/ReMap</string>

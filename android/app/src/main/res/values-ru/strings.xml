@@ -149,7 +149,7 @@
     <string name="description">Примечание</string>
     <!-- Email Subject when sharing bookmark list -->
     <string name="share_bookmarks_email_subject">Мои избранные места в ReMap</string>
-    <string name="share_bookmarks_email_body">Здравствуйте! \n \nВ прикреплённом файле мои избранные места; откройте их в ReMap. Если у вас не установлен ReMap, приложение можно скачать отсюда: https://www.comaps.app/download/ \n \nПриятного путешествия с ReMap!</string>
+    <string name="share_bookmarks_email_body">Здравствуйте! \n \nВ прикреплённом файле мои избранные места; откройте их в ReMap. Если у вас не установлен ReMap, приложение можно скачать отсюда: https://github.com/jawsh207/ReMap \n \nПриятного путешествия с ReMap!</string>
     <!-- message title of loading file -->
     <string name="load_kmz_title">Загрузка избранных</string>
     <!-- Kmz file successful loading -->
@@ -168,8 +168,8 @@
     <string name="cant_change_this_setting">Извините, выбор места размещения карт сейчас недоступен</string>
     <!-- Alert message that downloading is in progress. -->
     <string name="downloading_is_active">Идет процесс скачивание карты</string>
-    <!-- Share my position using SMS, %1$@ contains om:// and %2$@ https://comaps.app link WITHOUT NAME. @NOTE non-ascii symbols in the link will result in max 70 characters SMS instead of 140. -->
-    <string name="my_position_share_sms">Смотри где я сейчас! Жми %1$s или %2$s Нету автономных карт? Скачай тут https://www.comaps.app/download/</string>
+    <!-- Share my position using SMS, %1$@ contains om:// and %2$@ https://github.com/jawsh207/ReMap link WITHOUT NAME. @NOTE non-ascii symbols in the link will result in max 70 characters SMS instead of 140. -->
+    <string name="my_position_share_sms">Смотри где я сейчас! Жми %1$s или %2$s Нету автономных карт? Скачай тут https://github.com/jawsh207/ReMap</string>
     <!-- Subject for emailed position -->
     <string name="my_position_share_email_subject">Смотри моё текущее местоположение на карте ReMap!</string>
     <!-- Share button text which opens menu with more buttons, like Message, EMail, Facebook etc. -->
@@ -486,7 +486,7 @@
     <!-- To indicate the operator of ATMs, bicycle rentals, electric vehicle charging stations... -->
     <string name="operator">Оператор: %s</string>
     <string name="editor_category_unsuitable_title">Нет подходящей категории?</string>
-    <string name="editor_category_unsuitable_text">ReMap может добавлять на карту только простые типы объектов. Города, дороги, озёра, контуры зданий, и т.д. через ReMap добавить нельзя. Пожалуйста, добавляйте такие категории напрямую на сайте <a href="https://www.openstreetmap.org">OpenStreetMap.org</a>. Ознакомьтесь с нашим <a href="https://www.comaps.app/support/advanced-map-editing/">гайдом</a> для подробных пошаговых инструкций.</string>
+    <string name="editor_category_unsuitable_text">ReMap может добавлять на карту только простые типы объектов. Города, дороги, озёра, контуры зданий, и т.д. через ReMap добавить нельзя. Пожалуйста, добавляйте такие категории напрямую на сайте <a href="https://www.openstreetmap.org">OpenStreetMap.org</a>. Ознакомьтесь с нашим <a href="https://github.com/jawsh207/ReMap">гайдом</a> для подробных пошаговых инструкций.</string>
     <string name="downloader_no_downloaded_maps_title">У вас нет загруженных карт</string>
     <string name="downloader_no_downloaded_maps_message">Скачайте необходимые карты, чтобы находить места и пользоваться ведением без интернета</string>
     <string name="current_location_unknown_error_title">Текущее местоположение неизвестно</string>
@@ -559,7 +559,7 @@
     <string name="placepage_remove_stop">Удалить остановку</string>
     <string name="placepage_add_stop">Добавить остановку</string>
     <string name="dialog_error_storage_title">Проблема с доступом к хранилищу</string>
-    <string name="dialog_error_storage_message">Внешняя память устройства недоступна, возможно SD карта была удалена, повреждена или файловая система доступна только для чтения. Проверьте это и свяжитесь, пожалуйста, с нами support@comaps.app</string>
+    <string name="dialog_error_storage_message">Внешняя память устройства недоступна, возможно SD карта была удалена, повреждена или файловая система доступна только для чтения. Проверьте это и свяжитесь, пожалуйста, с нами https://github.com/jawsh207/ReMap/issues</string>
     <string name="setting_emulate_bad_storage">Эмуляция ошибки с внешней памятью</string>
     <string name="error_enter_correct_name">Пожалуйста, введите название правильно</string>
     <string name="bookmark_lists">Списки Избранных</string>
@@ -735,9 +735,9 @@
     <!-- Telegram group url for the "?" About page -->
     <string name="telegram_url">https://t.me/ReMap_RU</string>
     <!-- A link to the TTS FAQ -->
-    <string name="tts_info_link">https://www.comaps.app/support/tts-configuration-guide-for-android/</string>
+    <string name="tts_info_link">https://github.com/jawsh207/ReMap</string>
     <!-- Translated ReMap site -->
-    <string name="translated_om_site_url">https://comaps.app/ru/</string>
+    <string name="translated_om_site_url">https://github.com/jawsh207/ReMap</string>
     <!-- Link to OSM wiki for Editor, Profile and About pages -->
     <string name="osm_wiki_about_url">https://wiki.openstreetmap.org/wiki/RU:О_проекте</string>
     <!-- App Tip #00 -->
@@ -827,7 +827,6 @@
     <!-- preference string for using auto theme only in navigation mode -->
     <string name="nav_auto">Авто в навигации</string>
     <string name="wikimedia_commons">Викисклад</string>
-    <string name="instagram_url">https://www.instagram.com/comaps.app/</string>
     <string name="comma_separated_pair">%1$s, %2$s</string>
     <string name="error_enter_correct_bluesky_page">Введите имя пользователя Bluesky или веб-адрес</string>
     <string name="error_enter_correct_fediverse_page">Введите имя пользователя Mastodon или веб-адрес</string>

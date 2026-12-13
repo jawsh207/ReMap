@@ -147,7 +147,7 @@
     <string name="description">הערות</string>
     <!-- Email Subject when sharing bookmark list -->
     <string name="share_bookmarks_email_subject">הסימניות שלי ב־ReMap</string>
-    <string name="share_bookmarks_email_body">שלום! \n \nמצורפים המועדפים שלי; נא לפתוח אותם ב־ReMap. אם צריך, ניתן להוריד את היישום מכאן: https://www.comaps.app/download/ \n \nניווט נעים עם ReMap!</string>
+    <string name="share_bookmarks_email_body">שלום! \n \nמצורפים המועדפים שלי; נא לפתוח אותם ב־ReMap. אם צריך, ניתן להוריד את היישום מכאן: https://github.com/jawsh207/ReMap \n \nניווט נעים עם ReMap!</string>
     <!-- message title of loading file -->
     <string name="load_kmz_title">המועדפים נטענים</string>
     <!-- Kmz file successful loading -->
@@ -166,8 +166,8 @@
     <string name="cant_change_this_setting">הגדרות אחסון המפות מושבתות כרגע, עמך הסליחה</string>
     <!-- Alert message that downloading is in progress. -->
     <string name="downloading_is_active">הורדת המפה מתבצעת כעת</string>
-    <!-- Share my position using SMS, %1$@ contains om:// and %2$@ https://comaps.app link WITHOUT NAME. @NOTE non-ascii symbols in the link will result in max 70 characters SMS instead of 140. -->
-    <string name="my_position_share_sms">כאן אפשר לצפות במיקום הנוכחי שלי עם ReMap!‏ %1$s או %2$s, אין לכם מפות ללא חיבור לרשת? אפשר להוריד מכאן: https://www.comaps.app/download/</string>
+    <!-- Share my position using SMS, %1$@ contains om:// and %2$@ https://github.com/jawsh207/ReMap link WITHOUT NAME. @NOTE non-ascii symbols in the link will result in max 70 characters SMS instead of 140. -->
+    <string name="my_position_share_sms">כאן אפשר לצפות במיקום הנוכחי שלי עם ReMap!‏ %1$s או %2$s, אין לכם מפות ללא חיבור לרשת? אפשר להוריד מכאן: https://github.com/jawsh207/ReMap</string>
     <!-- Subject for emailed position -->
     <string name="my_position_share_email_subject">היי, בדקו את המיקום הנוכחי שלי במפה של ReMap!</string>
     <!-- Share button text which opens menu with more buttons, like Message, EMail, Facebook etc. -->
@@ -472,7 +472,7 @@
     <!-- To indicate the operator of ATMs, bicycle rentals, electric vehicle charging stations... -->
     <string name="operator">מפעיל: %s</string>
     <string name="editor_category_unsuitable_title">לא מוצאים קטגוריה מתאימה?</string>
-    <string name="editor_category_unsuitable_text">באמצעות ReMap ניתן להוסיף קטגוריות נקודה פשוטות בלבד, כלומר לא ניתן להוסיף עיירות, כבישים, אגמים, מבנים וכו\'. אנא הוסיפו קטגוריות כאלה ישירות ל-<a href="https://www.openstreetmap.org">OpenStreetMap.org</a>. עיינו <a href="https://www.comaps.app/support/advanced-map-editing/">במדריך</a> שלנו לקבלת הוראות מפורטות.</string>
+    <string name="editor_category_unsuitable_text">באמצעות ReMap ניתן להוסיף קטגוריות נקודה פשוטות בלבד, כלומר לא ניתן להוסיף עיירות, כבישים, אגמים, מבנים וכו\'. אנא הוסיפו קטגוריות כאלה ישירות ל-<a href="https://www.openstreetmap.org">OpenStreetMap.org</a>. עיינו <a href="https://github.com/jawsh207/ReMap">במדריך</a> שלנו לקבלת הוראות מפורטות.</string>
     <string name="downloader_no_downloaded_maps_title">לא הורדת אף מפה</string>
     <string name="downloader_no_downloaded_maps_message">יש להוריד מפה בשביל לחפש ולנווט ללא חיבור לאינטרנט</string>
     <string name="current_location_unknown_error_title">המיקום הנוכחי אינו ידוע</string>
@@ -544,7 +544,7 @@
     <string name="placepage_remove_stop">הסר עצירה</string>
     <string name="placepage_add_stop">הוספת עצירה</string>
     <string name="dialog_error_storage_title">בעיית גישה לאחסון</string>
-    <string name="dialog_error_storage_message">לא ניתן לגשת לאחסון החיצוני. ייתכן כי כרטיס הזיכרון הוסר, נפגם, או שמערכת הקבצים היא לקריאה בלבד. נא לבדוק את כרטיס הזיכרון או ליצור איתנו קשר בכתובת support@comaps.app</string>
+    <string name="dialog_error_storage_message">לא ניתן לגשת לאחסון החיצוני. ייתכן כי כרטיס הזיכרון הוסר, נפגם, או שמערכת הקבצים היא לקריאה בלבד. נא לבדוק את כרטיס הזיכרון או ליצור איתנו קשר בכתובת https://github.com/jawsh207/ReMap/issues</string>
     <string name="setting_emulate_bad_storage">בצע אמולציה לאחסון רע</string>
     <string name="error_enter_correct_name">נא להזין שם תקין</string>
     <string name="bookmark_lists">רשימות מועדפים</string>
@@ -800,9 +800,8 @@
     <string name="nav_auto">אוטומטי בניווט</string>
     <string name="telegram_url">https://t.me/ReMapApp</string>
     <string name="osm_wiki_about_url">https://wiki.openstreetmap.org/wiki/About_OpenStreetMap</string>
-    <string name="translated_om_site_url">https://comaps.app</string>
-    <string name="tts_info_link">https://www.comaps.app/support/tts-configuration-guide-for-android</string>
-    <string name="instagram_url">https://www.instagram.com/comaps.app</string>
+    <string name="translated_om_site_url">https://github.com/jawsh207/ReMap</string>
+    <string name="tts_info_link">https://github.com/jawsh207/ReMap</string>
     <string name="wikimedia_commons">ויקישיתוף</string>
     <string name="panoramax">תמונת Panoramax</string>
     <string name="app_site_url">https://github.com/jawsh207/ReMap</string>

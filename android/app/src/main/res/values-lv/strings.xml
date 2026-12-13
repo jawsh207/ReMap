@@ -147,7 +147,7 @@
     <string name="description">Piezīmes</string>
     <!-- Email Subject when sharing bookmark list -->
     <string name="share_bookmarks_email_subject">Mana “ReMap” izlase</string>
-    <string name="share_bookmarks_email_body">Sveiciens! \n \nPielikumā ir mana izlase. Lūgums atvērt to lietotnē “ReMap”. Ja tā nav uzstādīta, to var iegūt šeit: https://www.comaps.app/download/ \n \nIzbaudi ceļošanu ar “ReMap”!</string>
+    <string name="share_bookmarks_email_body">Sveiciens! \n \nPielikumā ir mana izlase. Lūgums atvērt to lietotnē “ReMap”. Ja tā nav uzstādīta, to var iegūt šeit: https://github.com/jawsh207/ReMap \n \nIzbaudi ceļošanu ar “ReMap”!</string>
     <!-- message title of loading file -->
     <string name="load_kmz_title">Ielādē izlasi</string>
     <!-- Kmz file successful loading -->
@@ -166,8 +166,8 @@
     <string name="cant_change_this_setting">Atvainojamies, karšu krātuves iestatījumi šobrīd ir atspējoti</string>
     <!-- Alert message that downloading is in progress. -->
     <string name="downloading_is_active">Tagad notiek kartes lejupielāde</string>
-    <!-- Share my position using SMS, %1$@ contains om:// and %2$@ https://comaps.app link WITHOUT NAME. @NOTE non-ascii symbols in the link will result in max 70 characters SMS instead of 140. -->
-    <string name="my_position_share_sms">Apskatiet manu atrašanās vietu „ReMap“ lietotnē! %1$s vai %2$s Vai Jums nav nesaistes kartes? Lejupielādējiet to: https://www.comaps.app/download/</string>
+    <!-- Share my position using SMS, %1$@ contains om:// and %2$@ https://github.com/jawsh207/ReMap link WITHOUT NAME. @NOTE non-ascii symbols in the link will result in max 70 characters SMS instead of 140. -->
+    <string name="my_position_share_sms">Apskatiet manu atrašanās vietu „ReMap“ lietotnē! %1$s vai %2$s Vai Jums nav nesaistes kartes? Lejupielādējiet to: https://github.com/jawsh207/ReMap</string>
     <!-- Subject for emailed position -->
     <string name="my_position_share_email_subject">Sveiciens! Apskati manu atrašanās vietu ReMap kartē!</string>
     <!-- Share button text which opens menu with more buttons, like Message, EMail, Facebook etc. -->
@@ -476,7 +476,7 @@
     <!-- To indicate the operator of ATMs, bicycle rentals, electric vehicle charging stations... -->
     <string name="operator">Operators: %s</string>
     <string name="editor_category_unsuitable_title">Vai neatrodat atbilstošu kategoriju?</string>
-    <string name="editor_category_unsuitable_text">ReMap ļauj pievienot tikai vienkāršu punktu kategorijas, tā nevar pievienot pilsētas, ceļus, ezerus, ēku aprises utt.. Šādas kategorijas lūdzam pievienot tiešā veidā <a href="https://www.openstreetmap.org">OpenStreetMap.org</a>. Lai uzzinātu, kā to izdarīt, jāseko norādēm <a href="https://www.comaps.app/support/advanced-map-editing/">rokasgrāmatā</a>.</string>
+    <string name="editor_category_unsuitable_text">ReMap ļauj pievienot tikai vienkāršu punktu kategorijas, tā nevar pievienot pilsētas, ceļus, ezerus, ēku aprises utt.. Šādas kategorijas lūdzam pievienot tiešā veidā <a href="https://www.openstreetmap.org">OpenStreetMap.org</a>. Lai uzzinātu, kā to izdarīt, jāseko norādēm <a href="https://github.com/jawsh207/ReMap">rokasgrāmatā</a>.</string>
     <string name="downloader_no_downloaded_maps_title">Ierīcē nav lejupielādētu karšu</string>
     <string name="downloader_no_downloaded_maps_message">Lejupielādē kartes, lai meklētu un saņemtu pārvietošanās norādes bezsaistē</string>
     <string name="current_location_unknown_error_title">Pašreizējā atrašanās vieta nav zināma</string>
@@ -549,7 +549,7 @@
     <string name="placepage_remove_stop">Noņemt starppunktu</string>
     <string name="placepage_add_stop">Pievienot starppunktu</string>
     <string name="dialog_error_storage_title">Krātuves pieejas problēma</string>
-    <string name="dialog_error_storage_message">Ārējā krātuve nav pieejama. Iespējams, ir izņemta vai bojāta SD karte, vai arī datņu sistēma ir tikai lasāma. Pārbaudiet savu SD karti vai sazinieties ar mums, rakstot uz support@comaps.app</string>
+    <string name="dialog_error_storage_message">Ārējā krātuve nav pieejama. Iespējams, ir izņemta vai bojāta SD karte, vai arī datņu sistēma ir tikai lasāma. Pārbaudiet savu SD karti vai sazinieties ar mums, rakstot uz https://github.com/jawsh207/ReMap/issues</string>
     <string name="setting_emulate_bad_storage">Simulēt bojātu krātuvi</string>
     <string name="error_enter_correct_name">Ierakstiet pareizu nosaukumu</string>
     <string name="bookmark_lists">Izlases saraksti</string>
@@ -784,7 +784,7 @@
     <string name="stop_without_saving">Pārtraukt bez saglabāšanas</string>
     <string name="osm_wiki_about_url">https://wiki.openstreetmap.org/wiki/About_OpenStreetMap</string>
     <string name="comma_separated_pair">%1$s, %2$s</string>
-    <string name="translated_om_site_url">https://comaps.app/</string>
+    <string name="translated_om_site_url">https://github.com/jawsh207/ReMap</string>
     <string name="continue_recording">Turpināt ierakstīšanu</string>
     <string name="track_recording_alert_title">Pievienot izlasei?</string>
     <string name="editor_other_info">Piezīme OpenStreetMap brīvprātigajiem (nav obligāts)</string>
@@ -797,8 +797,7 @@
     <string name="editor_note_hint">Aprakstiet kļūdas kartē vai lietas, ko nevar izlabot, izmantojot ReMap</string>
     <string name="aa_request_permission_activity_text">ReMap lietotnei ir nepieciešama atrašanās vietas atļauja sekmīgai Android Auto darbībai</string>
     <string name="telegram_url">https://t.me/ReMapApp/</string>
-    <string name="instagram_url">https://www.instagram.com/comaps.app/</string>
-    <string name="tts_info_link">https://www.comaps.app/support/tts-configuration-guide-for-android/</string>
+    <string name="tts_info_link">https://github.com/jawsh207/ReMap</string>
     <string name="panoramax">Panoramax attēls</string>
     <string name="app_site_url">https://github.com/jawsh207/ReMap</string>
     <string name="saved">Saglabāts</string>

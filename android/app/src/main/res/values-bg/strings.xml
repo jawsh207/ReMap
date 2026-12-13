@@ -161,7 +161,7 @@
     <string name="cant_change_this_setting">Съжаляваме, но настройките за съхранение на карти в момента са деактивирани.</string>
     <!-- Alert message that downloading is in progress. -->
     <string name="downloading_is_active">Изтеглянето на картата вече е в ход.</string>
-    <!-- Share my position using SMS, %1$@ contains om:// and %2$@ https://comaps.app link WITHOUT NAME. @NOTE non-ascii symbols in the link will result in max 70 characters SMS instead of 140. -->
+    <!-- Share my position using SMS, %1$@ contains om:// and %2$@ https://github.com/jawsh207/ReMap link WITHOUT NAME. @NOTE non-ascii symbols in the link will result in max 70 characters SMS instead of 140. -->
     <string name="my_position_share_sms">Хей, виж текущото ми местоположение в ReMap! %1$s или %2$s</string>
     <!-- Subject for emailed position -->
     <string name="my_position_share_email_subject">Хей, виж текущото ми местоположение на картата в ReMap!</string>
@@ -448,7 +448,7 @@
     <!-- To indicate the operator of ATMs, bicycle rentals, electric vehicle charging stations... -->
     <string name="operator">Оператор: %s</string>
     <string name="editor_category_unsuitable_title">Не можете да намерите подходяща категория?</string>
-    <string name="editor_category_unsuitable_text">ReMap позволява да се добавят само прости категории точки, т.е. без градове, пътища, езера, очертания на сгради и т.н. Моля, добавяйте такива категории директно в <a href="https://www.openstreetmap.org">OpenStreetMap.org</a>. Вижте нашето <a href="https://www.comaps.app/support/advanced-map-editing/">ръководство</a> за подробни инструкции стъпка по стъпка.</string>
+    <string name="editor_category_unsuitable_text">ReMap позволява да се добавят само прости категории точки, т.е. без градове, пътища, езера, очертания на сгради и т.н. Моля, добавяйте такива категории директно в <a href="https://www.openstreetmap.org">OpenStreetMap.org</a>. Вижте нашето <a href="https://github.com/jawsh207/ReMap">ръководство</a> за подробни инструкции стъпка по стъпка.</string>
     <string name="downloader_no_downloaded_maps_title">Не сте изтеглили никакви карти</string>
     <string name="downloader_no_downloaded_maps_message">Изтеглете картите, от които се нуждаете, за да намирате места и да навигирате без интернет.</string>
     <string name="current_location_unknown_error_title">Настоящото местоположение е неизвестно.</string>
@@ -510,7 +510,7 @@
     <string name="placepage_remove_stop">Премахване на спирка</string>
     <string name="placepage_add_stop">Добавяне на спирка</string>
     <string name="dialog_error_storage_title">Проблем с достъпа до хранилището</string>
-    <string name="dialog_error_storage_message">Външната памет на устройството не е налична, SD картата може да е била извадена, повредена или файловата система е само за четене. Проверете това и се свържете с нас support@comaps.app</string>
+    <string name="dialog_error_storage_message">Външната памет на устройството не е налична, SD картата може да е била извадена, повредена или файловата система е само за четене. Проверете това и се свържете с нас https://github.com/jawsh207/ReMap/issues</string>
     <string name="setting_emulate_bad_storage">Емулация на грешки с външна памет</string>
     <string name="error_enter_correct_name">Моля, въведете правилно име</string>
     <string name="bookmark_lists">Списъци</string>
@@ -724,7 +724,7 @@
     <string name="nav_auto">Автоматично в навигацията</string>
     <string name="parks">Паркове</string>
     <string name="deep_purple">Тъмно Лилаво</string>
-    <string name="tts_info_link">https://www.comaps.app/support/tts-configuration-guide-for-android/</string>
+    <string name="tts_info_link">https://github.com/jawsh207/ReMap</string>
     <string name="placepage_distance">Разстояние</string>
     <string name="menu">Меню</string>
     <string name="light_blue">Светло Синьо</string>
@@ -742,7 +742,6 @@
     <string name="parkings">Паркинги</string>
     <string name="fuel_places">Бензиностанции</string>
     <string name="telegram_url">https://t.me/ReMapApp/</string>
-    <string name="instagram_url">https://www.instagram.com/comaps.app/</string>
     <string name="moreyear_ago_sorttype">Преди повече от година</string>
     <string name="deep_orange">Тъмно Оранжево</string>
     <string name="maps_storage_free_size">%1$s свободни от %2$s</string>
@@ -763,7 +762,7 @@
     <string name="miles_per_hour">мили/ч</string>
     <string name="animals">Животни</string>
     <string name="buildings">Сгради</string>
-    <string name="translated_om_site_url">https://comaps.app/</string>
+    <string name="translated_om_site_url">https://github.com/jawsh207/ReMap</string>
     <string name="hotels">Хотели</string>
     <string name="others_sorttype">Други</string>
     <string name="month_ago_sorttype">Преди месец</string>

@@ -161,8 +161,8 @@
     <string name="cant_change_this_setting">Maaf, pengaturan Penyimpanan Peta saat ini sedang nonaktif</string>
     <!-- Alert message that downloading is in progress. -->
     <string name="downloading_is_active">Pengunduhan peta sedang berlangsung</string>
-    <!-- Share my position using SMS, %1$@ contains om:// and %2$@ https://comaps.app link WITHOUT NAME. @NOTE non-ascii symbols in the link will result in max 70 characters SMS instead of 140. -->
-    <string name="my_position_share_sms">Lihat lokasi saya saat ini di ReMap! %1$s atau %2$s Belum punya peta offline? Unduh di sini: https://www.comaps.app/download/</string>
+    <!-- Share my position using SMS, %1$@ contains om:// and %2$@ https://github.com/jawsh207/ReMap link WITHOUT NAME. @NOTE non-ascii symbols in the link will result in max 70 characters SMS instead of 140. -->
+    <string name="my_position_share_sms">Lihat lokasi saya saat ini di ReMap! %1$s atau %2$s Belum punya peta offline? Unduh di sini: https://github.com/jawsh207/ReMap</string>
     <!-- Subject for emailed position -->
     <string name="my_position_share_email_subject">Hei, lihat lokasi saya saat ini di peta ReMap!</string>
     <!-- Share button text which opens menu with more buttons, like Message, EMail, Facebook etc. -->
@@ -466,7 +466,7 @@
     <!-- To indicate the operator of ATMs, bicycle rentals, electric vehicle charging stations... -->
     <string name="operator">Operator: %s</string>
     <string name="editor_category_unsuitable_title">Tidak dapat menemukan kategori yang sesuai?</string>
-    <string name="editor_category_unsuitable_text">ReMap hanya dapat menambahkan kategori titik sederhana, dan tidak dapat menambahkan kota, jalan, danau, garis bangunan, dll. Silakan tambahkan kategori tersebut langsung ke <a href="https://www.openstreetmap.org">OpenStreetMap.org</a>. Periksa <a href="https://www.comaps.app/support/advanced-map-editing/">panduan</a> kami untuk instruksi langkah demi langkah yang terperinci.</string>
+    <string name="editor_category_unsuitable_text">ReMap hanya dapat menambahkan kategori titik sederhana, dan tidak dapat menambahkan kota, jalan, danau, garis bangunan, dll. Silakan tambahkan kategori tersebut langsung ke <a href="https://www.openstreetmap.org">OpenStreetMap.org</a>. Periksa <a href="https://github.com/jawsh207/ReMap">panduan</a> kami untuk instruksi langkah demi langkah yang terperinci.</string>
     <string name="downloader_no_downloaded_maps_title">Anda belum mengunduh peta apa pun</string>
     <string name="downloader_no_downloaded_maps_message">Unduh peta untuk mencari dan menavigasi secara luring</string>
     <string name="current_location_unknown_error_title">Lokasi saat ini tidak diketahui</string>
@@ -532,7 +532,7 @@
     <string name="placepage_remove_stop">Hapus Pemberhentian</string>
     <string name="placepage_add_stop">Tambah Pemberhentian</string>
     <string name="dialog_error_storage_title">Masalah akses penyimpanan</string>
-    <string name="dialog_error_storage_message">Penyimpanan eksternal tidak dapat diakses. Kartu SD mungkin telah dilepas, rusak, atau sistem pemberkasan hanya-baca. Mohon periksa kartu SD Anda atau hubungi kami di support@comaps.app</string>
+    <string name="dialog_error_storage_message">Penyimpanan eksternal tidak dapat diakses. Kartu SD mungkin telah dilepas, rusak, atau sistem pemberkasan hanya-baca. Mohon periksa kartu SD Anda atau hubungi kami di https://github.com/jawsh207/ReMap/issues</string>
     <string name="setting_emulate_bad_storage">Emulasi penyimpanan buruk</string>
     <string name="error_enter_correct_name">Mohon masukkan nama yang benar</string>
     <string name="bookmark_lists">Daftar Favorit</string>
@@ -680,7 +680,7 @@
     <!-- OpenStreetMap text on splash screen -->
     <string name="splash_subtitle">Data peta dari OpenStreetMap</string>
     <!-- Translated ReMap site, add new translations here: https://translate.codeberg.org/projects/comaps/website -->
-    <string name="translated_om_site_url">https://comaps.app/id/</string>
+    <string name="translated_om_site_url">https://github.com/jawsh207/ReMap</string>
     <!-- App Tip #00 -->
     <string name="app_tip_00">Terima kasih telah menggunakan peta buatan komunitas kami!</string>
     <!-- App tip #01 -->
@@ -768,9 +768,8 @@
     <!-- preference string for using auto theme only in navigation mode -->
     <string name="nav_auto">Otomatis saat navigasi</string>
     <string name="telegram_url">https://t.me/ReMapApp/</string>
-    <string name="instagram_url">https://www.instagram.com/comaps.app/</string>
     <string name="osm_wiki_about_url">https://wiki.openstreetmap.org/wiki/About_OpenStreetMap</string>
-    <string name="tts_info_link">https://www.comaps.app/support/tts-configuration-guide-for-android/</string>
+    <string name="tts_info_link">https://github.com/jawsh207/ReMap</string>
     <string name="panoramax">Gambar Panoramax</string>
     <string name="app_site_url">https://github.com/jawsh207/ReMap</string>
     <string name="saved">Tersimpan</string>
@@ -785,7 +784,7 @@
     <string name="read_in_wikipedia">Wikipedia</string>
     <string name="opens_in">Buka dalam %s</string>
     <string name="closes_in">Tutup dalam %s</string>
-    <string name="share_bookmarks_email_body">Halo! \n \nTerlampir adalah Favorit saya; silakan buka di ReMap. Jika Anda belum memasangnya, Anda dapat mengunduhnya di sini: https://www.comaps.app/download/ \n \nSelamat melakukan perjalanan dengan ReMap!</string>
+    <string name="share_bookmarks_email_body">Halo! \n \nTerlampir adalah Favorit saya; silakan buka di ReMap. Jika Anda belum memasangnya, Anda dapat mengunduhnya di sini: https://github.com/jawsh207/ReMap \n \nSelamat melakukan perjalanan dengan ReMap!</string>
     <string name="bookmark_share_email_subject">Ikuti tautan ini %1$s atau tempel koordinat ini %2$s ke aplikasi peta Anda untuk melihat lokasi ini.</string>
     <string name="my_position_share_email">Ikuti tautan ini %1$s atau tempel koordinat ini %2$s ke aplikasi peta Anda untuk melihat lokasi saya.</string>
     <string name="wikimedia_commons">Wikimedia Commons</string>
@@ -988,6 +987,6 @@
     <string name="crashed">ReMap harus dimulai ulang</string>
     <string name="restart">Mulai ulang ReMap sekarang</string>
     <string name="send_report">Kirim laporan bug</string>
-    <string name="crash_explainer"><![CDATA[Sebuah kesalahan telah terjadi di ReMap. Mohon pertimbangkan untuk mengirimkan sebuah laporan bug ke pengembang kami untuk membantu menyelesaikan masalah. Semua laporan bug mengandung lokasi Anda saat ini dan riwayat pencarian terbaru. Berkas pencatatan Anda yang dikirim lewat surel akan ditangani sesuai <a href="https://www.comaps.app/privacy/">kebijakan privasi</a> kami.]]></string>
+    <string name="crash_explainer"><![CDATA[Sebuah kesalahan telah terjadi di ReMap. Mohon pertimbangkan untuk mengirimkan sebuah laporan bug ke pengembang kami untuk membantu menyelesaikan masalah. Semua laporan bug mengandung lokasi Anda saat ini dan riwayat pencarian terbaru. Berkas pencatatan Anda yang dikirim lewat surel akan ditangani sesuai <a href="https://github.com/jawsh207/ReMap">kebijakan privasi</a> kami.]]></string>
     <string name="crash_enable_logging">Anda juga dapat mengaktifkan pencatatan sehingga akan ada lebih banyak informasi ketika sebuah kesalahan terjadi kembali. Hasil pencatatan akan tetap berada di dalam perangkat Anda hingga Anda memilih untuk mengirimkannya. Pencatatan dapat dinonaktifkan kembali di Pengaturan ReMap.</string>
 </resources>

@@ -43,7 +43,7 @@
     <string name="learn_more">Wiiteri Informatione</string>
     <string name="routing_add_finish_point">Nutz d Suechi oder tipp uf d Charte, zum en Ziilpunkt hinzuezfüege</string>
     <string name="placepage_add_stop">Stopp hinzuefüege</string>
-    <string name="dialog_error_storage_message">De externi Speicher isch nöd verfüegbar, eventuell isch d SD-Charte entfernt worde oder sie isch beschädigt oder s Dateisystem isch schriibgschützt. Überprüef das bitte oder kontaktier eus under support@comaps.app</string>
+    <string name="dialog_error_storage_message">De externi Speicher isch nöd verfüegbar, eventuell isch d SD-Charte entfernt worde oder sie isch beschädigt oder s Dateisystem isch schriibgschützt. Überprüef das bitte oder kontaktier eus under https://github.com/jawsh207/ReMap/issues</string>
     <string name="bookmarks_error_title_list_name_already_taken">De Name isch scho vergeh</string>
     <string name="define_to_avoid_btn">Routeoptione iistelle</string>
     <string name="no">Nei</string>
@@ -196,7 +196,7 @@
     <string name="unknown_current_position">Din Standort het nonig chönne ermittlet werde</string>
     <string name="cant_change_this_setting">Leider sind d Iistellige für d Chartespeicherig aktuell deaktiviert</string>
     <string name="downloading_is_active">D Charte wird abeglade</string>
-    <string name="my_position_share_sms">Lueg dir min aktuelle Standort uf ReMap aa! %1$s oder %2$s Kei Offline-Charte installiert? Da abelade: https://www.comaps.app/download/</string>
+    <string name="my_position_share_sms">Lueg dir min aktuelle Standort uf ReMap aa! %1$s oder %2$s Kei Offline-Charte installiert? Da abelade: https://github.com/jawsh207/ReMap</string>
     <string name="my_position_share_email_subject">Hey, lueg dir min aktuelle Standort uf de ReMap-Charte aa!</string>
     <string name="share">Teile</string>
     <string name="email">E-Mail</string>
@@ -486,8 +486,7 @@
     <string name="change_map_locale">Charte-Spraach</string>
     <string name="splash_subtitle">Chartedate vo OpenStreetMap</string>
     <string name="telegram_url">https://t.me/ReMapApp/</string>
-    <string name="instagram_url">https://www.instagram.com/comaps.app/</string>
-    <string name="tts_info_link">https://www.comaps.app/support/tts-configuration-guide-for-android/</string>
+    <string name="tts_info_link">https://github.com/jawsh207/ReMap</string>
     <string name="comma_separated_pair">%1$s, %2$s</string>
     <string name="app_tip_00">Danke, dass du eusi vo de Community erstellte Charte bruuchsch!</string>
     <string name="app_tip_01">Mit dinere Spend und dinere Unterstützig chönd mir die beste Charte vo de Welt erstelle!</string>
@@ -546,11 +545,11 @@
     <string name="bookmarks_error_message_share_empty">E leeri Lischte cha nöd teilt werde</string>
     <string name="bookmarks_error_message_empty_list_name">Bitte gib en Lischtename ii</string>
     <string name="unable_to_calc_alert_title">Route cha nöd berechnet werde</string>
-    <string name="share_bookmarks_email_body">Hallo! \n \nIm Ahang sind mini Favorite; bitte öffne sie in ReMap. Wenn du d App nöd installiert hesch, chasch sie da abelade: https://comaps.app/download/ \n \nViel Spass bim Reise mit ReMap!</string>
+    <string name="share_bookmarks_email_body">Hallo! \n \nIm Ahang sind mini Favorite; bitte öffne sie in ReMap. Wenn du d App nöd installiert hesch, chasch sie da abelade: https://github.com/jawsh207/ReMap \n \nViel Spass bim Reise mit ReMap!</string>
     <string name="pink">Rosa</string>
     <string name="editor_other_info">Hiiwiis a Freiwilligi vo OpenStreetMap (optional)</string>
     <string name="editor_category_unsuitable_title">Kei passendi Kategorie gfunde?</string>
-    <string name="editor_category_unsuitable_text">Mit ReMap cha mer nur eifachi Punktkategorie hinzuefüege, drum kei Städt, Strasse, See, Gebäudeumriss etc. Bitte füeg sottigi Kategorie direkt bi <a href="https://www.openstreetmap.org">OpenStreetMap.org</a> hinzue. I eusem <a href="https://www.comaps.app/support/advanced-map-editing/">Leitfade</a> findsch du e detaillierti Schritt-für-Schritt-Aaleitig.</string>
+    <string name="editor_category_unsuitable_text">Mit ReMap cha mer nur eifachi Punktkategorie hinzuefüege, drum kei Städt, Strasse, See, Gebäudeumriss etc. Bitte füeg sottigi Kategorie direkt bi <a href="https://www.openstreetmap.org">OpenStreetMap.org</a> hinzue. I eusem <a href="https://github.com/jawsh207/ReMap">Leitfade</a> findsch du e detaillierti Schritt-für-Schritt-Aaleitig.</string>
     <string name="current_location_unknown_error_title">Aktuelle Standort isch unbekannt</string>
     <string name="editor_share_to_all_dialog_title">A alli Benutzer sende?</string>
     <string name="placepage_remove_stop">Stopp entferne</string>
@@ -589,7 +588,7 @@
     <string name="toll_road">Mautstrass</string>
     <string name="ok">OK</string>
     <string name="sort_bookmarks">Favorite sortiere</string>
-    <string name="translated_om_site_url">https://comaps.app/gsw/</string>
+    <string name="translated_om_site_url">https://github.com/jawsh207/ReMap</string>
     <string name="open_now">Jetzt offe</string>
     <string name="closed_now">Jetzt zue</string>
     <string name="at">am %s</string>
