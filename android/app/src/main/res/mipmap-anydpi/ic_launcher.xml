@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Launcher icon for Android 7.1 and older, before adaptive icons.
+
+  It shows the same art as the adaptive icon: docs/badges/icon-light.png in the
+  light theme, docs/badges/icon-dark.png in the dark theme. The bitmap is
+  scaled down by the launcher, so one high resolution file is enough.
+-->
+<bitmap xmlns:android="http://schemas.android.com/apk/res/android"
+    android:src="@drawable/app_logo"
+    android:gravity="fill"/>

@@ -792,7 +792,7 @@ public class MwmActivity extends BaseMwmFragmentActivity
       @Override
       public void drawIcon(FloatingActionButton imageView)
       {
-        imageView.setImageResource(R.drawable.ic_logo_monochrome);
+        imageView.setImageResource(R.drawable.info_icon);
       }
 
       @Override
@@ -2597,7 +2597,7 @@ public class MwmActivity extends BaseMwmFragmentActivity
                                         this::onShareLocationOptionSelected));
 
       if (!BUTTON_HELP_CODE.equals(activeLeftButton))
-        items.add(new MenuBottomSheetItem(R.string.about_help, R.drawable.ic_logo_monochrome, this::showHelp));
+        items.add(new MenuBottomSheetItem(R.string.about_help, R.drawable.info_icon, this::showHelp));
 
       return items;
     }

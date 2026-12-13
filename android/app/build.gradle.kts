@@ -48,7 +48,11 @@ kotlin {
     }
 }
 
-val appName = "CoMaps"
+val appName = "ReMap"
+// Alias inside the debug keystore that is committed in android/app. It must match
+// the file, so it keeps the name it was made with: a different alias would need a
+// new keystore, and a new key cannot update an installed build.
+val debugKeyAlias = "CoMaps Debug"
 val appId = "app.comaps"
 // These are properly set in the 'secure.properties.*' files but must be declared here for build sync to succeed.
 project.ext["secretTestStoreFile"] = "comaps-test.keystore"
@@ -193,7 +197,7 @@ android {
         getByName("debug") {
             storeFile = project.projectDir.resolve(File(comapsDebugKeystorePath))
             storePassword = "12345678"
-            keyAlias = "$appName Debug"
+            keyAlias = debugKeyAlias
             keyPassword = "12345678"
         }
         create("test") {

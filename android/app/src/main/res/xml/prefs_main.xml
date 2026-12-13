@@ -62,7 +62,7 @@
   <Preference
     android:key="@string/pref_about"
     android:title="@string/about_menu_title"
-    app:icon="@drawable/ic_logo_monochrome_settings"
+    app:icon="@drawable/app_logo"
     app:singleLineTitle="false"
     tools:summary="@string/pref_about_summary" />
 
