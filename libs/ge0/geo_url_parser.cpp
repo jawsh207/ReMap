@@ -57,6 +57,19 @@ std::string const kIntScale = R"((\d+))";
 // 2gis can accept float or int coordinates and scale.
 std::string const kFloatIntCoord = R"(([+-]?\d+\.?\d*))";
 std::string const kFloatIntScale = R"((\d+\.?\d*))";
+
+// Google Maps keeps the exact place point in the `data=` blob of a place link.
+std::string const kGoogleDataRe = R"(!3d([+-]?\d+(?:\.\d+)?)!4d([+-]?\d+(?:\.\d+)?))";
+// The place name is the first path segment after /place/.
+std::string const kGooglePlaceRe = R"(/place/([^/?#]+))";
+// Zoom of the viewport part: /@48.85,2.29,17z
+std::string const kGoogleViewZoomRe = R"(@[+-]?\d+(?:\.\d+)?,[+-]?\d+(?:\.\d+)?,(\d+(?:\.\d+)?)z(?:/|$))";
+
+bool IsGoogleMapsHost(url::Url const & url)
+{
+  // google.com, www.google.de, maps.google.co.uk, ...
+  return url.GetHost().find("google.") != std::string::npos;
+}
 }  // namespace
 
 LatLonParser::LatLonParser() : m_info(nullptr), m_regexp(boost::regex(kFloatCoord + ", *" + kFloatCoord)) {}
@@ -132,13 +145,16 @@ int LatLonParser::GetCoordinatesPriority(string const & token)
 {
   if (token.empty())
     return 0;
-  if (token == "q" || token == "m")
+  // query= is used by Google Maps api=1 links.
+  if (token == "q" || token == "m" || token == "query")
     return 1;
-  if (token == "saddr" || token == "daddr")
+  // origin= and destination= are used by Google Maps api=1 routes.
+  if (token == "saddr" || token == "daddr" || token == "origin" || token == "destination")
     return 2;
   if (token == "sll")
     return 3;
-  if (token.find("point") != string::npos)
+  // coordinate= is used by Apple Maps place links.
+  if (token == "coordinate" || token.find("point") != string::npos)
     return 4;
   if (token == "ll")
     return kLLPriority;
@@ -320,6 +336,64 @@ bool OpenStreetMapParser::Parse(url::Url const & url, GeoURLInfo & info) const
   return (mapV && MatchLatLonZoom(*mapV, m_regex, 2, 3, 1, info));
 }
 
+GoogleMapsParser::GoogleMapsParser()
+  : m_dataRe(boost::regex(kGoogleDataRe))
+  , m_placeRe(boost::regex(kGooglePlaceRe))
+  , m_viewZoomRe(boost::regex(kGoogleViewZoomRe))
+{}
+
+bool GoogleMapsParser::Parse(url::Url const & url, GeoURLInfo & info) const
+{
+  info.Reset();
+
+  // The `data=` blob is a path segment, but a `?` may start before it.
+  // Parameters are already decoded, so append them to the host and path tail.
+  std::string blob = url.GetHostAndPath();
+  url.ForEachParam([&blob](std::string const & key, std::string const & value)
+  {
+    blob.push_back('&');
+    blob.append(key).push_back('=');
+    blob.append(value);
+  });
+
+  boost::smatch m;
+  if (!boost::regex_search(blob, m, m_dataRe) || m.size() != 3)
+    return false;
+
+  double lat, lon;
+  VERIFY(strings::to_double(m[1].str(), lat), ());
+  VERIFY(strings::to_double(m[2].str(), lon), ());
+  if (!info.SetLat(lat) || !info.SetLon(lon))
+  {
+    LOG(LWARNING, ("Bad coordinates in a Google Maps link:", m[0].str(), m[1].str(), m[2].str()));
+    return false;
+  }
+
+  // The path is not decoded by url::Url, so decode the place name here.
+  boost::smatch pm;
+  if (boost::regex_search(url.GetHostAndPath(), pm, m_placeRe) && pm.size() == 2)
+    info.m_label = url::UrlDecode(pm[1].str());
+
+  // Zoom of the map viewport part, e.g. /@48.85,2.29,17z
+  boost::smatch zm;
+  if (boost::regex_search(url.GetHostAndPath(), zm, m_viewZoomRe) && zm.size() == 2)
+  {
+    double zoom;
+    if (strings::to_double(zm[1].str(), zoom))
+      info.SetZoom(zoom);
+  }
+
+  // An explicit z= or zoom= parameter wins over the viewport zoom.
+  auto const * z = url.GetParamValue("z");
+  if (z == nullptr)
+    z = url.GetParamValue("zoom");
+  double zoom;
+  if (z != nullptr && strings::to_double(*z, zoom))
+    info.SetZoom(zoom);
+
+  return true;
+}
+
 GeoURLInfo::GeoURLInfo()
 {
   Reset();
@@ -387,10 +461,27 @@ bool UnifiedParser::Parse(std::string const & raw, GeoURLInfo & res)
     return true;
   // Fall through.
 
+  // Google Maps place links keep the point in the `data=` blob only.
+  if (IsGoogleMapsHost(url) && m_googleParser.Parse(url, res))
+    return true;
+
   m_llParser.Reset(url, res);
   m_llParser({}, url.GetHostAndPath());
   url.ForEachParam(m_llParser);
-  return m_llParser.IsValid();
+  if (!m_llParser.IsValid())
+    return false;
+
+  // Apple Maps describes the point in the name= and address= parameters.
+  if (MatchHost(url, "apple.com") && res.m_label.empty())
+  {
+    std::string const * name = url.GetParamValue("name");
+    if (name == nullptr || name->empty())
+      name = url.GetParamValue("address");
+    if (name != nullptr)
+      res.m_label = *name;
+  }
+
+  return true;
 }
 
 }  // namespace geo
