@@ -27,4 +27,88 @@
   <uses-permission android:name="android.permission.ACCESS_LOCATION_EXTRA_COMMANDS" />
   <uses-permission android:name="android.permission.INTERNET" />
   <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+  <!-- Remap: links to Google Maps and Apple Maps open in this app.
+       The manifest merger joins this <activity> element with the activity of the same
+       android:name in the app module, and it adds every <intent-filter> from both.
+       So these filters reach the real SplashActivity of every build flavor. -->
+  <application>
+    <activity
+        android:name="app.organicmaps.SplashActivity"
+        android:exported="true">
+
+      <intent-filter>
+        <action android:name="android.intent.action.VIEW"/>
+
+        <category android:name="android.intent.category.DEFAULT"/>
+        <category android:name="android.intent.category.BROWSABLE"/>
+
+        <data android:scheme="http"/>
+        <data android:scheme="https"/>
+
+        <!-- Android has no host wildcards, so country domains are listed one by one.
+             Add more here when a country is missing. -->
+        <data android:host="google.com"/>
+        <data android:host="www.google.com"/>
+        <data android:host="www.google.co.uk"/>
+        <data android:host="www.google.de"/>
+        <data android:host="www.google.fr"/>
+        <data android:host="www.google.es"/>
+        <data android:host="www.google.it"/>
+        <data android:host="www.google.nl"/>
+        <data android:host="www.google.pl"/>
+        <data android:host="www.google.pt"/>
+        <data android:host="www.google.ru"/>
+        <data android:host="www.google.ca"/>
+        <data android:host="www.google.com.au"/>
+        <data android:host="www.google.co.jp"/>
+        <data android:host="www.google.com.br"/>
+        <data android:host="www.google.co.in"/>
+        <data android:host="www.google.ch"/>
+        <data android:host="www.google.at"/>
+        <data android:host="www.google.se"/>
+        <data android:host="www.google.be"/>
+        <data android:host="www.google.co.za"/>
+
+        <!-- Keep the chooser quiet for plain google.com search links. -->
+        <data android:pathPrefix="/maps"/>
+      </intent-filter>
+
+      <intent-filter>
+        <action android:name="android.intent.action.VIEW"/>
+
+        <category android:name="android.intent.category.DEFAULT"/>
+        <category android:name="android.intent.category.BROWSABLE"/>
+
+        <data android:scheme="http"/>
+        <data android:scheme="https"/>
+
+        <data android:host="maps.google.com"/>
+        <data android:host="maps.google.co.uk"/>
+        <data android:host="maps.google.de"/>
+        <data android:host="maps.google.fr"/>
+        <data android:host="maps.google.es"/>
+        <data android:host="maps.google.it"/>
+        <data android:host="maps.google.nl"/>
+        <data android:host="maps.google.pl"/>
+        <data android:host="maps.google.ca"/>
+        <data android:host="maps.google.com.au"/>
+        <data android:host="maps.google.co.jp"/>
+        <data android:host="maps.google.com.br"/>
+        <data android:host="maps.google.co.in"/>
+      </intent-filter>
+
+      <intent-filter>
+        <action android:name="android.intent.action.VIEW"/>
+
+        <category android:name="android.intent.category.DEFAULT"/>
+        <category android:name="android.intent.category.BROWSABLE"/>
+
+        <data android:scheme="http"/>
+        <data android:scheme="https"/>
+
+        <data android:host="maps.apple.com"/>
+      </intent-filter>
+    </activity>
+  </application>
 </manifest>
