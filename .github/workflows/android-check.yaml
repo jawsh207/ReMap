@@ -50,8 +50,15 @@ jobs:
         include:
           - flavor: WebBeta
             arch: arm64
+            abi: arm64-v8a
+            extra: ""
+          # Debug builds must be arm64: a debug apk built with -Parm32 has no
+          # liborganicmaps.so for arm64-v8a, and an arm64 phone then fails to
+          # load the native library. HWAsan is off so the apk runs on any phone.
           - flavor: FdroidDebug
-            arch: arm32
+            arch: arm64
+            abi: arm64-v8a
+            extra: -PdisableHWAsan
     # Cancels previous jobs if the same branch or PR was updated again.
     concurrency:
       group: ${{ github.workflow }}-${{ matrix.flavor }}-${{ github.event.pull_request.number || github.ref }}
@@ -102,7 +109,7 @@ jobs:
           cmake --version
           ninja --version
           set +e
-          ./gradlew -P${{ matrix.arch }} assemble${{ matrix.flavor }} 2>&1 | tee /tmp/build.log
+          ./gradlew -P${{ matrix.arch }} ${{ matrix.extra }} assemble${{ matrix.flavor }} 2>&1 | tee /tmp/build.log
           status=${PIPESTATUS[0]}
           if [ $status -ne 0 ]; then
             # Keep the error in the job summary, where it is easy to read.
@@ -114,6 +121,15 @@ jobs:
             } >> "$GITHUB_STEP_SUMMARY"
             exit $status
           fi
+
+      # Stop a build that has no native library for its own architecture.
+      - name: Check the native library is in the apk
+        shell: bash
+        run: |
+          apk=$(find android/app/build/outputs/apk -name 'CoMaps-*.apk' | head -n 1)
+          echo "Checking $apk"
+          unzip -l "$apk" | grep -q "lib/${{ matrix.abi }}/liborganicmaps.so"
+          echo "liborganicmaps.so is present for ${{ matrix.abi }}"
 
       - name: Upload ${{ matrix.flavor }} apk
         uses: actions/upload-artifact@v6
