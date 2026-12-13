@@ -3,14 +3,14 @@
     android:height="108dp"
     android:viewportWidth="1024"
     android:viewportHeight="1024">
-  <group android:pivotX="527" android:pivotY="597"
-      android:translateX="-15" android:translateY="-85"
-      android:scaleX="0.74" android:scaleY="0.74">
+  <group android:pivotX="505" android:pivotY="500"
+      android:translateX="7" android:translateY="12"
+      android:scaleX="0.8" android:scaleY="0.8">
     <path
-        android:pathData="M285,500 L525,420 L525,945 L285,870 Z M525,420 L700,480 L700,885 L525,945 Z M700,480 L815,440 L815,850 L700,885 Z"
+        android:pathData="M200,355 L395,284 L395,782 L200,770 Z M395,284 L605,350 L605,795 L395,782 Z M605,350 L805,300 L805,748 L605,795 Z"
         android:fillColor="#FFFFFFFF"/>
     <path
-        android:pathData="M662 575 C662 575 562 445 562 345 A100 100 0 1 1 762 345 C762 445 662 575 662 575 Z M622,341 A40,40 0 1 0 702,341 A40,40 0 1 0 622,341 Z"
+        android:pathData="M605 482 C605 482 499 348 499 284 A106 106 0 1 1 711 284 C711 348 605 482 605 482 Z M561,284 A44,44 0 1 0 649,284 A44,44 0 1 0 561,284 Z"
         android:fillColor="#FFFFFFFF"/>
   </group>
 </vector>
