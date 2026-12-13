@@ -6,4 +6,4 @@
 • Verbesserte Android Auto Oberflächlich und Wechsel zwischen Auto/Smartphone
 • Markennamen von POIs and Secondhand Informationen, Konzertlocation, Kantine und mehr hinzugefügt
 
-Weitere Details unter comaps.app/latest
+Weitere Details unter github.com/jawsh207/ReMap

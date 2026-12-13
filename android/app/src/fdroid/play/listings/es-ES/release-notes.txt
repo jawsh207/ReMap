@@ -6,4 +6,4 @@
 • Mejorada interfaz de Android Auto
 • Inclusión de nombres de sucursales en PDIs, info de segunda mano, locales de música...
 
-Más info en comaps.app/latest
+Más info en github.com/jawsh207/ReMap

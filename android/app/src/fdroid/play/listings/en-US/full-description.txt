@@ -1,6 +1,6 @@
-A community-led free & open source maps app based on OpenStreetMap data and reinforced with commitment to transparency, privacy and being not-for-profit. CoMaps is a fork/spin-off of Organic Maps, which in turn is a fork of Maps.ME.
+A community-led free & open source maps app based on OpenStreetMap data and reinforced with commitment to transparency, privacy and being not-for-profit. ReMap is a fork/spin-off of Organic Maps, which in turn is a fork of Maps.ME.
 
-Read on about reasons for the project and its direction at <b><i>codeberg.org/comaps</i></b>.
+Read on about reasons for the project and its direction at <b><i>github.com/jawsh207/ReMap</i></b>.
 Join the community there and help make the best maps app
 • Use the app and spread the word about it
 • Give feedback and report issues

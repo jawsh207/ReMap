@@ -1,1 +1,1 @@
-CoMaps - Navigoi yksityisesti ilman verkkoyhteyttä
+ReMap - Navigoi yksityisesti ilman verkkoyhteyttä

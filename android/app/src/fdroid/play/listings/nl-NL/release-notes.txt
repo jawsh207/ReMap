@@ -6,4 +6,4 @@
 • Android Auto: UI en wisselen tussen auto en telefoon verbeterd
 • Vestiging en tweedehands-informatie toegevoegd aan interessepunten, muziekpodia, kantines en meer toegevoegd
 
-Meer details op comaps.app/latest
+Meer details op github.com/jawsh207/ReMap

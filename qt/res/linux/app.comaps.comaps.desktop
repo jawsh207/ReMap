@@ -1,7 +1,7 @@
 [Desktop Entry]
 Type=Application
 Version=1.0
-Name=CoMaps
+Name=ReMap
 Comment=Detailed Offline Maps of the World
 Comment[ast]=Mapes detallaos del mundu ensin conexón
 Comment[bg]=Детайлни офлайн карти на света
@@ -16,9 +16,9 @@ Comment[ru]=Подробная оффлайновая карта мира
 Comment[sr]=Детаљна офлајн мапа света
 Comment[uk]=Детальні офлайн-карти світу
 Icon=comaps
-TryExec=CoMaps
-Exec=CoMaps %u
+TryExec=ReMap
+Exec=ReMap %u
 MimeType=x-scheme-handler/geo;
 Categories=Maps;Education;Geography;Geoscience;Qt;
-Keywords=Map;Maps;Offline Maps;CoMaps;OSM;OpenStreetMap;
+Keywords=Map;Maps;Offline Maps;ReMap;OSM;OpenStreetMap;
 X-KDE-FormFactor=desktop;tablet;handset;

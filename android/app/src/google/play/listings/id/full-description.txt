@@ -1,6 +1,6 @@
-Aplikasi peta gratis & sumber terbuka yang dipimpin komunitas, berbasis data OpenStreetMap dan diperkuat dengan komitmen terhadap transparansi, privasi, serta non-profit. CoMaps adalah turunan dari Organic Maps, yang merupakan turunan dari Maps.ME.
+Aplikasi peta gratis & sumber terbuka yang dipimpin komunitas, berbasis data OpenStreetMap dan diperkuat dengan komitmen terhadap transparansi, privasi, serta non-profit. ReMap adalah turunan dari Organic Maps, yang merupakan turunan dari Maps.ME.
 
-Baca lebih lanjut tentang alasan proyek ini dan arahnya di <b><i>codeberg.org/comaps</i></b>.
+Baca lebih lanjut tentang alasan proyek ini dan arahnya di <b><i>github.com/jawsh207/ReMap</i></b>.
 Bergabunglah dengan komunitas dan bantu menjadikan aplikasi peta terbaik
 • Gunakan aplikasi ini dan sebarkan
 • Beri masukan dan laporkan masalah

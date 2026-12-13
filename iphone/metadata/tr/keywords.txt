@@ -1,1 +1,1 @@
-comaps,haritalar,open street map,osm,seyahat,yürüyüş,bisiklet,sürüş,internetsiz,navigasyon,konum
+remap,haritalar,open street map,osm,seyahat,yürüyüş,bisiklet,sürüş,internetsiz,navigasyon,konum

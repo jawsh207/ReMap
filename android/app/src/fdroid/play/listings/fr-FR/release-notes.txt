@@ -6,4 +6,4 @@
 • Amélioration de l'UI d'Android Auto et du changement voiture/smartphone
 • Affichage du type de point d'intérêt et de nouveaux points d'intérêt
 
-Plus de détails sur comaps.app/latest
+Plus de détails sur github.com/jawsh207/ReMap

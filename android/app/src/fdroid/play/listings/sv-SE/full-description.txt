@@ -1,6 +1,6 @@
-En kostnadsfri kartapp med öppen källkod, skapad av gemenskapen, som bygger på data från OpenStreetMap och har ett tydligt åtagande för transparens, integritet och att inte drivas med vinst. CoMaps är en avknoppning av Organic Maps, som i sin tur är en avknoppning av Maps.ME.
+En kostnadsfri kartapp med öppen källkod, skapad av gemenskapen, som bygger på data från OpenStreetMap och har ett tydligt åtagande för transparens, integritet och att inte drivas med vinst. ReMap är en avknoppning av Organic Maps, som i sin tur är en avknoppning av Maps.ME.
 
-Läs mer om skälen till projektet och dess inriktning på <b><i>codeberg.org/comaps</i></b>.
+Läs mer om skälen till projektet och dess inriktning på <b><i>github.com/jawsh207/ReMap</i></b>.
 Gå med i gemenskapen där och hjälp till att skapa den bästa kartappen
 • Använd appen och sprid ordet
 • Ge återkoppling och rapportera problem

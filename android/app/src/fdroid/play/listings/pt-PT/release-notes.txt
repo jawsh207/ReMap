@@ -7,4 +7,4 @@
 • Nomes de filiais, artigos em 2.ª mão, espaços de música e cafetarias
 • Dados do OpenStreetMap à data de 5 de novembro e futuras atualizações semanais
 
-Mais detalhes em comaps.app/latest
+Mais detalhes em github.com/jawsh207/ReMap

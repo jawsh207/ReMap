@@ -30,7 +30,7 @@ Gå med i gemenskapen och hjälp till att skapa den bästa kartappen
 • Förbättra kartdata för alla med en enkel inbyggd redigerare
 • Stöd för Android Auto
 
-Rapportera problem med appen, föreslå idéer och gå med i vår gemenskap på webbplatsen <b><i>comaps.app</i></b>.
+Rapportera problem med appen, föreslå idéer och gå med i vår gemenskap på webbplatsen <b><i>github.com/jawsh207/ReMap</i></b>.
 
 <b>Friheten finns här</b>
 Upptäck din resa, navigera världen med integritet och gemenskap i första rummet!

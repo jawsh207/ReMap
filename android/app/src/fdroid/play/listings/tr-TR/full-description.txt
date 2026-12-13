@@ -1,6 +1,6 @@
 OpenStreetMap'in verilerine ve kar amacı gütmeyen olma taahhüdündeki topluluk liderliğine dayanan şeffaflık, gizlilik, ücretsiz ve açık kaynaklı haritalar uygulaması. Comaps, Organic Maps çatalı/düzenlemesidir, bu da bir Maps.ME çatalıdır.
 
-Projenin sebepleri ve rotası hakkında <b><i>codeberg.org/comaps</i></b> adresinden bilgi edinebilirsiniz.
+Projenin sebepleri ve rotası hakkında <b><i>github.com/jawsh207/ReMap</i></b> adresinden bilgi edinebilirsiniz.
 Oradaki topluluğa katılın ve en iyi harita uygulamasını yapmanıza yardımcı olun
 • Uygulamayı kullanın ve bu bilgiyi yayın
 • Geri bildirim verin ve sorunları bildirin

@@ -6,4 +6,4 @@
 • Forbedret Android Auto UI og skiftet mellem bil og telefon
 • Vis filial og information om brugte produkter for interessepunkter tilføjet spillesteder, kantiner og mere
 
-Flere detaljer på comaps.app/latest
+Flere detaljer på github.com/jawsh207/ReMap

@@ -6,4 +6,4 @@
 • Poprawiony interfejs Android Auto i przełączanie między samochodem a telefonem
 • POI: pokazywanie do jakiej sieci należy miejsce, informacja o produktach używanych
 
-Więcej na comaps.app/latest
+Więcej na github.com/jawsh207/ReMap

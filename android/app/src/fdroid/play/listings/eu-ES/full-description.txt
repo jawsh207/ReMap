@@ -1,6 +1,6 @@
 Komunitateko doako eta iturburu irekiko aplikazioa OpenStreetMap datuetan oinarrituta eta gardentasuna, pribatutasuna eta irabazi asmorik gabeko konpromisoarekin indartua. Comaps Organic Maps-en fork edo aldaera bat da, eta hori, aldi berean, maps.me-ren forka da.
 
-Irakurri proiektuaren zergatia eta haren norabidea <b> <i> codeberg.org/comaps </ i> </ b>.
+Irakurri proiektuaren zergatia eta haren norabidea <b> <i> github.com/jawsh207/ReMap </ i> </ b>.
 Sartu komunitatean eta lagundu maparik onena aplikatzen
 • Erabili aplikazioa eta horren berri eman
 • Eman feedbacka eta txostenetako gaiak

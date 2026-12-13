@@ -1,6 +1,6 @@
 Une application cartographique créée par la communauté, gratuite et open source basée sur les données OpenStreetMap et engagée pour la transparence, le respect de la vie privée et son but non lucratif.
 
-Lisez-en plus sur le projet et sa direction sur <b><i>codeberg.org/comaps</i></b>.
+Lisez-en plus sur le projet et sa direction sur <b><i>github.com/jawsh207/ReMap</i></b>.
 Rejoignez la communauté et aidez-nous à créer la meilleure application de navigation
 • Utilisez l'application et faites-la connaître
 • Donnez-nous votre avis et signalez les problèmes

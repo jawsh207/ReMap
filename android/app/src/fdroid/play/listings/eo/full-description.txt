@@ -1,6 +1,6 @@
-Komunum-gvidata senpaga kaj malfermkoda mapapo bazita sur OpenStreetMap-datumoj kaj plifortigita per engaĝiĝo al travidebleco, privateco kaj neprofitcela funkciado. CoMaps estas forko/spin-off de Organic Maps, kiu siavice estas forko de Maps.ME.
+Komunum-gvidata senpaga kaj malfermkoda mapapo bazita sur OpenStreetMap-datumoj kaj plifortigita per engaĝiĝo al travidebleco, privateco kaj neprofitcela funkciado. ReMap estas forko/spin-off de Organic Maps, kiu siavice estas forko de Maps.ME.
 
-Legu plu pri la kialoj por la projekto kaj ĝia direkto ĉe <b><i>codeberg.org/comaps</i></b>.
+Legu plu pri la kialoj por la projekto kaj ĝia direkto ĉe <b><i>github.com/jawsh207/ReMap</i></b>.
 Aliĝu al la komunumo tie kaj helpu krei la plej bonan mapapon
 • Uzu la apon kaj diskonigu ĝin
 • Donu rimarkojn kaj raportu problemojn
