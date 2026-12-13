@@ -1,5 +1,41 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024">
-<circle fill="#588157" cx="512" cy="512" r="512"/>
-<path fill="#ccdfca" d="M793 232.7a20 20 0 0 1 30.8-1.3A416 416 0 0 1 929.5 509a416 416 0 0 1-93.3 263 20 20 0 0 1-31.3-.6l-43-56.6a20 20 0 0 1-.2-24A307 307 0 0 0 821 509c0-74.2-26.2-142.3-69.9-195.6a20 20 0 0 1-.5-24.8zM355.2 548a20 20 0 0 1-7.7-36.7l282-177.4a20 20 0 0 1 29.9 22.7l-97 318.9a20 20 0 0 1-37.5 2.2l-49.2-111.5Z"/>
-<path fill="#fefdf6" d="M720.8 844.6a20 20 0 0 1-6.2 29.6A417.7 417.7 0 0 1 94.5 509a417.7 417.7 0 0 1 603.3-373.9 20 20 0 0 1 7 30l-42.4 55.8a20 20 0 0 1-24.2 6.1 309 309 0 1 0 15.4 556.7 20 20 0 0 1 25.1 5.6z"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024"
+     viewBox="0 0 1024 1024">
+  <defs>
+    <clipPath id="pinright"><rect x="662" y="225" width="160" height="370"/></clipPath>
+    <clipPath id="tile"><rect x="28" y="28" width="968" height="968" rx="212"/></clipPath>
+    <pattern id="dots" width="44" height="44" patternUnits="userSpaceOnUse">
+      <circle cx="22" cy="22" r="4.5" fill="#FFFFFF"/>
+    </pattern>
+  </defs>
+  <rect width="1024" height="1024" fill="none"/>
+  <rect x="28" y="28" width="968" height="968" rx="212" fill="#20242B"
+        stroke="#39404B" stroke-width="6"/>
+  <g clip-path="url(#tile)">
+    <rect x="28" y="28" width="968" height="968" fill="url(#dots)"
+          fill-opacity="0.05" color="#FFFFFF"/>
+    <g transform="translate(512 512) scale(0.92) translate(-527 -597)">
+      <g>
+  <path d="M285,870 L525,945 L525,967 L285,892 Z" fill="#000000" opacity="0.12"/>
+  <path d="M525,945 L700,885 L700,907 L525,967 Z" fill="#000000" opacity="0.12"/>
+  <path d="M700,885 L815,850 L815,872 L700,907 Z" fill="#000000" opacity="0.12"/>
+  <path d="M285,870 L525,945 L525,967 L285,892 Z" fill="#1F52B8"/>
+  <path d="M525,945 L700,885 L700,907 L525,967 Z" fill="#1596A7"/>
+  <path d="M700,885 L815,850 L815,872 L700,907 Z" fill="#DE8704"/>
+  <path d="M285,500 L525,420 L525,945 L285,870 Z" fill="#2D6CE8"/>
+  <path d="M525,420 L700,480 L700,885 L525,945 Z" fill="#22B8C9"/>
+  <path d="M700,480 L815,440 L815,850 L700,885 Z" fill="#F7A11B"/>
+  <path d="M503,427 L525,420 L525,945 L503,937 Z" fill="#000000" opacity="0.10"/>
+  <path d="M525,420 L547,427 L547,937 L525,945 Z" fill="#000000" opacity="0.10"/>
+  <path d="M678,473 L700,480 L700,885 L678,878 Z" fill="#000000" opacity="0.10"/>
+  <path d="M700,480 L722,486 L722,878 L700,885 Z" fill="#000000" opacity="0.10"/>
+  <path d="M240 960 C315 920 372 872 428 816 C478 764 512 736 578 736 C632 736 660 704 660 622" fill="none" stroke="#000000" stroke-opacity="0.35" stroke-width="38" stroke-linecap="round"/>
+  <path d="M240 950 C315 910 372 862 428 806 C478 754 512 726 578 726 C632 726 660 694 660 612" fill="none" stroke="#FFFFFF" stroke-width="30" stroke-linecap="round"/>
+  <path d="M469,773 L446,845 L394,779 Z" fill="#FFFFFF"/>
+  <path d="M672 591 C672 591 572 461 572 361 A100 100 0 1 1 772 361 C772 461 672 591 672 591 Z" fill="#000000" opacity="0.35"/>
+  <path d="M662 575 C662 575 562 445 562 345 A100 100 0 1 1 762 345 C762 445 662 575 662 575 Z" fill="#E8402F"/>
+  <path d="M662 575 C662 575 562 445 562 345 A100 100 0 1 1 762 345 C762 445 662 575 662 575 Z" fill="#C9301F" opacity="0.28" clip-path="url(#pinright)"/>
+  <circle cx="662" cy="341" r="40" fill="#20242B"/>
+  </g>
+    </g>
+  </g>
 </svg>
