@@ -1,6 +1,7 @@
 name: ReMap rewrite
 
-# One-off: puts the ReMap art and name into the Android app, then removes itself.
+# One-off: puts the ReMap art and name into the Android app.
+# It cannot touch .github/workflows: the actions token is not allowed to.
 
 on:
   push:
@@ -11,7 +12,6 @@ on:
 
 permissions:
   contents: write
-  actions: write
 
 jobs:
   rewrite:
@@ -145,20 +145,10 @@ jobs:
               'val debugKeyAlias = "CoMaps Debug"').replace(
               'keyAlias = "$appName Debug"', 'keyAlias = debugKeyAlias'))
 
-          # 12. The build workflow looks for the apk by name.
-          edit('.github/workflows/android-check.yaml',
-               lambda t: t.replace('CoMaps-*.apk', 'ReMap-*.apk'))
-
           print('rewrite done')
           PY
-          git rm --quiet .github/workflows/remap-rewrite.yaml
           git config user.name "jawsh207"
           git config user.email "76641448+jawsh207@users.noreply.github.com"
           git add -A
           git commit -m "Use the ReMap art and name in the Android app"
           git push origin HEAD:remap-links
-
-      - name: Start the Android build
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh workflow run android-check.yaml --ref remap-links
