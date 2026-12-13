@@ -55,7 +55,9 @@ The build steps are the same as for CoMaps:
 - `libs/ge0/geo_url_parser.{hpp,cpp}`: new `GoogleMapsParser`, Apple Maps labels, and
   the `query=`, `coordinate=`, `origin=` and `destination=` parameters.
 - `libs/ge0/ge0_tests/geo_url_tests.cpp`: tests for the new shapes.
-- `android/app/src/main/AndroidManifest.xml`: intent filters for the Google and Apple hosts.
+- `android/sdk/src/main/AndroidManifest.xml`: the intent filters for the Google and
+  Apple hosts. The Android manifest merger adds them to the `SplashActivity` that the
+  app module declares. This keeps the big app manifest untouched.
 
 Everything else comes from CoMaps. Remap follows upstream and takes its changes.
 
