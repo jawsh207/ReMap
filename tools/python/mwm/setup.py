@@ -17,7 +17,7 @@ with chdir(os.path.abspath(os.path.dirname(__file__))):
         name="omim-mwm",
         version=str(get_version()),
         author="CoMaps",
-        author_email="info@comaps.app",
+        author_email="76641448+jawsh207@users.noreply.github.com",
         description="This package is a library that can work with mwm files.",
         url="https://codeberg.org/comaps",
         package_dir={"mwm": ""},

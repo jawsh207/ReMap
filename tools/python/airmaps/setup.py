@@ -17,7 +17,7 @@ with chdir(os.path.abspath(os.path.dirname(__file__))):
         name="omim-airmaps",
         version=str(get_version()),
         author="CoMaps",
-        author_email="info@comaps.app",
+        author_email="76641448+jawsh207@users.noreply.github.com",
         description="This package contains tools for generating maps with Apache Airflow.",
         url="https://codeberg.org/comaps",
         package_dir={"airmaps": ""},

@@ -1,5 +1,5 @@
 ## Reporting Vulnerabilities
-You can report a security vulnerability by creating an issue or send mail to security@comaps.app
+You can report a security vulnerability by creating an issue
 
 ## Verifying Fingerprints
 

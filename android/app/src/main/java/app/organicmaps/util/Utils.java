@@ -247,34 +247,20 @@ public class Utils
   public static void sendBugReport(@NonNull ActivityResultLauncher<SharingUtils.SharingIntent> launcher,
                                    @NonNull Activity activity, @NonNull String subject, @NonNull String body)
   {
-    subject =
-        activity.getString(R.string.project_name) + " Bug Report" + (TextUtils.isEmpty(subject) ? "" : ": " + subject);
-    LogsManager.INSTANCE.zipLogs(
-        new SupportInfoWithLogsCallback(launcher, activity, subject, body, BuildConfig.SUPPORT_MAIL), null);
+    openUrl(activity, activity.getString(R.string.app_site_url) + "/issues/new");
   }
 
-  /**
-   * @param subject could be an empty string
-   */
   public static void sendCrashReport(@NonNull ActivityResultLauncher<SharingUtils.SharingIntent> launcher,
                                      @NonNull Activity activity, @NonNull String subject, @NonNull String body,
                                      @NonNull List<String> extraFiles)
   {
-    subject = activity.getString(R.string.project_name) + " Crash Report"
-            + (TextUtils.isEmpty(subject) ? "" : ": " + subject);
-    LogsManager.INSTANCE.zipLogs(
-        new SupportInfoWithLogsCallback(launcher, activity, subject, body, BuildConfig.SUPPORT_MAIL), extraFiles);
+    openUrl(activity, activity.getString(R.string.app_site_url) + "/issues/new");
   }
 
-  // TODO: Don't send logs with general feedback, send system information only (version, device name, connectivity,
-  // etc.)
   public static void sendFeedback(@NonNull ActivityResultLauncher<SharingUtils.SharingIntent> launcher,
                                   @NonNull Activity activity)
   {
-    LogsManager.INSTANCE.zipLogs(
-        new SupportInfoWithLogsCallback(launcher, activity, activity.getString(R.string.project_name) + " Feedback", "",
-                                        BuildConfig.SUPPORT_MAIL),
-        null);
+    openUrl(activity, activity.getString(R.string.app_site_url) + "/issues/new");
   }
 
   public static void navigateToParent(@NonNull Activity activity)

@@ -58,7 +58,6 @@ public class HelpFragment extends BaseMwmFragment implements View.OnClickListene
     setupItem(R.id.faq, true, root);
     setupItem(R.id.web, true, root);
     setupItem(R.id.openstreetmap, true, root);
-    setupItem(R.id.email, true, root);
     setupItem(R.id.report, isLandscape, root);
     setupItem(R.id.copyright, false, root);
 
@@ -83,8 +82,6 @@ public class HelpFragment extends BaseMwmFragment implements View.OnClickListene
     final int id = v.getId();
     if (id == R.id.web)
       Utils.openUrl(requireActivity(), getResources().getString(R.string.app_site_url));
-    else if (id == R.id.email)
-      Utils.sendTo(requireContext(), BuildConfig.SUPPORT_MAIL, getString(R.string.project_name));
     else if (id == R.id.openstreetmap)
       Utils.openUrl(requireActivity(), getString(R.string.osm_wiki_about_url));
     else if (id == R.id.faq)

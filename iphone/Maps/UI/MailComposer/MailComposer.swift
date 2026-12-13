@@ -14,30 +14,10 @@ final class MailComposer: NSObject {
                   attachmentFileURL: attachmentFileURL)
   }
 
-  /// Composes an email with the additional app information and the log file attachment for the developers.
+  /// Opens the issue tracker, because the project has no support mailbox.
   static func sendBugReportWith(title: String) {
-    func subject() -> String {
-      let appInfo = AppInfo.shared()
-      return String(format:"[%@-%@ iOS] %@", appInfo.bundleVersion, appInfo.buildNumber, title)
-    }
-
-    func body() -> String {
-      let appInfo = AppInfo.shared()
-      return String(format: "\n\n\n\n- %@ (%@)\n- CoMaps %@-%@\n- %@-%@\n- %@\n",
-                    appInfo.deviceModel, UIDevice.current.systemVersion,
-                    appInfo.bundleVersion, appInfo.buildNumber,
-                    Locale.current.languageCode ?? "",
-                    Locale.current.regionCode ?? "",
-                    Locale.preferredLanguages.joined(separator: ", "))
-    }
-    UIApplication.shared.showLoadingOverlay {
-      let logFileURL = Logger.getLogFileURL()
-      UIApplication.shared.hideLoadingOverlay {
-        sendEmailWith(subject: subject(),
-                      body: body(),
-                      toRecipients: [SocialMedia.emailAddress],
-                      attachmentFileURL: logFileURL)
-      }
+    if let url = URL(string: String(localized: "translated_om_site_url") + "/issues/new") {
+      UIApplication.shared.open(url)
     }
   }
 

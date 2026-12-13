@@ -53,7 +53,7 @@ def setup(
             name="omim-data-{}".format(suffix),
             version=str(get_version()),
             author="CoMaps",
-            author_email="info@comaps.app",
+            author_email="76641448+jawsh207@users.noreply.github.com",
             description="This package contains {} data files.".format(suffix),
             url="https://codeberg.org/comaps",
             packages=[] if packages is None else packages,

@@ -80,7 +80,7 @@ PROJECT_INFO: dict[str, str] = {
     "doc_url": "https://codeberg.org/comaps/comaps/",
     "icon_url": "https://codeberg.org/comaps/comaps/media/branch/main/docs/badges/logo.svg",
     "contact_name": "CoMaps",
-    "contact_email": "hello@comaps.app"
+    "contact_email": "76641448+jawsh207@users.noreply.github.com"
 }
 
 def parse_colors(text: str) -> dict[str, str]:

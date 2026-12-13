@@ -214,12 +214,6 @@
         android:text="@string/openstreetmap"
         app:drawableStartCompat="@drawable/ic_openstreetmap" />
 
-      <com.google.android.material.textview.MaterialTextView
-        android:id="@+id/email"
-        android:textAlignment="viewStart"
-        style="@style/MwmWidget.TextView.Item"
-        android:text="@string/email"
-        app:drawableStartCompat="@drawable/ic_email" />
 
       <com.google.android.material.divider.MaterialDivider
         android:layout_width="match_parent"

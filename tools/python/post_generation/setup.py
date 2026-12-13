@@ -17,7 +17,7 @@ with chdir(os.path.abspath(os.path.dirname(__file__))):
         name="omim-post_generation",
         version=str(get_version()),
         author="CoMaps",
-        author_email="info@comaps.app",
+        author_email="76641448+jawsh207@users.noreply.github.com",
         description="This package is a library for post-processing the generated maps.",
         url="https://codeberg.org/comaps",
         package_dir={"post_generation": ""},
