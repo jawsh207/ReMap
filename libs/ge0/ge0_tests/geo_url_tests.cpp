@@ -199,6 +199,84 @@ UNIT_TEST(GeoURL_GoogleMaps)
   TEST(parser.Parse("https://www.google.com/maps?q=55.751809,-37.6130029", info), ());
   TEST_ALMOST_EQUAL_ABS(info.m_lat, 55.751809, kEps, ());
   TEST_ALMOST_EQUAL_ABS(info.m_lon, -37.6130029, kEps, ());
+
+  // A place link keeps the exact point in the `data=` blob and the name in the path.
+  TEST(parser.Parse("https://www.google.com/maps/place/Eiffel+Tower/@48.8583701,2.2944813,17z/data=!3m1!4b1!4m6!3m5!1s0x47e66e2964e34e2d!8m2!3d48.8583701!4d2.2944813", info), ());
+  TEST_ALMOST_EQUAL_ABS(info.m_lat, 48.8583701, kEps, ());
+  TEST_ALMOST_EQUAL_ABS(info.m_lon, 2.2944813, kEps, ());
+  TEST_ALMOST_EQUAL_ABS(info.m_zoom, 17.0, kEps, ());
+  TEST_EQUAL(info.m_label, "Eiffel Tower", ());
+
+  // A shared place link without the viewport part: only the `data=` blob has coordinates.
+  TEST(parser.Parse("https://www.google.com/maps/place/Eiffel+Tower/data=!4m2!3m1!1s0x47e66e2964e34e2d:0x8ddca9ee380ef7e0!3d48.8583701!4d2.2944813", info), ());
+  TEST_ALMOST_EQUAL_ABS(info.m_lat, 48.8583701, kEps, ());
+  TEST_ALMOST_EQUAL_ABS(info.m_lon, 2.2944813, kEps, ());
+  TEST_EQUAL(info.m_label, "Eiffel Tower", ());
+
+  // The `data=` blob holds a south and west point too.
+  TEST(parser.Parse("https://www.google.com/maps/place/Plaza+de+Mayo/data=!4m2!3d-34.6083696!4d-58.3735428", info), ());
+  TEST_ALMOST_EQUAL_ABS(info.m_lat, -34.6083696, kEps, ());
+  TEST_ALMOST_EQUAL_ABS(info.m_lon, -58.3735428, kEps, ());
+
+  // api=1 links keep the point in query=.
+  TEST(parser.Parse("https://www.google.com/maps/search/?api=1&query=48.8583701,2.2944813", info), ());
+  TEST_ALMOST_EQUAL_ABS(info.m_lat, 48.8583701, kEps, ());
+  TEST_ALMOST_EQUAL_ABS(info.m_lon, 2.2944813, kEps, ());
+
+  TEST(parser.Parse("https://www.google.com/maps/dir/?api=1&destination=48.8583701,2.2944813", info), ());
+  TEST_ALMOST_EQUAL_ABS(info.m_lat, 48.8583701, kEps, ());
+  TEST_ALMOST_EQUAL_ABS(info.m_lon, 2.2944813, kEps, ());
+
+  // A route link: the destination wins over the start point.
+  TEST(parser.Parse("https://www.google.com/maps/dir/?api=1&origin=48.8583701,2.2944813&destination=48.8606111,2.337644", info), ());
+  TEST_ALMOST_EQUAL_ABS(info.m_lat, 48.8606111, kEps, ());
+  TEST_ALMOST_EQUAL_ABS(info.m_lon, 2.337644, kEps, ());
+
+  // Country domains are Google Maps hosts too.
+  TEST(parser.Parse("https://www.google.de/maps/place/Berliner+Fernsehturm/data=!4m2!3d52.520815!4d13.409419", info), ());
+  TEST_ALMOST_EQUAL_ABS(info.m_lat, 52.520815, kEps, ());
+  TEST_ALMOST_EQUAL_ABS(info.m_lon, 13.409419, kEps, ());
+
+  // A place name alone has no coordinates to show.
+  TEST(!parser.Parse("https://www.google.com/maps/place/Eiffel+Tower", info), ());
+  // A place ID needs a network request and cannot be resolved offline.
+  TEST(!parser.Parse("https://maps.google.com/?cid=10228376180108318688", info), ());
+}
+
+UNIT_TEST(GeoURL_AppleMaps)
+{
+  UnifiedParser parser;
+  GeoURLInfo info;
+
+  TEST(parser.Parse("https://maps.apple.com/?ll=37.33182,-122.03118&z=15", info), ());
+  TEST_ALMOST_EQUAL_ABS(info.m_lat, 37.33182, kEps, ());
+  TEST_ALMOST_EQUAL_ABS(info.m_lon, -122.03118, kEps, ());
+  TEST_ALMOST_EQUAL_ABS(info.m_zoom, 15.0, kEps, ());
+
+  // A place link keeps the point in coordinate= and the name in name=.
+  TEST(parser.Parse("https://maps.apple.com/place?address=1+Apple+Park+Way,+Cupertino,+CA&coordinate=37.3349,-122.0090&name=Apple+Park", info), ());
+  TEST_ALMOST_EQUAL_ABS(info.m_lat, 37.3349, kEps, ());
+  TEST_ALMOST_EQUAL_ABS(info.m_lon, -122.009, kEps, ());
+  TEST_EQUAL(info.m_label, "Apple Park", ());
+
+  // A search text in q= does not hide the point in ll=.
+  TEST(parser.Parse("https://maps.apple.com/?q=Apple+Park&ll=37.3349,-122.0090", info), ());
+  TEST_ALMOST_EQUAL_ABS(info.m_lat, 37.3349, kEps, ());
+  TEST_ALMOST_EQUAL_ABS(info.m_lon, -122.009, kEps, ());
+
+  // A route link: the destination wins over the start point.
+  TEST(parser.Parse("https://maps.apple.com/?saddr=37.33182,-122.03118&daddr=37.3349,-122.0090", info), ());
+  TEST_ALMOST_EQUAL_ABS(info.m_lat, 37.3349, kEps, ());
+  TEST_ALMOST_EQUAL_ABS(info.m_lon, -122.009, kEps, ());
+
+  TEST(parser.Parse("https://maps.apple.com/?daddr=37.3349,-122.0090&dirflg=d", info), ());
+  TEST_ALMOST_EQUAL_ABS(info.m_lat, 37.3349, kEps, ());
+  TEST_ALMOST_EQUAL_ABS(info.m_lon, -122.009, kEps, ());
+
+  // Coordinates in q= are accepted too.
+  TEST(parser.Parse("https://maps.apple.com/?q=37.3349,-122.0090", info), ());
+  TEST_ALMOST_EQUAL_ABS(info.m_lat, 37.3349, kEps, ());
+  TEST_ALMOST_EQUAL_ABS(info.m_lon, -122.009, kEps, ());
 }
 
 UNIT_TEST(GeoURL_Yandex)
