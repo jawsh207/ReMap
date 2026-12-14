@@ -147,9 +147,8 @@ UNIT_TEST(ApiMarkAddress_StreetAddressThenTown)
 
   // A point with no address nearby falls back to the town and region.
   {
-    TEST_EQUAL(fm.RegisterMap(LocalCountryFile::MakeForTesting("World")).second,
-               MwmSet::RegResult::Success, ());
-
+    // The Framework has already loaded World.mwm from the data folder. Registering it
+    // again fails with VersionTooOld, so the test uses the map that is there.
     ms::LatLon const pt(48.856517, 2.3521);  // Paris. The World map keeps no house numbers.
     std::string const expected = fm.GetBookmarkManager().GetLocalizedRegionAddress(mercator::FromLatLon(pt));
     TEST(!expected.empty(), ("The map data must name the town of this point"));
