@@ -1,0 +1,165 @@
+name: Test the link point address
+
+on:
+  push:
+    paths:
+      - '.github/workflows/townfix.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Apply the patch
+        run: |
+          git config user.name jawsh207
+          git config user.email 76641448+jawsh207@users.noreply.github.com
+          cat > /tmp/tests.py <<'PYEOF'
+          import io
+          import sys
+
+
+          def read(path):
+              with io.open(path, "r", encoding="utf-8", newline="") as f:
+                  return f.read()
+
+
+          def write(path, text):
+              with io.open(path, "w", encoding="utf-8", newline="") as f:
+                  f.write(text)
+
+
+          def sub(text, old, new, what):
+              if text.count(old) != 1:
+                  sys.exit("FAIL %s: %d matches" % (what, text.count(old)))
+              return text.replace(old, new)
+
+
+          FW = "libs/map/framework.cpp"
+          AT = "libs/map/map_tests/address_tests.cpp"
+          RM = "README.md"
+
+          text = read(FW)
+          text = sub(
+              text,
+              "    if (address.IsValid())\n"
+              "    {\n"
+              "      info.SetAddress(address.FormatAddress());\n"
+              "    }\n"
+              "    else if (m_bmManager != nullptr)\n",
+              "    if (address.IsValid())\n"
+              "    {\n"
+              "      // FormatAddress() returns an empty string when the house is farther than 200 m.\n"
+              "      info.SetAddress(address.FormatAddress());\n"
+              "    }\n"
+              "    if (info.GetAddress().empty() && m_bmManager != nullptr)\n",
+              "framework fallback")
+          write(FW, text)
+
+          text = read(AT)
+          text = sub(
+              text,
+              '#include "testing/testing.hpp"\n'
+              "\n"
+              '#include "search/reverse_geocoder.hpp"\n',
+              '#include "testing/testing.hpp"\n'
+              "\n"
+              '#include "map/api_mark_point.hpp"\n'
+              '#include "map/bookmark_manager.hpp"\n'
+              '#include "map/framework.hpp"\n'
+              '#include "map/place_page_info.hpp"\n'
+              "\n"
+              '#include "search/reverse_geocoder.hpp"\n'
+              "\n"
+              '#include "drape_frontend/visual_params.hpp"\n',
+              "test includes")
+          text = sub(
+              text,
+              '#include "platform/preferred_languages.hpp"\n',
+              '#include "platform/local_country_file.hpp"\n'
+              '#include "platform/preferred_languages.hpp"\n',
+              "test platform include")
+
+          TAIL = (
+              "}\n"
+              "}  // namespace address_tests"
+          )
+
+          NEW = (
+              "}\n"
+              "\n"
+              "/// Build the place card of a link that carries only coordinates and no name.\n"
+              "place_page::Info const & BuildApiMarkPlacePage(Framework & fm, ms::LatLon const & ll)\n"
+              "{\n"
+              "  auto editSession = fm.GetBookmarkManager().GetEditSession();\n"
+              "  auto * mark = editSession.CreateUserMark<ApiMarkPoint>(mercator::FromLatLon(ll));\n"
+              "  mark->SetName({});\n"
+              "\n"
+              "  place_page::BuildInfo buildInfo;\n"
+              "  buildInfo.m_mercator = mercator::FromLatLon(ll);\n"
+              "  buildInfo.m_userMarkId = mark->GetId();\n"
+              "  fm.BuildAndSetPlacePageInfo(buildInfo);\n"
+              "  return fm.GetCurrentPlacePageInfo();\n"
+              "}\n"
+              "\n"
+              "UNIT_TEST(ApiMarkAddress_StreetAddressThenTown)\n"
+              "{\n"
+              "  classificator::Load();\n"
+              "\n"
+              "  FrameworkParams const params(false /* m_enableDiffs */);\n"
+              "  Framework fm(params);\n"
+              "  df::VisualParams::Init(1.0, 1024);\n"
+              "\n"
+              "  // A point next to a building gets the street address of that building.\n"
+              "  {\n"
+              "    TEST_EQUAL(fm.RegisterMap(LocalCountryFile::MakeForTesting(\"minsk-pass\")).second,\n"
+              "               MwmSet::RegResult::Success, ());\n"
+              "\n"
+              "    ms::LatLon const pt(53.89815, 27.54265);\n"
+              "    std::string const address = BuildApiMarkPlacePage(fm, pt).GetAddress();\n"
+              "    TEST(!address.empty(), (\"A point near a building must show a street address\"));\n"
+              "    TEST(address.find(\"32\") != std::string::npos, (\"Expected house number 32\", address));\n"
+              "  }\n"
+              "\n"
+              "  // A point with no address nearby falls back to the town and region.\n"
+              "  {\n"
+              "    TEST_EQUAL(fm.RegisterMap(LocalCountryFile::MakeForTesting(\"World\")).second,\n"
+              "               MwmSet::RegResult::Success, ());\n"
+              "\n"
+              "    ms::LatLon const pt(48.856517, 2.3521);  // Paris. The World map keeps no house numbers.\n"
+              "    std::string const expected = fm.GetBookmarkManager().GetLocalizedRegionAddress(mercator::FromLatLon(pt));\n"
+              "    TEST(!expected.empty(), (\"The map data must name the town of this point\"));\n"
+              "\n"
+              "    std::string const address = BuildApiMarkPlacePage(fm, pt).GetAddress();\n"
+              "    TEST_EQUAL(address, expected, (\"The card must fall back to the town and region\"));\n"
+              "  }\n"
+              "}\n"
+              "}  // namespace address_tests"
+          )
+
+          text = sub(text, TAIL, NEW, "test body")
+          write(AT, text)
+
+          text = read(RM)
+          text = sub(
+              text,
+              "- `libs/ge0/ge0_tests/geo_url_tests.cpp`: tests for the new shapes.\n",
+              "- `libs/ge0/ge0_tests/geo_url_tests.cpp`: tests for the new shapes.\n"
+              "- `libs/map/map_tests/address_tests.cpp`: tests for the address and the town fallback of\n"
+              "  a point that comes from a link with no name.\n",
+              "README tests")
+          write(RM, text)
+
+          print("OK")
+          PYEOF
+          python3 /tmp/tests.py
+          git add -A
+          git commit -m "Test the address and the town fallback of a nameless link point"
+          git push origin HEAD:remap-links
