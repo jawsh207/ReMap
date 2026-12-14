@@ -1,0 +1,46 @@
+name: remap-about-fix
+
+on:
+  push:
+    branches: [remap-links]
+    paths:
+      - '.github/workflows/remap-about-fix.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: remap-links
+          fetch-depth: 0
+
+      - name: Fix the About layout heights
+        run: |
+          python3 - <<'PY'
+          import sys
+
+          path = 'android/app/src/main/res/layout/about.xml'
+          text = open(path, encoding='utf-8').read()
+          old = '        android:layout_height="match_parent"\n        android:layout_marginBottom="@dimen/margin_half"\n        android:text="@string/about_proposition_1"'
+          new = '        android:layout_height="wrap_content"\n        android:layout_marginBottom="@dimen/margin_half"\n        android:text="@string/about_proposition_1"'
+          if text.count(old) != 1:
+              sys.exit('portrait: unexpected match count')
+          open(path, 'w', encoding='utf-8', newline='').write(text.replace(old, new))
+
+          path = 'android/app/src/main/res/layout-land/about.xml'
+          text = open(path, encoding='utf-8').read()
+          old = 'android:layout_width="wrap_content"\n            android:layout_height="match_parent"\n'
+          new = 'android:layout_width="wrap_content"\n            android:layout_height="wrap_content"\n'
+          if text.count(old) != 4:
+              sys.exit('landscape: unexpected match count %d' % text.count(old))
+          open(path, 'w', encoding='utf-8', newline='').write(text.replace(old, new))
+          PY
+          git config user.name "jawsh207"
+          git config user.email "76641448+jawsh207@users.noreply.github.com"
+          git add -A
+          git commit -m "Show every row on the About screen"
+          git push origin HEAD:remap-links
