@@ -825,15 +825,13 @@ void Framework::FillApiMarkInfo(ApiMarkPoint const & api, place_page::Info & inf
   // have no address there, show the town and region that they already know. This works offline.
   if (name.empty() && info.GetAddress().empty())
   {
-    double constexpr kAddressRadiusM = 500.0;
+    // FormatAddress() drops a house that is farther than 200 m, so a wider search only costs time.
+    double constexpr kAddressRadiusM = 200.0;
     search::ReverseGeocoder const coder(m_featuresFetcher.GetDataSource());
     search::ReverseGeocoder::Address address;
     coder.GetNearbyAddress(api.GetPivot(), kAddressRadiusM, address, true /* placeAsStreet */);
     if (address.IsValid())
-    {
-      // FormatAddress() returns an empty string when the house is farther than 200 m.
       info.SetAddress(address.FormatAddress());
-    }
     if (info.GetAddress().empty() && m_bmManager != nullptr)
     {
       std::string regionAddress = m_bmManager->GetLocalizedRegionAddress(api.GetPivot());

@@ -201,14 +201,20 @@ UNIT_TEST(GeoURL_GoogleMaps)
   TEST_ALMOST_EQUAL_ABS(info.m_lon, -37.6130029, kEps, ());
 
   // A place link keeps the exact point in the `data=` blob and the name in the path.
-  TEST(parser.Parse("https://www.google.com/maps/place/Eiffel+Tower/@48.8583701,2.2944813,17z/data=!3m1!4b1!4m6!3m5!1s0x47e66e2964e34e2d!8m2!3d48.8583701!4d2.2944813", info), ());
+  TEST(parser.Parse("https://www.google.com/maps/place/Eiffel+Tower/@48.8583701,2.2944813,17z/"
+                    "data=!3m1!4b1!4m6!3m5!1s0x47e66e2964e34e2d!8m2!3d48.8583701!4d2.2944813",
+                    info),
+       ());
   TEST_ALMOST_EQUAL_ABS(info.m_lat, 48.8583701, kEps, ());
   TEST_ALMOST_EQUAL_ABS(info.m_lon, 2.2944813, kEps, ());
   TEST_ALMOST_EQUAL_ABS(info.m_zoom, 17.0, kEps, ());
   TEST_EQUAL(info.m_label, "Eiffel Tower", ());
 
   // A shared place link without the viewport part: only the `data=` blob has coordinates.
-  TEST(parser.Parse("https://www.google.com/maps/place/Eiffel+Tower/data=!4m2!3m1!1s0x47e66e2964e34e2d:0x8ddca9ee380ef7e0!3d48.8583701!4d2.2944813", info), ());
+  TEST(parser.Parse("https://www.google.com/maps/place/Eiffel+Tower/"
+                    "data=!4m2!3m1!1s0x47e66e2964e34e2d:0x8ddca9ee380ef7e0!3d48.8583701!4d2.2944813",
+                    info),
+       ());
   TEST_ALMOST_EQUAL_ABS(info.m_lat, 48.8583701, kEps, ());
   TEST_ALMOST_EQUAL_ABS(info.m_lon, 2.2944813, kEps, ());
   TEST_EQUAL(info.m_label, "Eiffel Tower", ());
@@ -228,12 +234,22 @@ UNIT_TEST(GeoURL_GoogleMaps)
   TEST_ALMOST_EQUAL_ABS(info.m_lon, 2.2944813, kEps, ());
 
   // A route link: the destination wins over the start point.
-  TEST(parser.Parse("https://www.google.com/maps/dir/?api=1&origin=48.8583701,2.2944813&destination=48.8606111,2.337644", info), ());
+  TEST(parser.Parse(
+           "https://www.google.com/maps/dir/?api=1&origin=48.8583701,2.2944813&destination=48.8606111,2.337644", info),
+       ());
+  TEST_ALMOST_EQUAL_ABS(info.m_lat, 48.8606111, kEps, ());
+  TEST_ALMOST_EQUAL_ABS(info.m_lon, 2.337644, kEps, ());
+
+  // The destination still wins when the link lists it before the start point.
+  TEST(parser.Parse(
+           "https://www.google.com/maps/dir/?api=1&destination=48.8606111,2.337644&origin=48.8583701,2.2944813", info),
+       ());
   TEST_ALMOST_EQUAL_ABS(info.m_lat, 48.8606111, kEps, ());
   TEST_ALMOST_EQUAL_ABS(info.m_lon, 2.337644, kEps, ());
 
   // Country domains are Google Maps hosts too.
-  TEST(parser.Parse("https://www.google.de/maps/place/Berliner+Fernsehturm/data=!4m2!3d52.520815!4d13.409419", info), ());
+  TEST(parser.Parse("https://www.google.de/maps/place/Berliner+Fernsehturm/data=!4m2!3d52.520815!4d13.409419", info),
+       ());
   TEST_ALMOST_EQUAL_ABS(info.m_lat, 52.520815, kEps, ());
   TEST_ALMOST_EQUAL_ABS(info.m_lon, 13.409419, kEps, ());
 
@@ -254,7 +270,10 @@ UNIT_TEST(GeoURL_AppleMaps)
   TEST_ALMOST_EQUAL_ABS(info.m_zoom, 15.0, kEps, ());
 
   // A place link keeps the point in coordinate= and the name in name=.
-  TEST(parser.Parse("https://maps.apple.com/place?address=1+Apple+Park+Way,+Cupertino,+CA&coordinate=37.3349,-122.0090&name=Apple+Park", info), ());
+  TEST(parser.Parse("https://maps.apple.com/"
+                    "place?address=1+Apple+Park+Way,+Cupertino,+CA&coordinate=37.3349,-122.0090&name=Apple+Park",
+                    info),
+       ());
   TEST_ALMOST_EQUAL_ABS(info.m_lat, 37.3349, kEps, ());
   TEST_ALMOST_EQUAL_ABS(info.m_lon, -122.009, kEps, ());
   TEST_EQUAL(info.m_label, "Apple Park", ());
@@ -266,6 +285,10 @@ UNIT_TEST(GeoURL_AppleMaps)
 
   // A route link: the destination wins over the start point.
   TEST(parser.Parse("https://maps.apple.com/?saddr=37.33182,-122.03118&daddr=37.3349,-122.0090", info), ());
+  TEST_ALMOST_EQUAL_ABS(info.m_lat, 37.3349, kEps, ());
+  TEST_ALMOST_EQUAL_ABS(info.m_lon, -122.009, kEps, ());
+
+  TEST(parser.Parse("https://maps.apple.com/?daddr=37.3349,-122.0090&saddr=37.33182,-122.03118", info), ());
   TEST_ALMOST_EQUAL_ABS(info.m_lat, 37.3349, kEps, ());
   TEST_ALMOST_EQUAL_ABS(info.m_lon, -122.009, kEps, ());
 

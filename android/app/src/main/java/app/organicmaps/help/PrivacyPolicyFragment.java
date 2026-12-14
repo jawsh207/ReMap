@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import androidx.annotation.Keep;
 import androidx.annotation.Nullable;
 import androidx.core.view.ViewCompat;
 import app.organicmaps.R;
@@ -13,6 +14,8 @@ import app.organicmaps.base.BaseMwmFragment;
 import app.organicmaps.sdk.util.Constants;
 import app.organicmaps.util.WindowInsetUtils;
 
+// Settings opens this fragment by its class name, so keep the class.
+@Keep
 public class PrivacyPolicyFragment extends BaseMwmFragment
 {
   private WebContainerDelegate mDelegate;

@@ -166,12 +166,15 @@ android {
         isUniversalApk = true
     }
 
-    // Only bundle wrap.sh when arm64-v8a is actually compiled.
+    // Only bundle wrap.sh when arm64-v8a is actually compiled with HWAsan. The wrapper starts
+    // the app with LD_HWASAN=1, which a phone needs to load an HWAsan library before Android 14.
+    // A build with -PdisableHWAsan has a plain library and must not get the wrapper.
     val hasArm64Property = project.run { hasProperty("arm64") || hasProperty("arm64-v8a") }
     val hasNonArm64Property = project.run {
         hasProperty("arm32") || hasProperty("armeabi-v7a") || hasProperty("x86") || hasProperty("x86_64") || hasProperty("x64")
     }
-    if (hasArm64Property || !hasNonArm64Property) {
+    val hwasanEnabled = !project.hasProperty("disableHWAsan")
+    if (hwasanEnabled && (hasArm64Property || !hasNonArm64Property)) {
         sourceSets.getByName("debug") {
             resources.directories.add("src/debugArm64/resources")
         }

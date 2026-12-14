@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - remap-links # Fork branch for testing
+      - remap-links-fixes
 
 env:
   JAVA_HOME: /usr/lib/jvm/temurin-21-jdk-amd64  # Java 21 is required for Android Gradle 8 plugin
@@ -33,10 +34,8 @@ jobs:
         shell: bash
         run: ./configure.sh
 
-      # Lint does not build the app, so it must not block the apk jobs.
       - name: Lint
         shell: bash
-        continue-on-error: true
         working-directory: android
         run: ./gradlew -Pandroidauto=true lint
 

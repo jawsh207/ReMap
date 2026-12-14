@@ -94,6 +94,9 @@ private:
   boost::regex m_regexp;
   int m_latPriority;
   int m_lonPriority;
+  // A route link has the same priority for its start and its end. Once the end point
+  // is set, a start point later in the link must not replace it.
+  bool m_hasDestination;
 };
 
 class GeoParser

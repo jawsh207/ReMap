@@ -72,7 +72,14 @@ bool IsGoogleMapsHost(url::Url const & url)
 }
 }  // namespace
 
-LatLonParser::LatLonParser() : m_info(nullptr), m_regexp(boost::regex(kFloatCoord + ", *" + kFloatCoord)) {}
+LatLonParser::LatLonParser()
+  : m_info(nullptr)
+  , m_swapLatLon(false)
+  , m_regexp(boost::regex(kFloatCoord + ", *" + kFloatCoord))
+  , m_latPriority(-1)
+  , m_lonPriority(-1)
+  , m_hasDestination(false)
+{}
 
 void LatLonParser::Reset(url::Url const & url, GeoURLInfo & info)
 {
@@ -80,6 +87,7 @@ void LatLonParser::Reset(url::Url const & url, GeoURLInfo & info)
   m_info = &info;
   m_swapLatLon = MatchHost(url, "2gis") || MatchHost(url, "yandex");
   m_latPriority = m_lonPriority = -1;
+  m_hasDestination = false;
 }
 
 bool LatLonParser::IsValid() const
@@ -102,6 +110,11 @@ void LatLonParser::operator()(std::string name, std::string const & value)
   if (priority == -1 || priority < m_latPriority || priority < m_lonPriority)
     return;
 
+  // The destination wins over the start point, whatever order the link has them in.
+  bool const isDestination = (name == "daddr" || name == "destination");
+  if (m_hasDestination && priority == m_latPriority && (name == "saddr" || name == "origin"))
+    return;
+
   if (priority != kXYPriority && priority != kLatLonPriority)
   {
     boost::smatch m;
@@ -118,6 +131,7 @@ void LatLonParser::operator()(std::string name, std::string const & value)
       {
         m_latPriority = priority;
         m_lonPriority = priority;
+        m_hasDestination = isDestination;
       }
     }
 
