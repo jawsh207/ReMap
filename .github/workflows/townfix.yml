@@ -1,0 +1,110 @@
+name: Town for coordinate links
+
+on:
+  push:
+    paths:
+      - '.github/workflows/townfix.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Apply the patch
+        run: |
+          git config user.name jawsh207
+          git config user.email 76641448+jawsh207@users.noreply.github.com
+          cat > /tmp/town.py <<'PYEOF'
+          import io
+          import sys
+
+
+          def read(path):
+              with io.open(path, "r", encoding="utf-8", newline="") as f:
+                  return f.read()
+
+
+          def write(path, text):
+              with io.open(path, "w", encoding="utf-8", newline="") as f:
+                  f.write(text)
+
+
+          def sub(text, old, new, what):
+              if text.count(old) != 1:
+                  sys.exit("FAIL %s: %d matches" % (what, text.count(old)))
+              return text.replace(old, new)
+
+
+          FW = "libs/map/framework.cpp"
+          BM = "libs/map/bookmark_manager.cpp"
+          RM = "README.md"
+
+          text = read(FW)
+          text = sub(
+              text,
+              "  // downloaded maps, so the place page shows a street and not a bare point. This works offline.\n",
+              "  // downloaded maps, so the place page shows a street and not a bare point. When the maps\n"
+              "  // have no address there, show the town and region that they already know. This works offline.\n",
+              "framework comment")
+          text = sub(text, "kAddressRadiusM = 30.0;", "kAddressRadiusM = 500.0;", "framework radius")
+          text = sub(
+              text,
+              "    if (address.IsValid())\n"
+              "      info.SetAddress(address.FormatAddress());\n",
+              "    if (address.IsValid())\n"
+              "    {\n"
+              "      info.SetAddress(address.FormatAddress());\n"
+              "    }\n"
+              "    else if (m_bmManager != nullptr)\n"
+              "    {\n"
+              "      std::string regionAddress = m_bmManager->GetLocalizedRegionAddress(api.GetPivot());\n"
+              "      if (!regionAddress.empty())\n"
+              "        info.SetAddress(std::move(regionAddress));\n"
+              "    }\n",
+              "framework fallback")
+          write(FW, text)
+
+          text = read(BM)
+          text = sub(
+              text,
+              "std::string BookmarkManager::GetLocalizedRegionAddress(m2::PointD const & pt)\n"
+              "{\n"
+              "  CHECK(m_testModeEnabled, ());\n"
+              "\n",
+              "std::string BookmarkManager::GetLocalizedRegionAddress(m2::PointD const & pt)\n"
+              "{\n",
+              "bookmark manager guard")
+          write(BM, text)
+
+          text = read(RM)
+          text = sub(
+              text,
+              "map object at that point, taken from the downloaded maps. No network request is made.\n",
+              "map object at that point, taken from the downloaded maps. The address search looks up\n"
+              "to 500 m around the point. When no street is found, the card shows the town and region\n"
+              'instead, such as "Springfield, Illinois, United States". No network request is made.\n',
+              "README note")
+          text = sub(
+              text,
+              "- `libs/map/framework.cpp`, `libs/map/place_page_info.{hpp,cpp}`: an offline address\n"
+              "  for a point that comes from a link with no name.\n",
+              "- `libs/map/framework.cpp`, `libs/map/place_page_info.{hpp,cpp}`: an offline address\n"
+              "  and a town fallback for a point that comes from a link with no name.\n"
+              "- `libs/map/bookmark_manager.cpp`: the region address helper now also works outside\n"
+              "  the tests, so the app can name the town of a point.\n",
+              "README files")
+          write(RM, text)
+
+          print("OK")
+          PYEOF
+          python3 /tmp/town.py
+          git add -A
+          git commit -m "Show the town when a link point has no nearby address"
+          git push origin HEAD:remap-links
