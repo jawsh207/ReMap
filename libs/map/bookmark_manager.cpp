@@ -803,8 +803,6 @@ std::string BookmarkManager::GetNearMeSortedBlockName()
 
 std::string BookmarkManager::GetLocalizedRegionAddress(m2::PointD const & pt)
 {
-  CHECK(m_testModeEnabled, ());
-
   std::unique_lock const lock(m_regionAddressMutex);
   if (m_regionAddressGetter == nullptr)
   {

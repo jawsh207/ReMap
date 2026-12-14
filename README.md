@@ -38,7 +38,9 @@ The app shows its normal "Open with" chooser. A verified App Link is not possibl
 Google and Apple do not publish the required `assetlinks.json` for us.
 
 When a link holds only coordinates, the place card shows the street address and the
-map object at that point, taken from the downloaded maps. No network request is made.
+map object at that point, taken from the downloaded maps. The address search looks up
+to 500 m around the point. When no street is found, the card shows the town and region
+instead, such as "Springfield, Illinois, United States". No network request is made.
 
 ## What this fork does not add
 
@@ -62,7 +64,9 @@ The build steps are the same as for CoMaps:
 - `libs/ge0/geo_url_parser.{hpp,cpp}`: new `GoogleMapsParser`, Apple Maps labels, and
   the `query=`, `coordinate=`, `origin=` and `destination=` parameters.
 - `libs/map/framework.cpp`, `libs/map/place_page_info.{hpp,cpp}`: an offline address
-  for a point that comes from a link with no name.
+  and a town fallback for a point that comes from a link with no name.
+- `libs/map/bookmark_manager.cpp`: the region address helper now also works outside
+  the tests, so the app can name the town of a point.
 - `libs/ge0/ge0_tests/geo_url_tests.cpp`: tests for the new shapes.
 - `android/sdk/src/main/AndroidManifest.xml`: the intent filters for the Google and
   Apple hosts. The Android manifest merger adds them to the `SplashActivity` that the

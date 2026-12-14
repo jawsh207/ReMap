@@ -821,15 +821,24 @@ void Framework::FillApiMarkInfo(ApiMarkPoint const & api, place_page::Info & inf
     info.SetCustomName(name);
 
   // A link may have only coordinates and no name. Look up the nearest address in the
-  // downloaded maps, so the place page shows a street and not a bare point. This works offline.
+  // downloaded maps, so the place page shows a street and not a bare point. When the maps
+  // have no address there, show the town and region that they already know. This works offline.
   if (name.empty() && info.GetAddress().empty())
   {
-    double constexpr kAddressRadiusM = 30.0;
+    double constexpr kAddressRadiusM = 500.0;
     search::ReverseGeocoder const coder(m_featuresFetcher.GetDataSource());
     search::ReverseGeocoder::Address address;
     coder.GetNearbyAddress(api.GetPivot(), kAddressRadiusM, address, true /* placeAsStreet */);
     if (address.IsValid())
+    {
       info.SetAddress(address.FormatAddress());
+    }
+    else if (m_bmManager != nullptr)
+    {
+      std::string regionAddress = m_bmManager->GetLocalizedRegionAddress(api.GetPivot());
+      if (!regionAddress.empty())
+        info.SetAddress(std::move(regionAddress));
+    }
   }
 
   info.SetApiId(api.GetApiID());
