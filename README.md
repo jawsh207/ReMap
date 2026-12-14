@@ -68,6 +68,8 @@ The build steps are the same as for CoMaps:
 - `libs/map/bookmark_manager.cpp`: the region address helper now also works outside
   the tests, so the app can name the town of a point.
 - `libs/ge0/ge0_tests/geo_url_tests.cpp`: tests for the new shapes.
+- `libs/map/map_tests/address_tests.cpp`: tests for the address and the town fallback of
+  a point that comes from a link with no name.
 - `android/sdk/src/main/AndroidManifest.xml`: the intent filters for the Google and
   Apple hosts. The Android manifest merger adds them to the `SplashActivity` that the
   app module declares. This keeps the big app manifest untouched.

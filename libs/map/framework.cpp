@@ -831,9 +831,10 @@ void Framework::FillApiMarkInfo(ApiMarkPoint const & api, place_page::Info & inf
     coder.GetNearbyAddress(api.GetPivot(), kAddressRadiusM, address, true /* placeAsStreet */);
     if (address.IsValid())
     {
+      // FormatAddress() returns an empty string when the house is farther than 200 m.
       info.SetAddress(address.FormatAddress());
     }
-    else if (m_bmManager != nullptr)
+    if (info.GetAddress().empty() && m_bmManager != nullptr)
     {
       std::string regionAddress = m_bmManager->GetLocalizedRegionAddress(api.GetPivot());
       if (!regionAddress.empty())

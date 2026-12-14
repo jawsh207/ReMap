@@ -1,6 +1,13 @@
 #include "testing/testing.hpp"
 
+#include "map/api_mark_point.hpp"
+#include "map/bookmark_manager.hpp"
+#include "map/framework.hpp"
+#include "map/place_page_info.hpp"
+
 #include "search/reverse_geocoder.hpp"
+
+#include "drape_frontend/visual_params.hpp"
 
 #include "indexer/classificator_loader.hpp"
 #include "indexer/data_source.hpp"
@@ -8,6 +15,7 @@
 #include "indexer/mwm_set.hpp"
 #include "indexer/search_string_utils.hpp"
 
+#include "platform/local_country_file.hpp"
 #include "platform/preferred_languages.hpp"
 
 #include "i18n/localisation.hpp"
@@ -101,6 +109,53 @@ UNIT_TEST(ReverseGeocoder_Smoke)
     streetNames.AddString("be", "вуліца Карла Маркса");
     streetNames.AddString("ru", "улица Карла Маркса");
     TestAddress(coder, mwmInfo, {53.89745, 27.55835}, streetNames, "18А");
+  }
+}
+
+/// Build the place card of a link that carries only coordinates and no name.
+place_page::Info const & BuildApiMarkPlacePage(Framework & fm, ms::LatLon const & ll)
+{
+  auto editSession = fm.GetBookmarkManager().GetEditSession();
+  auto * mark = editSession.CreateUserMark<ApiMarkPoint>(mercator::FromLatLon(ll));
+  mark->SetName({});
+
+  place_page::BuildInfo buildInfo;
+  buildInfo.m_mercator = mercator::FromLatLon(ll);
+  buildInfo.m_userMarkId = mark->GetId();
+  fm.BuildAndSetPlacePageInfo(buildInfo);
+  return fm.GetCurrentPlacePageInfo();
+}
+
+UNIT_TEST(ApiMarkAddress_StreetAddressThenTown)
+{
+  classificator::Load();
+
+  FrameworkParams const params(false /* m_enableDiffs */);
+  Framework fm(params);
+  df::VisualParams::Init(1.0, 1024);
+
+  // A point next to a building gets the street address of that building.
+  {
+    TEST_EQUAL(fm.RegisterMap(LocalCountryFile::MakeForTesting("minsk-pass")).second,
+               MwmSet::RegResult::Success, ());
+
+    ms::LatLon const pt(53.89815, 27.54265);
+    std::string const address = BuildApiMarkPlacePage(fm, pt).GetAddress();
+    TEST(!address.empty(), ("A point near a building must show a street address"));
+    TEST(address.find("32") != std::string::npos, ("Expected house number 32", address));
+  }
+
+  // A point with no address nearby falls back to the town and region.
+  {
+    TEST_EQUAL(fm.RegisterMap(LocalCountryFile::MakeForTesting("World")).second,
+               MwmSet::RegResult::Success, ());
+
+    ms::LatLon const pt(48.856517, 2.3521);  // Paris. The World map keeps no house numbers.
+    std::string const expected = fm.GetBookmarkManager().GetLocalizedRegionAddress(mercator::FromLatLon(pt));
+    TEST(!expected.empty(), ("The map data must name the town of this point"));
+
+    std::string const address = BuildApiMarkPlacePage(fm, pt).GetAddress();
+    TEST_EQUAL(address, expected, ("The card must fall back to the town and region"));
   }
 }
 }  // namespace address_tests
