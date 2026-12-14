@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Themed (monochrome) adaptive icon layer for Android 13 and newer.
+
+  app_logo_monochrome.png is the map and pin of app_logo.png as one white shape with
+  the route and the pin hole cut out; the launcher uses only its alpha. It has the
+  same frame as app_logo.png, so it takes the same 18dp inset as app_logo_inset.xml.
+-->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/app_logo_monochrome"
+    android:insetLeft="18dp"
+    android:insetTop="18dp"
+    android:insetRight="18dp"
+    android:insetBottom="18dp"/>

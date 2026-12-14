@@ -433,6 +433,27 @@ UNIT_TEST(SearchApiGeoScheme)
   }
 }
 
+UNIT_TEST(SearchApiMapsLinkText)
+{
+  // A Google or Apple Maps link with a name and no coordinates searches the downloaded maps.
+  {
+    ParsedMapApi api("https://www.google.com/maps/place/Eiffel+Tower");
+    TEST_EQUAL(api.GetRequestType(), UrlType::Search, ());
+    TEST_EQUAL(api.GetSearchRequest().m_query, "Eiffel Tower", ());
+    TEST(!api.GetCenterLatLon().IsValid(), ());
+  }
+  {
+    ParsedMapApi api("https://maps.apple.com/?q=Apple+Park");
+    TEST_EQUAL(api.GetRequestType(), UrlType::Search, ());
+    TEST_EQUAL(api.GetSearchRequest().m_query, "Apple Park", ());
+  }
+  // A place ID cannot be resolved without asking Google.
+  {
+    ParsedMapApi api("https://maps.google.com/?cid=10228376180108318688");
+    TEST_EQUAL(api.GetRequestType(), UrlType::Incorrect, ());
+  }
+}
+
 UNIT_TEST(CrosshairApi)
 {
   {

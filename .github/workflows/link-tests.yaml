@@ -66,4 +66,4 @@ jobs:
         shell: bash
         run: |
           bin=$(find build -type f -name map_tests -perm -u+x | head -n 1)
-          "$bin" --data_path=data --user_resource_path=data --filter='ApiMarkAddress|ReverseGeocoder'
+          "$bin" --data_path=data --user_resource_path=data --filter='address_tests|mwm_url_tests'

@@ -239,28 +239,77 @@ public class Utils
     return url.startsWith("http://") || url.startsWith("https://");
   }
 
-  // subject is optional (could be an empty string).
+  // The issue page gets its title and text from the link. Browsers and GitHub refuse very long
+  // links, so a long error text is cut to this many characters.
+  private static final int MAX_ISSUE_DETAILS_LENGTH = 4000;
 
   /**
+   * Opens a new issue on the project tracker with the title, the error details and a short
+   * description of the device filled in. Nothing is sent until the user submits the page.
    * @param subject could be an empty string
+   * @param body error details, could be an empty string
    */
   public static void sendBugReport(@NonNull ActivityResultLauncher<SharingUtils.SharingIntent> launcher,
                                    @NonNull Activity activity, @NonNull String subject, @NonNull String body)
   {
-    openUrl(activity, activity.getString(R.string.app_site_url) + "/issues/new");
+    openNewIssue(activity, TextUtils.isEmpty(subject) ? "Bug report" : "Bug report: " + subject, body);
   }
 
+  /**
+   * Zips the logs and the crash files, then opens the share sheet with the zip. The user can save
+   * the file and attach it to a new issue; the share text has the link to the issue page.
+   */
   public static void sendCrashReport(@NonNull ActivityResultLauncher<SharingUtils.SharingIntent> launcher,
                                      @NonNull Activity activity, @NonNull String subject, @NonNull String body,
                                      @NonNull List<String> extraFiles)
   {
-    openUrl(activity, activity.getString(R.string.app_site_url) + "/issues/new");
+    subject = activity.getString(R.string.project_name) + " Crash Report"
+            + (TextUtils.isEmpty(subject) ? "" : ": " + subject);
+    final String text = activity.getString(R.string.report_attach_logs, getNewIssueUrl(activity)) + "\n\n"
+                      + getShortSystemInfo() + (TextUtils.isEmpty(body) ? "" : "\n\n" + body);
+    LogsManager.INSTANCE.zipLogs(new SupportInfoWithLogsCallback(launcher, activity, subject, text, ""), extraFiles);
   }
 
   public static void sendFeedback(@NonNull ActivityResultLauncher<SharingUtils.SharingIntent> launcher,
                                   @NonNull Activity activity)
   {
-    openUrl(activity, activity.getString(R.string.app_site_url) + "/issues/new");
+    openNewIssue(activity, "", "");
+  }
+
+  @NonNull
+  private static String getNewIssueUrl(@NonNull Context context)
+  {
+    return context.getString(R.string.app_site_url) + "/issues/new";
+  }
+
+  /// App version, Android version, device and language. No location, accounts or network details.
+  @NonNull
+  private static String getShortSystemInfo()
+  {
+    return "App: " + BuildConfig.APPLICATION_ID + " " + BuildConfig.VERSION_NAME
+         + (TextUtils.isEmpty(BuildConfig.GIT_HASH) ? "" : " " + BuildConfig.GIT_HASH) + "\nAndroid: "
+         + Build.VERSION.RELEASE + " (API " + Build.VERSION.SDK_INT + ")\nDevice: " + Build.MANUFACTURER + " "
+         + Build.MODEL + "\nABIs: " + TextUtils.join(" ", Build.SUPPORTED_ABIS) + "\nLanguage: " + Locale.getDefault();
+  }
+
+  private static void openNewIssue(@NonNull Activity activity, @NonNull String title, @NonNull String details)
+  {
+    final StringBuilder text = new StringBuilder();
+    text.append("**What happened?**\n\n\n");
+    if (!details.isEmpty())
+    {
+      final String cut = details.length() > MAX_ISSUE_DETAILS_LENGTH
+                           ? details.substring(0, MAX_ISSUE_DETAILS_LENGTH) + "\n…"
+                           : details;
+      text.append("**Details**\n```\n").append(cut).append("\n```\n\n");
+    }
+    text.append("**Device**\n```\n").append(getShortSystemInfo()).append("\n```\n");
+
+    final Uri.Builder uri = Uri.parse(getNewIssueUrl(activity)).buildUpon();
+    if (!title.isEmpty())
+      uri.appendQueryParameter("title", title);
+    uri.appendQueryParameter("body", text.toString());
+    openUrl(activity, uri.build().toString());
   }
 
   public static void navigateToParent(@NonNull Activity activity)

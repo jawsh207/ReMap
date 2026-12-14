@@ -13,7 +13,7 @@ enum SocialMedia: CaseIterable, Identifiable {
     
     /// The description text
     var description: String {
-        String(localized: "social_codeberg")
+        String(localized: "social_github")
     }
     
     

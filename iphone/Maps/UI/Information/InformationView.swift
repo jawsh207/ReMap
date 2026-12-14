@@ -16,8 +16,6 @@ struct InformationView: View {
     @State var showFaq: Bool = false
     
     
-    /// If the privacy policy should be shown in the Safari view
-    @State private var showPrivacyPolicy: Bool = false
     
     
     /// The app name
@@ -126,13 +124,12 @@ struct InformationView: View {
                     Text("follow_us")
                 } footer: {
                     VStack(spacing: 8) {
-                        Button {
-                            showPrivacyPolicy = true
+                        NavigationLink {
+                            // The policy ships with the app, so it opens offline too.
+                            EmbeddedSafariView(url: URL(fileURLWithPath: Bundle.main.path(forResource: "privacy", ofType: "html")!), hasDynamicHeight: false)
+                                .navigationTitle("privacy_policy")
                         } label: {
                             Text("privacy_policy")
-                        }
-                        .sheet(isPresented: $showPrivacyPolicy) {
-                            SafariView(url: URL(string: String(localized: "translated_om_site_url"))!, dismissButton: .close)
                         }
                         
                         NavigationLink {

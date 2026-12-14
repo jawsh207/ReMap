@@ -9,6 +9,9 @@
 #include "base/logging.hpp"
 #include "base/string_utils.hpp"
 
+#include <initializer_list>
+#include <string_view>
+
 namespace geo
 {
 using namespace std;
@@ -69,6 +72,66 @@ bool IsGoogleMapsHost(url::Url const & url)
 {
   // google.com, www.google.de, maps.google.co.uk, ...
   return url.GetHost().find("google.") != std::string::npos;
+}
+
+// A Google Maps link, not a Google search or another Google page.
+bool IsGoogleMapsUrl(url::Url const & url)
+{
+  return IsGoogleMapsHost(url) && (url.GetHost().starts_with("maps.") || url.GetPath().starts_with("maps"));
+}
+
+bool IsAppleMapsUrl(url::Url const & url)
+{
+  return url.GetHost() == "maps.apple.com";
+}
+
+bool HasCoordinates(std::string const & text)
+{
+  static boost::regex const kCoordsRe(kFloatCoord + ", *" + kFloatCoord);
+  return boost::regex_search(text, kCoordsRe);
+}
+
+// The first parameter from |keys| that has text and no coordinates.
+std::string GetTextParam(url::Url const & url, std::initializer_list<char const *> keys)
+{
+  for (char const * key : keys)
+  {
+    std::string const * value = url.GetParamValue(key);
+    if (value != nullptr && !value->empty() && !HasCoordinates(*value))
+      return *value;
+  }
+  return {};
+}
+
+// The decoded path segment after |prefix|, e.g. "Eiffel Tower" for prefix "maps/place/".
+std::string GetPathSegmentAfter(url::Url const & url, std::string_view prefix)
+{
+  std::string const & path = url.GetPath();
+  if (!path.starts_with(prefix))
+    return {};
+  std::string segment = url::UrlDecode(path.substr(prefix.size(), path.find('/', prefix.size()) - prefix.size()));
+  if (HasCoordinates(segment) || segment.starts_with("@"))
+    return {};
+  return segment;
+}
+
+// The text of a Google or Apple Maps link that has no coordinates: a place name, an address or
+// a search. The app searches for it in the downloaded maps, so nothing is sent to Google or Apple.
+std::string GetMapsLinkQuery(url::Url const & url)
+{
+  if (IsGoogleMapsUrl(url))
+  {
+    // A route goes to its destination. api=1 links use query=, older links use q=.
+    std::string text = GetTextParam(url, {"destination", "daddr", "query", "q"});
+    if (text.empty())
+      text = GetPathSegmentAfter(url, "maps/place/");
+    if (text.empty())
+      text = GetPathSegmentAfter(url, "maps/search/");
+    return text;
+  }
+  if (IsAppleMapsUrl(url))
+    return GetTextParam(url, {"destination", "daddr", "query", "q", "address", "name"});
+  return {};
 }
 }  // namespace
 
@@ -483,17 +546,23 @@ bool UnifiedParser::Parse(std::string const & raw, GeoURLInfo & res)
   m_llParser({}, url.GetHostAndPath());
   url.ForEachParam(m_llParser);
   if (!m_llParser.IsValid())
-    return false;
-
-  // Apple Maps describes the point in the name= and address= parameters.
-  if (MatchHost(url, "apple.com") && res.m_label.empty())
   {
-    std::string const * name = url.GetParamValue("name");
-    if (name == nullptr || name->empty())
-      name = url.GetParamValue("address");
-    if (name != nullptr)
-      res.m_label = *name;
+    // A Google or Apple Maps link with only a name, an address or a search text.
+    std::string query = GetMapsLinkQuery(url);
+    if (query.empty())
+      return false;
+    res.Reset();
+    res.m_query = std::move(query);
+    return true;
   }
+
+  // A Google Maps search link, e.g. /maps/search/coffee/@48.85,2.29,15z: search near that point.
+  if (IsGoogleMapsUrl(url))
+    res.m_query = GetPathSegmentAfter(url, "maps/search/");
+
+  // Apple Maps describes the point in the name=, address= or q= parameters.
+  if (IsAppleMapsUrl(url) && res.m_label.empty())
+    res.m_label = GetTextParam(url, {"name", "address", "q"});
 
   return true;
 }

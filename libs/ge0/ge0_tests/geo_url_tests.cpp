@@ -253,8 +253,30 @@ UNIT_TEST(GeoURL_GoogleMaps)
   TEST_ALMOST_EQUAL_ABS(info.m_lat, 52.520815, kEps, ());
   TEST_ALMOST_EQUAL_ABS(info.m_lon, 13.409419, kEps, ());
 
-  // A place name alone has no coordinates to show.
-  TEST(!parser.Parse("https://www.google.com/maps/place/Eiffel+Tower", info), ());
+  // A place name alone becomes a search in the downloaded maps.
+  TEST(parser.Parse("https://www.google.com/maps/place/Eiffel+Tower", info), ());
+  TEST(!info.IsLatLonValid(), ());
+  TEST_EQUAL(info.m_query, "Eiffel Tower", ());
+
+  TEST(parser.Parse("https://www.google.com/maps/search/?api=1&query=Eiffel%20Tower", info), ());
+  TEST(!info.IsLatLonValid(), ());
+  TEST_EQUAL(info.m_query, "Eiffel Tower", ());
+
+  TEST(parser.Parse("https://maps.google.com/?q=Kyrenia+Castle", info), ());
+  TEST_EQUAL(info.m_query, "Kyrenia Castle", ());
+
+  // A route to a named place searches for the destination.
+  TEST(parser.Parse("https://www.google.com/maps/dir/?api=1&origin=Louvre&destination=Eiffel+Tower", info), ());
+  TEST_EQUAL(info.m_query, "Eiffel Tower", ());
+
+  // A search link with a viewport searches near that point.
+  TEST(parser.Parse("https://www.google.com/maps/search/coffee/@48.8583701,2.2944813,15z", info), ());
+  TEST_ALMOST_EQUAL_ABS(info.m_lat, 48.8583701, kEps, ());
+  TEST_ALMOST_EQUAL_ABS(info.m_lon, 2.2944813, kEps, ());
+  TEST_EQUAL(info.m_query, "coffee", ());
+
+  // A Google page that is not a map is not a map link.
+  TEST(!parser.Parse("https://www.google.com/search?q=Eiffel+Tower", info), ());
   // A place ID needs a network request and cannot be resolved offline.
   TEST(!parser.Parse("https://maps.google.com/?cid=10228376180108318688", info), ());
 }
@@ -295,6 +317,23 @@ UNIT_TEST(GeoURL_AppleMaps)
   TEST(parser.Parse("https://maps.apple.com/?daddr=37.3349,-122.0090&dirflg=d", info), ());
   TEST_ALMOST_EQUAL_ABS(info.m_lat, 37.3349, kEps, ());
   TEST_ALMOST_EQUAL_ABS(info.m_lon, -122.009, kEps, ());
+
+  // A dropped pin: q= names the point in ll=.
+  TEST(parser.Parse("https://maps.apple.com/?ll=37.3349,-122.0090&q=Dropped%20Pin", info), ());
+  TEST_ALMOST_EQUAL_ABS(info.m_lat, 37.3349, kEps, ());
+  TEST_EQUAL(info.m_label, "Dropped Pin", ());
+  TEST_EQUAL(info.m_query, "", ());
+
+  // Text without coordinates becomes a search in the downloaded maps.
+  TEST(parser.Parse("https://maps.apple.com/?q=Apple+Park", info), ());
+  TEST(!info.IsLatLonValid(), ());
+  TEST_EQUAL(info.m_query, "Apple Park", ());
+
+  TEST(parser.Parse("https://maps.apple.com/?address=1+Apple+Park+Way,+Cupertino,+CA", info), ());
+  TEST_EQUAL(info.m_query, "1 Apple Park Way, Cupertino, CA", ());
+
+  TEST(parser.Parse("https://maps.apple.com/directions?destination=Apple+Park&mode=driving", info), ());
+  TEST_EQUAL(info.m_query, "Apple Park", ());
 
   // Coordinates in q= are accepted too.
   TEST(parser.Parse("https://maps.apple.com/?q=37.3349,-122.0090", info), ());

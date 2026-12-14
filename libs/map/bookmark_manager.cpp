@@ -812,6 +812,14 @@ std::string BookmarkManager::GetLocalizedRegionAddress(m2::PointD const & pt)
   return m_regionAddressGetter->GetLocalizedRegionAddress(pt);
 }
 
+std::optional<std::string> BookmarkManager::TryGetLocalizedRegionAddress(m2::PointD const & pt)
+{
+  std::unique_lock const lock(m_regionAddressMutex, std::try_to_lock);
+  if (!lock.owns_lock() || m_regionAddressGetter == nullptr)
+    return std::nullopt;
+  return m_regionAddressGetter->GetLocalizedRegionAddress(pt);
+}
+
 void BookmarkManager::UpdateElevationMyPosition(kml::TrackId const & trackId)
 {
   CHECK_THREAD_CHECKER(m_threadChecker, ());

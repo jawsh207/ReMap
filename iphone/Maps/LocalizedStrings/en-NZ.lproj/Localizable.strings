@@ -22,7 +22,7 @@
 "categories" = "Categories";
 "layers" = "Layers";
 "close" = "Close";
-"social_codeberg" = "GitHub";
+"social_github" = "GitHub";
 "add_new_set" = "Add a New List";
 "instagram" = "Instagram";
 "editor_storey_number" = "Number of floors (maximum of %d)";

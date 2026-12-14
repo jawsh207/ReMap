@@ -257,7 +257,7 @@
 "search_show_on_map" = "View on map";
 "website" = "Website";
 "news" = "News";
-"social_codeberg" = "GitHub";
+"social_github" = "GitHub";
 "social_mastodon" = "Mastodon";
 "social_lemmy" = "Lemmy";
 "social_matrix" = "Matrix";

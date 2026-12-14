@@ -107,7 +107,7 @@
 "search_show_on_map" = "ເບິ່ງໃນແຜນທີ່";
 "website" = "ເວັບໄຊ";
 "news" = "ຂ່າວສານ";
-"social_codeberg" = "GitHub";
+"social_github" = "GitHub";
 "social_mastodon" = "Mastodon";
 "social_lemmy" = "Lemmy";
 "social_matrix" = "Matrix";

@@ -834,9 +834,11 @@ void Framework::FillApiMarkInfo(ApiMarkPoint const & api, place_page::Info & inf
       info.SetAddress(address.FormatAddress());
     if (info.GetAddress().empty() && m_bmManager != nullptr)
     {
-      std::string regionAddress = m_bmManager->GetLocalizedRegionAddress(api.GetPivot());
-      if (!regionAddress.empty())
-        info.SetAddress(std::move(regionAddress));
+      // This runs on the UI thread. A bookmark sort can hold the region data for a long time,
+      // so the card skips the town rather than freeze the screen while it waits.
+      auto regionAddress = m_bmManager->TryGetLocalizedRegionAddress(api.GetPivot());
+      if (regionAddress && !regionAddress->empty())
+        info.SetAddress(std::move(*regionAddress));
     }
   }
 

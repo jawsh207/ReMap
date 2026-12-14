@@ -189,7 +189,7 @@
 /* Text in About menu, opens ReMap news website */
 "news" = "সংবাদ";
 /* Text in the about screen */
-"social_codeberg" = "GitHub";
+"social_github" = "GitHub";
 "social_mastodon" = "মাস্টোডন";
 "social_lemmy" = "Lemmy";
 "social_matrix" = "Matrix";

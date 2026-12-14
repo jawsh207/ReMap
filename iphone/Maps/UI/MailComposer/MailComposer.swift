@@ -14,9 +14,20 @@ final class MailComposer: NSObject {
                   attachmentFileURL: attachmentFileURL)
   }
 
-  /// Opens the issue tracker, because the project has no support mailbox.
+  /// Opens a new issue on the tracker, because the project has no support mailbox. The title and a
+  /// short description of the device are filled in; nothing is sent until the user submits the page.
   static func sendBugReportWith(title: String) {
-    if let url = URL(string: String(localized: "translated_om_site_url") + "/issues/new") {
+    let appInfo = AppInfo.shared()
+    let device = String(format: "App: %@ (%@)\niOS: %@\nDevice: %@\nLanguage: %@",
+                        appInfo.bundleVersion, appInfo.buildNumber,
+                        UIDevice.current.systemVersion, appInfo.deviceModel,
+                        Locale.preferredLanguages.first ?? "")
+    let body = "**What happened?**\n\n\n**Device**\n```\n\(device)\n```\n"
+    guard var components = URLComponents(string: String(localized: "translated_om_site_url") + "/issues/new") else {
+      return
+    }
+    components.queryItems = [URLQueryItem(name: "title", value: title), URLQueryItem(name: "body", value: body)]
+    if let url = components.url {
       UIApplication.shared.open(url)
     }
   }

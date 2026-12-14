@@ -60,6 +60,14 @@
     android:summary="@string/prefs_group_advanced_summary" />
 
   <Preference
+    android:key="@string/pref_open_map_links"
+    android:persistent="false"
+    android:title="@string/pref_open_map_links_title"
+    android:summary="@string/pref_open_map_links_summary"
+    app:icon="@drawable/ic_open_in"
+    app:singleLineTitle="false" />
+
+  <Preference
     android:key="@string/pref_about"
     android:title="@string/about_menu_title"
     app:icon="@drawable/app_logo"

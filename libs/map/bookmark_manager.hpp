@@ -439,6 +439,9 @@ public:
   };
   static std::string GetSortedByTimeBlockName(SortedByTimeBlockType blockType);
   std::string GetLocalizedRegionAddress(m2::PointD const & pt);
+  /// Same as GetLocalizedRegionAddress(), but returns std::nullopt at once instead of waiting
+  /// while a bookmark sort on the background thread holds the region address getter.
+  std::optional<std::string> TryGetLocalizedRegionAddress(m2::PointD const & pt);
 
   void SetElevationActivePoint(kml::TrackId const & trackId, m2::PointD pt, double distanceInMeters);
   // Returns distance from the start of the track to active point in meters.
