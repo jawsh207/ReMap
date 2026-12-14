@@ -140,6 +140,8 @@ public:
   std::string const & GetOSMDescription() const { return m_osmDescription; }
   /// @returns coordinate in DMS format if isDMS is true
   std::string GetFormattedCoordinate(CoordinatesFormat format) const;
+  /// @returns the address set by SetAddress(), or an empty string.
+  std::string const & GetAddress() const { return m_address; }
 
   /// UI setters
   void SetCustomName(std::string const & name);
@@ -147,7 +149,7 @@ public:
   void SetTitlesForTrack(Track const & track);
   void SetCustomNames(std::string const & title, std::string const & subtitle);
   void SetCustomNameWithCoordinates(m2::PointD const & mercator, std::string const & name);
-  void SetAddress(std::string && address) { m_address = std::move(address); }
+  void SetAddress(std::string && address);
   void SetCanEditOrAdd(bool canEditOrAdd) { m_canEditOrAdd = canEditOrAdd; }
 
   /// Bookmark

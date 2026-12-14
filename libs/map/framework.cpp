@@ -819,6 +819,19 @@ void Framework::FillApiMarkInfo(ApiMarkPoint const & api, place_page::Info & inf
   string const & name = api.GetName();
   if (!name.empty())
     info.SetCustomName(name);
+
+  // A link may have only coordinates and no name. Look up the nearest address in the
+  // downloaded maps, so the place page shows a street and not a bare point. This works offline.
+  if (name.empty() && info.GetAddress().empty())
+  {
+    double constexpr kAddressRadiusM = 30.0;
+    search::ReverseGeocoder const coder(m_featuresFetcher.GetDataSource());
+    search::ReverseGeocoder::Address address;
+    coder.GetNearbyAddress(api.GetPivot(), kAddressRadiusM, address, true /* placeAsStreet */);
+    if (address.IsValid())
+      info.SetAddress(address.FormatAddress());
+  }
+
   info.SetApiId(api.GetApiID());
   info.SetApiUrl(GenerateApiBackUrl(api));
 }

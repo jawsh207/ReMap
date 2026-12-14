@@ -42,6 +42,12 @@ bool Info::ShouldShowAddPlace() const
   return !IsTrack() && !(IsFeature() && IsPointType());
 }
 
+void Info::SetAddress(std::string && address)
+{
+  m_address = std::move(address);
+  m_uiAddress = feature::GetReadableAddress(m_address);
+}
+
 void Info::SetFromFeatureType(FeatureType & ft)
 {
   MapObject::SetFromFeatureType(ft);

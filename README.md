@@ -25,17 +25,20 @@ Remap also opens **Google Maps** and **Apple Maps** links:
 | Link from | Shape | Result in Remap |
 | --- | --- | --- |
 | Google Maps | `https://www.google.com/maps/place/Name/@48.85,2.29,17z/data=!4m2!3d48.8583701!4d2.2944813` | Opens the place, with its name and zoom |
-| Google Maps | `https://www.google.com/maps?q=48.8584,2.2945` | Opens the point |
-| Google Maps | `https://maps.google.com/?q=48.8584,2.2945` | Opens the point |
-| Google Maps | `https://www.google.com/maps/search/?api=1&query=48.8584,2.2945` | Opens the point |
+| Google Maps | `https://www.google.com/maps?q=48.8584,2.2945` | Opens the point, with its address |
+| Google Maps | `https://maps.google.com/?q=48.8584,2.2945` | Opens the point, with its address |
+| Google Maps | `https://www.google.com/maps/search/?api=1&query=48.8584,2.2945` | Opens the point, with its address |
 | Google Maps | `https://www.google.com/maps/dir/?api=1&destination=48.8584,2.2945` | Opens the destination |
 | Google Maps | `https://www.google.de/maps/...` (country domains) | Same as `google.com` |
-| Apple Maps | `https://maps.apple.com/?ll=37.33182,-122.03118&z=15` | Opens the point, with its zoom |
+| Apple Maps | `https://maps.apple.com/?ll=37.33182,-122.03118&z=15` | Opens the point, with its zoom and address |
 | Apple Maps | `https://maps.apple.com/place?coordinate=37.3349,-122.0090&name=Apple+Park` | Opens the place, with its name |
 | Apple Maps | `https://maps.apple.com/?daddr=37.3349,-122.0090` | Opens the destination |
 
 The app shows its normal "Open with" chooser. A verified App Link is not possible:
 Google and Apple do not publish the required `assetlinks.json` for us.
+
+When a link holds only coordinates, the place card shows the street address and the
+map object at that point, taken from the downloaded maps. No network request is made.
 
 ## What this fork does not add
 
@@ -58,6 +61,8 @@ The build steps are the same as for CoMaps:
 
 - `libs/ge0/geo_url_parser.{hpp,cpp}`: new `GoogleMapsParser`, Apple Maps labels, and
   the `query=`, `coordinate=`, `origin=` and `destination=` parameters.
+- `libs/map/framework.cpp`, `libs/map/place_page_info.{hpp,cpp}`: an offline address
+  for a point that comes from a link with no name.
 - `libs/ge0/ge0_tests/geo_url_tests.cpp`: tests for the new shapes.
 - `android/sdk/src/main/AndroidManifest.xml`: the intent filters for the Google and
   Apple hosts. The Android manifest merger adds them to the `SplashActivity` that the
