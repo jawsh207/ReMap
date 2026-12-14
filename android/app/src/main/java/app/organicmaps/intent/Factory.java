@@ -2,13 +2,19 @@ package app.organicmaps.intent;
 
 import static app.organicmaps.api.Const.EXTRA_PICK_POINT;
 
+import android.content.ActivityNotFoundException;
+import android.content.ComponentName;
 import android.content.ContentResolver;
 import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
 import android.net.Uri;
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.core.content.IntentCompat;
 import app.organicmaps.MwmActivity;
 import app.organicmaps.MwmApplication;
+import app.organicmaps.R;
 import app.organicmaps.editor.OsmLoginActivity;
 import app.organicmaps.sdk.Framework;
 import app.organicmaps.sdk.Map;
@@ -24,7 +30,9 @@ import app.organicmaps.sdk.search.SearchEngine;
 import app.organicmaps.sdk.util.StorageUtils;
 import app.organicmaps.sdk.util.concurrency.ThreadPool;
 import app.organicmaps.search.SearchActivity;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import java.io.File;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
@@ -75,6 +83,12 @@ public class Factory
       final Uri uri = intent.getData();
       if (uri == null)
         return false;
+
+      if (isGoogleShortLink(uri))
+      {
+        showShortLinkDialog(uri, target);
+        return true;
+      }
 
       switch (Framework.nativeParseAndSetApiUrl(uri.toString()))
       {
@@ -143,5 +157,66 @@ public class Factory
 
       return false;
     }
+  }
+
+  /// maps.app.goo.gl/<code> and goo.gl/maps/<code>: the place is known only to Google's servers.
+  static boolean isGoogleShortLink(@NonNull Uri uri)
+  {
+    final String host = uri.getHost();
+    if (host == null)
+      return false;
+    if (host.equalsIgnoreCase("maps.app.goo.gl"))
+      return true;
+    final String path = uri.getPath();
+    return host.equalsIgnoreCase("goo.gl") && path != null && path.startsWith("/maps");
+  }
+
+  // The app does not resolve the code, because that means asking Google. The user can open the
+  // link in the browser and share the full address back, which the app reads offline.
+  private static void showShortLinkDialog(@NonNull Uri uri, @NonNull MwmActivity activity)
+  {
+    final MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(activity)
+                                                   .setTitle(R.string.short_map_link_title)
+                                                   .setMessage(R.string.short_map_link_message)
+                                                   .setNegativeButton(R.string.close, null);
+    final Intent browser = getBrowserIntent(uri, activity);
+    if (browser != null)
+      builder.setPositiveButton(R.string.short_map_link_open_browser, (dialog, which) -> {
+        try
+        {
+          activity.startActivity(browser);
+        }
+        catch (ActivityNotFoundException ignored)
+        {
+          // The browser was removed while the dialog was open.
+        }
+      });
+    builder.show();
+  }
+
+  /// An intent that opens |uri| in the default browser, never in this app or in Google Maps.
+  @Nullable
+  private static Intent getBrowserIntent(@NonNull Uri uri, @NonNull MwmActivity activity)
+  {
+    final PackageManager pm = activity.getPackageManager();
+    // A link with no app of its own resolves to the user's default browser.
+    final Intent probe = new Intent(Intent.ACTION_VIEW, Uri.parse("https://example.com/"))
+                             .addCategory(Intent.CATEGORY_BROWSABLE);
+    final ResolveInfo info = pm.resolveActivity(probe, PackageManager.MATCH_DEFAULT_ONLY);
+    if (info == null || info.activityInfo == null || activity.getPackageName().equals(info.activityInfo.packageName))
+      return null;
+    final Intent view = new Intent(Intent.ACTION_VIEW, uri).addCategory(Intent.CATEGORY_BROWSABLE);
+    if (!"android".equals(info.activityInfo.packageName))
+      return view.setComponent(new ComponentName(info.activityInfo.packageName, info.activityInfo.name));
+
+    // No default browser: let the user pick an app, but not this one, which would show this dialog again.
+    final ArrayList<ComponentName> ours = new ArrayList<>();
+    for (ResolveInfo app : pm.queryIntentActivities(view, 0))
+    {
+      if (app.activityInfo != null && activity.getPackageName().equals(app.activityInfo.packageName))
+        ours.add(new ComponentName(app.activityInfo.packageName, app.activityInfo.name));
+    }
+    return Intent.createChooser(view, null)
+        .putExtra(Intent.EXTRA_EXCLUDE_COMPONENTS, ours.toArray(new ComponentName[0]));
   }
 }

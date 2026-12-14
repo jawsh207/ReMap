@@ -706,6 +706,12 @@
     <string name="privacy_policy">Privacy policy</string>
     <!-- Share text that goes with the zipped logs of a crash report. %1$s is the link to a new issue. -->
     <string name="report_attach_logs">Please open a new issue at %1$s, describe what you were doing, and attach this file. The file holds app logs and basic device details.</string>
+    <!-- Title of the dialog shown for a Google Maps short link (maps.app.goo.gl). -->
+    <string name="short_map_link_title">Short Google Maps link</string>
+    <!-- Body of the dialog above. -->
+    <string name="short_map_link_message">This link is only a code. Only Google can tell which place it points to, and ReMap does not contact Google.\n\nTo open the place here, open the link in your browser, then share the full address from the browser\'s address bar with ReMap.</string>
+    <!-- Button in the dialog above. -->
+    <string name="short_map_link_open_browser">Open in browser</string>
     <!-- Settings item that opens the system screen where map links can be set to open in the app. -->
     <string name="pref_open_map_links_title">Open map links in the app</string>
     <!-- Summary of the settings item above. -->

@@ -128,7 +128,7 @@ public class SettingsPrefsFragment extends BaseXmlSettingsFragment
     for (Map.Entry<String, Integer> entry : state.getHostToStateMap().entrySet())
     {
       final String host = entry.getKey();
-      if (!host.contains("google.") && !host.equals("maps.apple.com"))
+      if (!host.contains("google.") && !host.equals("maps.apple.com") && !host.endsWith("goo.gl"))
         continue;
       ++all;
       if (entry.getValue() != DomainVerificationUserState.DOMAIN_STATE_NONE)
