@@ -18,6 +18,8 @@ ReMap is a fork of [CoMaps](https://codeberg.org/comaps/comaps), an offline
 services and **remap** them to OpenStreetMap. ReMap targets Android; the iOS, macOS and Linux code
 from CoMaps is still here for anyone who wants to build it, but it is not maintained or tested.
 
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="200" alt="A Google Maps link to a point, opened with its address"> <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="200" alt="The offline map"> <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="200" alt="A Google Maps search link, searched offline"> <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" width="200" alt="Settings, with Open map links in the app">
+
 ## What this fork adds
 
 CoMaps opens `geo:`, `ge0.me`, `comaps.at` and OpenStreetMap links.

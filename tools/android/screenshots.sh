@@ -187,12 +187,8 @@ shot search-link
 adb shell input keyevent KEYCODE_BACK; sleep 3
 words
 
-adb shell am force-stop "$PKG"
-adb shell cmd uimode night yes
-sleep 3
 open_link 'https://www.google.com/maps?q=43.7384,7.4246'
-shot dark
-adb shell cmd uimode night no
+shot google-point
 open_link 'geo:43.7347,7.4206?z=15'
 adb shell input keyevent KEYCODE_BACK; sleep 2
 if tap matching "^(menu|more)$"; then
