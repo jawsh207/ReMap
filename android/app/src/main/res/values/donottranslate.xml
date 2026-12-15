@@ -68,7 +68,7 @@
   <string name="pref_open_map_links" translatable="false">pref_open_map_links</string>
   <string name="pref_short_link_lookup" translatable="false">pref_short_link_lookup</string>
   <string name="pref_short_link_relay" translatable="false">pref_short_link_relay</string>
-  <!-- Default address of the short-link relay (relay/ in the repository), e.g.
+  <!-- Default address of the short-link relay (github.com/jawsh207/remap-relay), e.g.
        https://remap-relay.example.workers.dev. Empty until a relay is deployed. -->
   <string name="short_link_relay_url" translatable="false"></string>
   <string name="pref_search_history" translatable="false">pref_search_history</string>

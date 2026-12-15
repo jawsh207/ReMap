@@ -20,7 +20,7 @@ import java.util.Locale;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/// Asks the ReMap short-link relay (see relay/ in the repository) for the full Google Maps link
+/// Asks the ReMap short-link relay (github.com/jawsh207/remap-relay) for the full Google Maps link
 /// behind a short link. Only the short link is sent, and only when the user turned the lookup on.
 /// The relay asks Google, so the phone itself never contacts Google.
 public final class ShortLinkResolver

@@ -67,7 +67,7 @@ code; the place behind it is known only to Google's servers. The app itself neve
 - **Optionally**, with **Settings → Privacy → Look up short links automatically** turned on,
   ReMap sends the short link, and nothing else, to the ReMap short-link relay. The relay asks
   Google for the full link and keeps no logs; ReMap then reads the full link offline. Users can set
-  their own relay address. The relay's code and deployment steps are in [relay/](relay/README.md).
+  their own relay address. The relay's code and deployment steps are in [jawsh207/remap-relay](https://github.com/jawsh207/remap-relay).
   If the lookup fails, ReMap falls back to the browser message.
 
 ## What this fork does not add
@@ -98,7 +98,6 @@ code; the place behind it is known only to Google's servers. The app itself neve
 - `android/app/src/main/AndroidManifest.xml`: the intent filters for the Google and Apple hosts.
 - `android/app/src/main/java/app/organicmaps/intent/`: short-link handling (`Factory.java`) and the
   relay lookup (`ShortLinkResolver.java`).
-- `relay/`: the short-link relay (Cloudflare Worker or Node/Docker).
 
 ## Build and test
 
@@ -109,7 +108,7 @@ The build steps are the same as for CoMaps:
 - Contribution rules: [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md)
 
 GitHub Actions runs the Android lint and builds (`android-check.yaml`) and the link tests
-(`link-tests.yaml`: the C++ link and address tests and the relay tests) on every push and pull
+(`link-tests.yaml`: the C++ link and address tests) on every push and pull
 request to `main`. The iOS check (`ios-check.yaml`) only runs when started by hand.
 
 Everything else comes from CoMaps. ReMap follows upstream and takes its changes.
