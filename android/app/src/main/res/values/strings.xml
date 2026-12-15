@@ -721,7 +721,7 @@
     <!-- Privacy setting: address of the short-link relay. -->
     <string name="pref_short_link_relay_title">Short-link relay address</string>
     <!-- Shown when no relay address is set. -->
-    <string name="pref_short_link_relay_not_set">Not set. Leave empty to use the built-in relay, when this version has one.</string>
+    <string name="pref_short_link_relay_not_set">Not set</string>
     <!-- Error when the relay address does not start with https://. -->
     <string name="pref_short_link_relay_invalid">Enter an address that starts with https://</string>
     <!-- Settings item that opens the system screen where map links can be set to open in the app. -->

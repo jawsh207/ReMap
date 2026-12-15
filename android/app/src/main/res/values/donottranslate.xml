@@ -68,9 +68,9 @@
   <string name="pref_open_map_links" translatable="false">pref_open_map_links</string>
   <string name="pref_short_link_lookup" translatable="false">pref_short_link_lookup</string>
   <string name="pref_short_link_relay" translatable="false">pref_short_link_relay</string>
-  <!-- Default address of the short-link relay (github.com/jawsh207/remap-relay), e.g.
-       https://remap-relay.example.workers.dev. Empty until a relay is deployed. -->
-  <string name="short_link_relay_url" translatable="false"></string>
+  <!-- Default address of the short-link relay (github.com/jawsh207/remap-relay). Users can set
+       their own under Settings → Privacy. -->
+  <string name="short_link_relay_url" translatable="false">https://remap-relay.jawsh-aed.workers.dev</string>
   <string name="pref_search_history" translatable="false">pref_search_history</string>
   <string name="never_enum_value" translatable="false">NEVER</string>
   <string name="always_enum_value" translatable="false">ALWAYS</string>

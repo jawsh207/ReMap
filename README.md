@@ -66,8 +66,8 @@ code; the place behind it is known only to Google's servers. The app itself neve
   address from the browser back to ReMap then opens the place offline.
 - **Optionally**, with **Settings → Privacy → Look up short links automatically** turned on,
   ReMap sends the short link, and nothing else, to the ReMap short-link relay. The relay asks
-  Google for the full link and keeps no logs; ReMap then reads the full link offline. Users can set
-  their own relay address. The relay's code and deployment steps are in [jawsh207/remap-relay](https://github.com/jawsh207/remap-relay).
+  Google for the full link and keeps no logs; ReMap then reads the full link offline. The built-in
+  relay is `https://remap-relay.jawsh-aed.workers.dev`, and users can set their own address instead. The relay's code and deployment steps are in [jawsh207/remap-relay](https://github.com/jawsh207/remap-relay).
   If the lookup fails, ReMap falls back to the browser message.
 
 ## What this fork does not add
