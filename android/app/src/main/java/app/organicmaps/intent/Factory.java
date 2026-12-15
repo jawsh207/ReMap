@@ -9,6 +9,7 @@ import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
 import android.net.Uri;
+import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.content.IntentCompat;
@@ -86,11 +87,29 @@ public class Factory
 
       if (isGoogleShortLink(uri))
       {
-        showShortLinkDialog(uri, target);
+        final String relay = ShortLinkResolver.getRelayIfEnabled(target);
+        if (relay == null)
+        {
+          showShortLinkDialog(uri, target);
+          return true;
+        }
+        Toast.makeText(target, R.string.short_map_link_looking_up, Toast.LENGTH_SHORT).show();
+        ShortLinkResolver.resolve(relay, uri, fullLink -> {
+          if (target.isFinishing() || target.isDestroyed())
+            return;
+          if (fullLink == null || !openUrl(fullLink, target))
+            showShortLinkDialog(uri, target);
+        });
         return true;
       }
 
-      switch (Framework.nativeParseAndSetApiUrl(uri.toString()))
+      return openUrl(uri.toString(), target);
+    }
+
+    /// Opens a map link that the core can read. @returns false when it cannot read the link.
+    static boolean openUrl(@NonNull String url, @NonNull MwmActivity target)
+    {
+      switch (Framework.nativeParseAndSetApiUrl(url))
       {
       case RequestType.INCORRECT: return false;
 

@@ -9,6 +9,21 @@
     android:widgetLayout="@layout/preference_switch"
     app:icon="@drawable/ic_search_recent_st"
     app:singleLineTitle="false" />
+  <SwitchPreferenceCompat
+    android:defaultValue="false"
+    android:key="@string/pref_short_link_lookup"
+    android:title="@string/pref_short_link_lookup_title"
+    android:summary="@string/pref_short_link_lookup_summary"
+    android:widgetLayout="@layout/preference_switch"
+    app:icon="@drawable/ic_open_in"
+    app:singleLineTitle="false" />
+  <EditTextPreference
+    android:dependency="@string/pref_short_link_lookup"
+    android:key="@string/pref_short_link_relay"
+    android:title="@string/pref_short_link_relay_title"
+    android:inputType="textUri"
+    android:singleLine="true"
+    app:singleLineTitle="false" />
   <Preference
     android:key="@string/pref_privacy_policy"
     android:title="@string/privacy_policy"

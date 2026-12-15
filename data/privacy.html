@@ -46,7 +46,8 @@
 <p>ReMap asks for location permission only to show your position on the map and to guide you. The app uses the location service of your device. Your location is used on the device and is not sent to us. The app does not use Google location services or Google Play services.</p>
 
 <h2>Maps, search and settings</h2>
-<p>Links from Google Maps and Apple Maps are read on your device. ReMap never asks Google or Apple what a link points to; for a Google short link (maps.app.goo.gl), it asks you to open the link in your browser instead.</p>
+<p>Links from Google Maps and Apple Maps are read on your device. The app itself never asks Google or Apple what a link points to.</p>
+<p>A Google short link (maps.app.goo.gl) is only a code that Google's servers turn into a place. By default, ReMap asks you to open such a link in your browser. If you turn on "Look up short links automatically" in Settings → Privacy, ReMap sends the short link, and nothing else, to the ReMap short-link relay. The relay asks Google for the full link and sends it back, and ReMap reads that link on your device. Google sees the relay's address, not yours. The relay sees the short link and your IP address while it answers; it keeps no logs and stores nothing. Its source code is in the relay folder of the ReMap repository, and you can set the address of your own relay instead.</p>
 <p>Map files are downloaded from the public map servers of the CoMaps project and its volunteer mirrors, and stored on your device. Like any web server, these servers see your IP address and which map files you download. ReMap does not run them and sends them nothing else. Search history and app settings are stored on your device only. You can clear your search history in Settings, or delete it with the app.</p>
 
 <h2>OpenStreetMap editing</h2>

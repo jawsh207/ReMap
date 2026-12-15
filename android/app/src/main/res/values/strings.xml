@@ -712,6 +712,18 @@
     <string name="short_map_link_message">This link is only a code. Only Google can tell which place it points to, and ReMap does not contact Google.\n\nTo open the place here, open the link in your browser, then share the full address from the browser\'s address bar with ReMap.</string>
     <!-- Button in the dialog above. -->
     <string name="short_map_link_open_browser">Open in browser</string>
+    <!-- Toast while the app asks the short-link relay for the full link. -->
+    <string name="short_map_link_looking_up">Looking up the short link…</string>
+    <!-- Privacy setting: send Google Maps short links to the ReMap relay to get the full link. -->
+    <string name="pref_short_link_lookup_title">Look up short links automatically</string>
+    <!-- Summary of the setting above. -->
+    <string name="pref_short_link_lookup_summary">Sends Google Maps short links (maps.app.goo.gl) to the relay below, which asks Google for the full link. Nothing else is sent, and the relay keeps no logs. Off: the app shows how to open the link in your browser.</string>
+    <!-- Privacy setting: address of the short-link relay. -->
+    <string name="pref_short_link_relay_title">Short-link relay address</string>
+    <!-- Shown when no relay address is set. -->
+    <string name="pref_short_link_relay_not_set">Not set. Leave empty to use the built-in relay, when this version has one.</string>
+    <!-- Error when the relay address does not start with https://. -->
+    <string name="pref_short_link_relay_invalid">Enter an address that starts with https://</string>
     <!-- Settings item that opens the system screen where map links can be set to open in the app. -->
     <string name="pref_open_map_links_title">Open map links in the app</string>
     <!-- Summary of the settings item above. -->

@@ -6,14 +6,30 @@ on:
   push:
     branches:
       - remap-links
-      - remap-links-fixes
+      - short-link-relay
     paths:
       - '.github/workflows/link-tests.yaml'
       - 'libs/ge0/**'
       - 'libs/map/**'
       - 'libs/search/**'
+      - 'relay/**'
 
 jobs:
+  relay:
+    name: Short-link relay tests
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout sources
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run the relay tests
+        working-directory: relay
+        run: npm test
+
   test:
     name: Build and run link tests
     runs-on: ubuntu-24.04
