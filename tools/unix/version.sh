@@ -43,7 +43,10 @@ function git_hash {
 }
 
 function  android_name {
-  echo "$DATE-$COUNT"
+  # ReMap numbers its releases itself, in version.txt. The version code below still comes from the
+  # date, so it goes up with every release.
+  tr -d '[:space:]' < "$(dirname "${BASH_SOURCE[0]}")/../../version.txt"
+  echo
 }
 
 function android_code {

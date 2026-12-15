@@ -120,10 +120,11 @@ Everything else comes from CoMaps. ReMap follows upstream and takes its changes.
 
 ReMap has its own app ID, `app.remap.maps`, so it installs beside CoMaps.
 
-1. Add a section at the top of [CHANGELOG.md](CHANGELOG.md) saying what's new. It becomes the notes.
+1. Raise the version in [version.txt](version.txt) and add a `## <version>` section at the top of
+   [CHANGELOG.md](CHANGELOG.md) saying what's new. That section becomes the notes.
 2. Run **Actions › Build release › Run workflow**. It builds the APK for 64-bit phones, signs it and
-   publishes it as a GitHub release. The version is the date of the last commit and the number of
-   commits that day, so there is nothing to raise by hand. **Test only** tries all of it without
+   publishes it as a GitHub release tagged `v<version>`. The version code comes from the date and the
+   number of commits that day, so it goes up by itself. **Test only** tries all of it without
    publishing, using a throwaway key.
 
 It needs two repository secrets (**Settings › Secrets and variables › Actions**):

@@ -1,9 +1,10 @@
 # Changelog
 
-What changed in each ReMap release, newest first. The newest section becomes the next release's
-notes, so add one before every release.
+What changed in each ReMap release, newest first. Each section becomes that release's notes.
 
-## First release
+## 0.1.0
+
+The first release.
 
 - Opens Google Maps and Apple Maps links in an offline map, read on your phone without asking Google or Apple.
 - Shows the street address or town for links that only hold a point, and searches your downloaded maps for links that only hold a name.
