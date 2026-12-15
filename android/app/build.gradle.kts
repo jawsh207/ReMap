@@ -53,7 +53,9 @@ val appName = "ReMap"
 // the file, so it keeps the name it was made with: a different alias would need a
 // new keystore, and a new key cannot update an installed build.
 val debugKeyAlias = "CoMaps Debug"
-val appId = "app.comaps"
+// ReMap's own ID. CoMaps is app.comaps, and an app with the same ID but another signing key can't be
+// installed beside it. Once a release is out this must never change: phones would see a new app.
+val appId = "app.remap.maps"
 // These are properly set in the 'secure.properties.*' files but must be declared here for build sync to succeed.
 project.ext["secretTestStoreFile"] = "comaps-test.keystore"
 project.ext["secretTestStorePassword"] = ""
@@ -128,7 +130,7 @@ android {
             dimension = "default"
             applicationIdSuffix = ".google"
             versionName = "${android.defaultConfig.versionName!!}-Google"
-            buildConfigField("String", "REVIEW_URL", "\"market://details?id=app.comaps.google\"")
+            buildConfigField("String", "REVIEW_URL", "\"market://details?id=$appId.google\"")
         }
 
         // Distributed directly by the project, e.g. in repo releases, chats, etc.
@@ -149,7 +151,7 @@ android {
             applicationIdSuffix = ".huawei"
             versionName = "${android.defaultConfig.versionName!!}-Huawei"
             versionCode = huaweiVersionCodeBase + android.defaultConfig.versionCode!!
-            buildConfigField("String", "REVIEW_URL", "\"appmarket://details?id=app.comaps\"")
+            buildConfigField("String", "REVIEW_URL", "\"appmarket://details?id=$appId\"")
         }
     }
 

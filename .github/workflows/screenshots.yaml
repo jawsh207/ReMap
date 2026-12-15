@@ -1,0 +1,98 @@
+name: Screenshots
+# Takes the store pictures: builds the app for the emulator, downloads the small map of Monaco, opens
+# map links and saves each screen (tools/android/screenshots.sh). The pictures go to the
+# "screenshots" branch, replacing what was there, to be looked over before any are copied into
+# fastlane/metadata/android/en-US/images/phoneScreenshots on main, where the README and the Zapstore
+# listing use them. Run it by hand from the Actions tab.
+on:
+  workflow_dispatch:
+
+env:
+  JAVA_HOME: /usr/lib/jvm/temurin-21-jdk-amd64
+  SKIP_MAP_DOWNLOAD: true
+
+permissions:
+  contents: write # to push the screenshots branch
+
+concurrency:
+  group: screenshots
+  cancel-in-progress: true
+
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Install build tools and dependencies
+        shell: bash
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y ninja-build \
+          qt6-base-dev \
+          qt6-declarative-dev \
+          qt6-positioning-dev \
+          libqt6svg6-dev \
+          optipng \
+          libfreetype-dev \
+          libharfbuzz-dev \
+          libxrandr-dev \
+          libxinerama-dev \
+          libxcursor-dev \
+          libxi-dev \
+          python3-pip \
+          zlib1g-dev
+          pip install "protobuf<3.21" --break-system-packages
+
+      - name: Checkout sources
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 200 # enough to count the day's commits, which the version is made from
+
+      - name: Parallel submodules checkout
+        shell: bash
+        run: git submodule update --depth 1 --init --recursive --jobs=$(($(nproc) * 20))
+
+      - name: Configure ccache
+        uses: hendrikmuhs/ccache-action@v1.2
+        with:
+          key: screenshots-x86_64
+
+      # The release build for the emulator's processor. Without the release key it is signed with the
+      # debug key, which is all the emulator needs.
+      - name: Build
+        shell: bash
+        working-directory: android
+        env:
+          CMAKE_C_COMPILER_LAUNCHER: ccache
+          CMAKE_CXX_COMPILER_LAUNCHER: ccache
+        run: |
+          ./gradlew -Px86_64 assembleWebRelease
+          cp "$(find app/build/outputs/apk/web/release -name 'ReMap-*.apk' | head -1)" "$RUNNER_TEMP/app.apk"
+
+      - name: Enable KVM for the emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+
+      - name: Take the screenshots
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 36
+          arch: x86_64
+          target: default # AOSP: no Google apps, services or keyboard on screen
+          profile: pixel_7
+          disable-animations: true
+          script: bash tools/android/screenshots.sh "$RUNNER_TEMP/app.apk"
+
+      - name: Push them to the screenshots branch
+        run: |
+          ls "$RUNNER_TEMP"/shots/*.png > /dev/null || { echo "::error::No screenshots were taken."; exit 1; }
+          git config user.name jawsh207
+          git config user.email 76641448+jawsh207@users.noreply.github.com
+          git checkout --orphan screenshots
+          git rm -rq --cached . > /dev/null && git clean -ffdxq
+          cp "$RUNNER_TEMP"/shots/*.png .
+          git add *.png
+          git commit -qm "Screenshots of ReMap from run $GITHUB_RUN_ID"
+          git push -f origin screenshots
+          echo "::notice title=Screenshots::$(ls *.png | wc -l) pictures are on the screenshots branch."

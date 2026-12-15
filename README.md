@@ -77,6 +77,7 @@ code; the place behind it is known only to Google's servers. The app itself neve
 
 ## Other changes against CoMaps
 
+- Its own app ID, `app.remap.maps`, so it installs beside CoMaps.
 - The ReMap name, icons (including the Android 13 themed icon) and store listings.
 - No Google services: the option to use Google Play location services is gone for good.
 - A privacy policy in the app (Settings → Privacy, and About), in [data/privacy.html](data/privacy.html).
@@ -112,6 +113,59 @@ GitHub Actions runs the Android lint and builds (`android-check.yaml`) and the l
 request to `main`. The iOS check (`ios-check.yaml`) only runs when started by hand.
 
 Everything else comes from CoMaps. ReMap follows upstream and takes its changes.
+
+## Releases
+
+ReMap has its own app ID, `app.remap.maps`, so it installs beside CoMaps.
+
+1. Add a section at the top of [CHANGELOG.md](CHANGELOG.md) saying what's new. It becomes the notes.
+2. Run **Actions › Build release › Run workflow**. It builds the APK for 64-bit phones, signs it and
+   publishes it as a GitHub release. The version is the date of the last commit and the number of
+   commits that day, so there is nothing to raise by hand. **Test only** tries all of it without
+   publishing, using a throwaway key.
+
+It needs two repository secrets (**Settings › Secrets and variables › Actions**):
+
+| Secret | Value |
+| --- | --- |
+| `RELEASE_KEYSTORE_BASE64` | The release keystore as base64. Its key is called `remap` |
+| `RELEASE_KEYSTORE_PASSWORD` | Its password, for both the store and the key |
+
+Make the keystore once, on your own computer, and keep a backup: phones only accept updates signed
+with the same key, so if it is lost, ReMap can't be updated.
+
+```sh
+keytool -genkeypair -keystore remap-release.jks -alias remap -keyalg RSA -keysize 4096 -validity 10000
+base64 -w0 remap-release.jks
+```
+
+## Zapstore
+
+ReMap is set up for [Zapstore](https://zapstore.dev), the Nostr app store. `zapstore.yaml` is
+the listing: where releases come from (each GitHub release's signed `remap-release.apk` and its notes)
+and the text the store shows.
+
+Releases reach Zapstore through **Actions › Zapstore publish**, run from a phone after each
+release. Zapstore won't take the same build twice, so changes to the listing go out with the next
+release. It needs a signer app that holds your Nostr key, such as Amber or nsec.app:
+
+1. In the signer, make a bunker connection and copy its `bunker://` link.
+2. Here, under **Settings › Secrets and variables › Actions**, add it as a secret named
+   `SIGN_WITH`. The same link works for every app and every run.
+3. Open **Actions › Zapstore publish › Run workflow**, give your `npub` and run it. Keep the
+   signer open: it asks you to approve the connection, then each signature, within about 30
+   seconds each.
+
+The first run also claims the app for your key, signing Zapstore's claim with the release key
+from this repository's secrets; the key never leaves the run. A claim lasts about two years.
+The run builds Zapstore's own publishing tool, zsp, with one added file
+(`.github/zapstore/ci_proof_signer.go`) that does that signing. The listing shows on zapstore.dev a few minutes
+after a run. **Dry run** checks everything (listing, APK, claim) without a signer and sends
+nothing.
+
+**Zapstore claim** does the claim alone, for the **Claim this app** button on zapstore.dev:
+paste the message it asks you to sign into **Actions › Zapstore claim › Run workflow**, then
+copy the `signature:` and `cert:` lines from the run's summary back into the claim dialog.
 
 ## Credits and license
 

@@ -1,0 +1,171 @@
+name: Build release
+# Run by hand from the Actions tab. Builds the release APK for 64-bit phones, signs it with ReMap's
+# release key and publishes it as a GitHub release named after the version (the date of the last
+# commit and how many commits that day had). The notes are the newest section of CHANGELOG.md.
+#
+# Secrets: RELEASE_KEYSTORE_BASE64, the release keystore (key alias "remap") as base64, and
+# RELEASE_KEYSTORE_PASSWORD, its password. The key file only exists on the runner while it builds.
+#
+# "Test only" does everything except publish, with a throwaway key made for that run, so the build
+# can be tried without the real key.
+on:
+  workflow_dispatch:
+    inputs:
+      test:
+        description: Test only (throwaway key, publishes nothing)
+        type: boolean
+        default: false
+
+env:
+  JAVA_HOME: /usr/lib/jvm/temurin-21-jdk-amd64
+  SKIP_MAP_DOWNLOAD: true
+
+permissions:
+  contents: write # to publish the release
+
+concurrency:
+  group: build-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Build and publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Install build tools and dependencies
+        shell: bash
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y ninja-build \
+          qt6-base-dev \
+          qt6-declarative-dev \
+          qt6-positioning-dev \
+          libqt6svg6-dev \
+          optipng \
+          libfreetype-dev \
+          libharfbuzz-dev \
+          libxrandr-dev \
+          libxinerama-dev \
+          libxcursor-dev \
+          libxi-dev \
+          python3-pip \
+          zlib1g-dev
+          pip install "protobuf<3.21" --break-system-packages
+
+      - name: Checkout sources
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 200 # enough to count the day's commits, which the version is made from
+
+      - name: Parallel submodules checkout
+        shell: bash
+        run: git submodule update --depth 1 --init --recursive --jobs=$(($(nproc) * 20))
+
+      - name: Configure ccache
+        uses: hendrikmuhs/ccache-action@v1.2
+        with:
+          key: release
+
+      - name: Check the version and notes
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TEST: ${{ inputs.test }}
+        run: |
+          set -euo pipefail
+          VERSION=$(tools/unix/version.sh android_name)
+          echo "TAG=v$VERSION" >> "$GITHUB_ENV"
+          echo "Version $VERSION, code $(tools/unix/version.sh android_code)"
+          awk '/^## /{n++; next} n==1' CHANGELOG.md | sed '/./,$!d' > "$RUNNER_TEMP/notes.md"
+          [ -s "$RUNNER_TEMP/notes.md" ] || { echo "::error::CHANGELOG.md has no section with notes."; exit 1; }
+          [ "$TEST" = "true" ] && exit 0
+          if gh release view "v$VERSION" > /dev/null 2>&1; then
+            echo "::error::v$VERSION is already released. There are no new commits since."
+            exit 1
+          fi
+          LAST=$(gh release list --limit 1 --json tagName -q '.[0].tagName')
+          if [ -n "$LAST" ] && gh release view "$LAST" --json body -q .body | grep -qxF "$(head -1 "$RUNNER_TEMP/notes.md")"; then
+            echo "::error::CHANGELOG.md's newest section was already used for $LAST. Add one for this release."
+            exit 1
+          fi
+
+      - name: Put the signing key in place
+        shell: bash
+        env:
+          KEY: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+          PASS: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
+          TEST: ${{ inputs.test }}
+        run: |
+          set -euo pipefail
+          umask 077
+          STORE="$RUNNER_TEMP/remap-release.jks"
+          if [ "$TEST" = "true" ]; then
+            PASS=throwaway
+            keytool -genkeypair -keystore "$STORE" -storepass "$PASS" -alias remap -keyalg RSA -keysize 2048 -validity 1 -dname "CN=ReMap test build"
+          else
+            if [ -z "$KEY" ] || [ -z "$PASS" ]; then
+              echo "::error title=Release key missing::Add the RELEASE_KEYSTORE_BASE64 and RELEASE_KEYSTORE_PASSWORD secrets. See README > Releases."
+              exit 1
+            fi
+            # Copying from a phone can add spaces and invisible marks to a secret.
+            PASS=$(printf '%s' "$PASS" | LC_ALL=C tr -cd '\041-\176')
+            printf '%s' "$KEY" | LC_ALL=C tr -cd 'A-Za-z0-9+/=' | base64 -d > "$STORE" || { echo "::error::RELEASE_KEYSTORE_BASE64 isn't valid base64; paste the whole value again."; exit 1; }
+          fi
+          keytool -list -keystore "$STORE" -storepass "$PASS" -alias remap > /dev/null || { echo "::error::The keystore can't be opened with its password, or has no key called remap."; exit 1; }
+          echo "::add-mask::$PASS"
+          printf '%s' "$PASS" > "$RUNNER_TEMP/remap-pass"
+          # The build reads its signing details from this file. The password stays out of it.
+          cat > android/app/secure.properties.release <<EOF
+          ext {
+            secretReleaseStoreFile = '$STORE'
+            secretReleaseStorePassword = new File('$RUNNER_TEMP/remap-pass').text
+            secretReleaseKeyAlias = 'remap'
+            secretReleaseKeyPassword = new File('$RUNNER_TEMP/remap-pass').text
+          }
+          EOF
+
+      - name: Build
+        shell: bash
+        working-directory: android
+        env:
+          CMAKE_C_COMPILER_LAUNCHER: ccache
+          CMAKE_CXX_COMPILER_LAUNCHER: ccache
+        run: |
+          set -o pipefail
+          ./gradlew -Parm64 assembleWebRelease 2>&1 | tee /tmp/build.log || {
+            { echo '### Build failed'; echo '```'; tail -n 80 /tmp/build.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          }
+
+      # Stops a release signed with the debug key, whose password is public, or missing its engine.
+      - name: Check the APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp "$(find android/app/build/outputs/apk/web/release -name 'ReMap-*.apk' | head -1)" remap-release.apk
+          TOOLS=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$TOOLS/aapt2" dump badging remap-release.apk | grep -E "^(package|application-label:|native-code)" | tee /tmp/badging
+          grep -q "name='app.remap.maps'" /tmp/badging
+          unzip -l remap-release.apk | grep -q lib/arm64-v8a/liborganicmaps.so
+          WANT=$(keytool -exportcert -keystore "$RUNNER_TEMP/remap-release.jks" -storepass "$(cat "$RUNNER_TEMP/remap-pass")" -alias remap 2>/dev/null | sha256sum | cut -d' ' -f1)
+          GOT=$("$TOOLS/apksigner" verify --print-certs remap-release.apk | grep -m1 'SHA-256 digest' | sed 's/.*: //')
+          echo "Signed with $GOT"
+          [ "$WANT" = "$GOT" ] || { echo "::error::The APK isn't signed with the release key."; exit 1; }
+          ls -l remap-release.apk
+          {
+            cat "$RUNNER_TEMP/notes.md"
+            echo
+            echo "For 64-bit (arm64) phones. Signing certificate SHA-256: \`$GOT\`"
+          } > "$RUNNER_TEMP/release-notes.md"
+
+      - name: Remove the signing key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/remap-release.jks" "$RUNNER_TEMP/remap-pass" android/app/secure.properties.release
+
+      - name: Publish the GitHub release
+        if: ${{ !inputs.test }}
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$TAG" remap-release.apk --title "ReMap ${TAG#v}" --notes-file "$RUNNER_TEMP/release-notes.md" --target "$GITHUB_SHA"

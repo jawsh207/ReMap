@@ -53,10 +53,10 @@ It will output the filename and line number of the crash. If the output is not u
 1. Find the `lldb-server` executable, it should be in your Ndk toolchain.
    `find /path/to/Android/Ndk -name lldb-server`
 2. `adb push /path/to/lldb-server /data/local/tmp/lldb-server`
-3. `adb shell 'cat /data/local/tmp/lldb-server | run-as app.comaps.debug tee /data/data/app.comaps.debug/files/lldb-server >/dev/null'`
-4. `adb shell run-as app.comaps.debug chmod 777 /data/data/app.comaps.debug/files/lldb-server`
+3. `adb shell 'cat /data/local/tmp/lldb-server | run-as app.remap.maps.debug tee /data/data/app.remap.maps.debug/files/lldb-server >/dev/null'`
+4. `adb shell run-as app.remap.maps.debug chmod 777 /data/data/app.remap.maps.debug/files/lldb-server`
 5. `adb forward tcp:10086 tcp:10086`
-6. `adb shell run-as app.comaps.debug /data/data/app.comaps.debug/files/lldb-server platform --listen '*:10086' --server`
+6. `adb shell run-as app.remap.maps.debug /data/data/app.remap.maps.debug/files/lldb-server platform --listen '*:10086' --server`
 7. Launch `lldb` locally and type into the LLDB shell:
    ```
    platform select remote-android
@@ -64,7 +64,7 @@ It will output the filename and line number of the crash. If the output is not u
    process handle -p true -s false -n true SIGSTOP
    process handle -p true -s false -n true SIGBUS
    process handle -p true -s false -n true SIGSEGV
-   platform process attach -n app.comaps.debug
+   platform process attach -n app.remap.maps.debug
    target symbols add -s liborganicmaps.so app/build/intermediates/merged_native_libs/webDebug/mergeWebDebugNativeLibs/out/lib/arm64-v8a/liborganicmaps.so
    b MyClass::MyMethod # or you can use filename:lineno format
    ```

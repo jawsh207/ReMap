@@ -1,0 +1,30 @@
+# The Zapstore listing (zapstore.dev). New releases come from this repository's GitHub releases:
+# Zapstore reads each release's notes and its signed remap-release.apk. The name comes from the APK;
+# the icon is a picture, because Zapstore can't draw the kind of launcher icon ReMap uses. See
+# README › Zapstore.
+repository: https://github.com/jawsh207/ReMap
+release_filter: '^v[0-9]{4}\.[0-9]{2}\.[0-9]{2}-[0-9]+$'
+match: '^remap-release\.apk$'
+
+icon: ./fastlane/metadata/android/en-US/images/icon.png
+summary: Opens Google and Apple Maps links in an offline, private map
+description: |
+  Offline maps from OpenStreetMap that also open the **Google Maps and Apple Maps links** people
+  send you. Links are read on your phone, without asking Google or Apple.
+
+  - Open a shared place, point or address link, and see it on your downloaded map.
+  - Links that only hold a name search your downloaded maps for it.
+  - Google's short links open through your browser, or through a small relay if you turn that on.
+  - **Offline** search and turn-by-turn directions for driving, walking and cycling.
+  - Hiking trails, contour lines, cycle paths, subway maps, bookmarks and track recording.
+  - No ads, no tracking, no account and no Google services.
+
+  To open links from other apps straight in ReMap, turn them on in Settings › Open map links in the
+  app.
+
+  ReMap is a fork of CoMaps, which comes from Organic Maps and MAPS.ME. It isn't made or endorsed by
+  CoMaps, Google or Apple. Map data © OpenStreetMap contributors, downloaded from the CoMaps
+  project's map servers.
+license: Apache-2.0
+website: https://github.com/jawsh207/ReMap
+tags: [maps, navigation, offline, openstreetmap, privacy]
