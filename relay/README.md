@@ -28,13 +28,21 @@ Errors: `400` not a Google Maps short link, `429` too many requests (30 a minute
 ## Option 1: Cloudflare Workers (free, no domain needed)
 
 1. Make a free account at https://dash.cloudflare.com/sign-up.
-2. Either paste the code in the dashboard: **Workers & Pages → Create → Worker**, name it
-   `remap-relay`, deploy, then **Edit code**, replace everything with the contents of
-   `src/resolve.js` (the whole relay is that one file) and deploy.
-3. Or deploy from this folder with Node installed: `npx wrangler login`, then `npx wrangler deploy`.
-4. In the Worker's **Settings → Observability**, check that logs are off.
-5. The relay address is `https://remap-relay.<your-subdomain>.workers.dev`. Test it:
-   `https://remap-relay.<your-subdomain>.workers.dev/health`.
+2. Go to **Workers & Pages** and select **Create application**.
+3. Choose **Start with Hello World!**. Name the Worker `remap-relay` and select **Deploy**.
+4. Select **Edit code**. The editor shows one file, `worker.js`, with the Hello World code.
+   Delete all of it, paste the whole of [`src/resolve.js`](src/resolve.js) in its place
+   (the relay is that one file), and select **Deploy**.
+5. Open `https://remap-relay.<your-subdomain>.workers.dev/health`. It should show `{"ok":true}`.
+   The exact address is on the Worker's page, under **Domains & Routes**.
+6. In the Worker's **Settings → Observability**, turn **Workers Logs** off if it is on.
+
+To update the relay later, repeat step 4 with the new `src/resolve.js`.
+
+Deploying from GitHub instead: choose **Import a repository** in step 3, pick this repository,
+and set the root directory to `relay`. Cloudflare then reads `wrangler.toml` and deploys on every
+push. From a computer with Node, `npx wrangler login` and `npx wrangler deploy` in this folder do the
+same once.
 
 The free plan allows 100,000 requests a day. Before a public release, add a custom domain under
 **Settings → Domains & Routes** so the address can move later without an app update.
