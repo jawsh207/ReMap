@@ -150,18 +150,31 @@ adb shell cmd overlay enable-exclusive --category com.android.internal.systemui.
 grant_all "$PKG"
 # Lets ReMap open the map sites' links, as Settings > Open map links in the app does.
 adb shell pm set-app-links-user-selection --user 0 --package "$PKG" true all
-adb shell am start -W -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -p "$PKG" > /dev/null
-sleep 8
-words
-tap matching "^download$" && sleep 45
-words
-tap matching "^(go to map|continue)$" && sleep 10
+adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 > /dev/null 2>&1
+sleep 10
 words
 
+# Waits up to about two minutes for something to show.
+wait_for() {
+  local i
+  for i in $(seq 1 25); do find_node "$@" > /dev/null && return 0; done
+  echo "::warning title=Screenshots::Gave up waiting for \"$*\"."
+  return 1
+}
+
+# First start: the world overview map, then on to the map itself.
+tap Download && sleep 5
+wait_for matching "^(go to map|menu|search)$"
+words
+tap matching "^go to map$" && sleep 8
+words
+
+# Monaco's map. Its button may say how big it is; on Wi-Fi it can also start by itself.
 CASINO='https://www.google.com/maps/place/Casino+de+Monte-Carlo/@43.7392,7.4276,17z/data=!4m2!3d43.7391!4d7.4278'
 open_link "$CASINO"
 words
-tap matching "^download( map)?( |$)" && sleep 40
+tap matching "^download( map)?( ?\\(.*)?$" && sleep 40
+sleep 20
 words
 open_link "$CASINO"
 words

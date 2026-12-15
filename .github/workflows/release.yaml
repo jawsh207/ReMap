@@ -148,6 +148,7 @@ jobs:
           "$TOOLS/aapt2" dump badging remap-release.apk | grep -E "^(package|application-label:|native-code)" | tee /tmp/badging
           grep -q "name='app.remap.maps'" /tmp/badging
           unzip -l remap-release.apk | grep -q lib/arm64-v8a/liborganicmaps.so
+          grep -qx "native-code: 'arm64-v8a'" /tmp/badging || { echo "::error::The APK has libraries for processors the map engine isn't built for."; exit 1; }
           WANT=$(keytool -exportcert -keystore "$RUNNER_TEMP/remap-release.jks" -storepass "$(cat "$RUNNER_TEMP/remap-pass")" -alias remap 2>/dev/null | sha256sum | cut -d' ' -f1)
           GOT=$("$TOOLS/apksigner" verify --print-certs remap-release.apk | grep -m1 'SHA-256 digest' | sed 's/.*: //')
           echo "Signed with $GOT"

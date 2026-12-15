@@ -116,6 +116,14 @@ android {
         targetSdk = providers.gradleProperty("propTargetSdkVersion").get().toInt()
         base.archivesName = "${appName.replace(" ", "")}-${defaultConfig.versionCode!!}"
         ndk.debugSymbolLevel = "full"
+        // A build for one processor only (-Parm64 or -Px86_64, as the releases and screenshots are)
+        // keeps only that one's libraries. Otherwise small helper libraries for the others stay in,
+        // and phones that the map engine wasn't built for would install the app and crash.
+        val wantedAbis = mapOf(
+            "arm64" to "arm64-v8a", "arm64-v8a" to "arm64-v8a", "arm32" to "armeabi-v7a",
+            "armeabi-v7a" to "armeabi-v7a", "x86" to "x86", "x86_64" to "x86_64", "x64" to "x86_64",
+        ).filterKeys { project.hasProperty(it) }.values.toSet()
+        if (wantedAbis.isNotEmpty() && !project.hasProperty("splitApk")) ndk.abiFilters.addAll(wantedAbis)
         buildConfigField("String", "REVIEW_URL", "\"\"")
         // Non-release variants append this git identifier to the About page version.
         buildConfigField("String", "GIT_HASH", "\"\"")
