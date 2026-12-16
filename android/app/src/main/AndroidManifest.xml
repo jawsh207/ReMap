@@ -73,6 +73,11 @@
       <action android:name="android.intent.action.PICK" />
       <data android:mimeType="vnd.android.cursor.dir/postal-address_v2" />
     </intent>
+    <!-- From the Android Auto library; see the note about Android Auto below. -->
+    <provider
+        android:name="androidx.car.app.connection.provider"
+        android:authorities="androidx.car.app.connection"
+        tools:node="remove" />
   </queries>
 
   <!-- "android:resizeableActivity" allows free-form and split-screen modes -->
@@ -583,7 +588,17 @@
 
     <!-- Android Auto is switched off: it needs Google Play services on the phone. CoMaps declares
          its CarAppService, two androidx.car.app permissions and the car meta-data in this file; the
-         code behind them (app/organicmaps/car) is kept, unused, so CoMaps' updates merge easily. -->
+         code behind them (app/organicmaps/car) is kept, unused, so CoMaps' updates merge easily. The
+         library adds these entries by itself, so they are taken out again here. -->
+    <service
+        android:name="androidx.car.app.CarAppMetadataHolderService"
+        tools:node="remove" />
+    <activity
+        android:name="androidx.car.app.CarAppPermissionActivity"
+        tools:node="remove" />
+    <receiver
+        android:name="androidx.car.app.notification.CarAppNotificationBroadcastReceiver"
+        tools:node="remove" />
 
     <service
         android:name=".routing.NavigationService"
