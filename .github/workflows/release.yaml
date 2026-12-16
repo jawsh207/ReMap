@@ -152,6 +152,11 @@ jobs:
               exit 1
             fi
           done
+          "$TOOLS/aapt2" dump xmltree --file AndroidManifest.xml remap-release.apk > /tmp/manifest.txt
+          if grep -E 'com\.google\.android\.(gms|projection)|androidx\.car\.app' /tmp/manifest.txt; then
+            echo "::error::The manifest names Google Play services or Android Auto (the lines above)."
+            exit 1
+          fi
           WANT=$(keytool -exportcert -keystore "$RUNNER_TEMP/remap-release.jks" -storepass "$(cat "$RUNNER_TEMP/remap-pass")" -alias remap 2>/dev/null | sha256sum | cut -d' ' -f1)
           GOT=$("$TOOLS/apksigner" verify --print-certs remap-release.apk | grep -m1 'SHA-256 digest' | sed 's/.*: //')
           echo "Signed with $GOT"

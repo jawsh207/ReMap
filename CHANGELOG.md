@@ -5,6 +5,7 @@ What changed in each ReMap release, newest first. Each section becomes that rele
 ## 0.1.1
 
 - Removed a leftover library for reaching Google Play services. ReMap never used it to find your location, but app scanners could report it. Location works as before, from Android itself.
+- Android Auto is switched off. It needs Google Play services on the phone, and generally only accepts apps installed from Google Play.
 
 ## 0.1.0
 
