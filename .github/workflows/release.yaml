@@ -145,8 +145,9 @@ jobs:
           unzip -l remap-release.apk | grep -q lib/arm64-v8a/liborganicmaps.so
           grep -qx "native-code: 'arm64-v8a'" /tmp/badging || { echo "::error::The APK has libraries for processors the map engine isn't built for."; exit 1; }
           # ReMap promises no Google services, so a dependency must not bring their library back.
+          # (Not grep -q: it stops reading early, which pipefail would count as no match.)
           for dex in $(unzip -Z1 remap-release.apk 'classes*.dex'); do
-            if unzip -p remap-release.apk "$dex" | grep -aqE 'Lcom/google/(android/gms|firebase)/'; then
+            if unzip -p remap-release.apk "$dex" | grep -aE 'Lcom/google/(android/gms|firebase)/' > /dev/null; then
               echo "::error::The APK contains Google Play services or Firebase code."
               exit 1
             fi
