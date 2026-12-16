@@ -77,6 +77,7 @@
     <provider
         android:name="androidx.car.app.connection.provider"
         android:authorities="androidx.car.app.connection"
+        tools:ignore="MissingClass"
         tools:node="remove" />
   </queries>
 

@@ -152,6 +152,8 @@ grant_all "$PKG"
 adb shell pm set-app-links-user-selection --user 0 --package "$PKG" true all
 adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 > /dev/null 2>&1
 sleep 10
+# The emulator's own home screen sometimes freezes while starting; its dialog would cover the app.
+for _ in 1 2 3; do find_node Wait > /dev/null || break; tap Wait; sleep 8; done
 words
 
 # Waits up to about two minutes for something to show.
