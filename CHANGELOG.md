@@ -2,6 +2,10 @@
 
 What changed in each ReMap release, newest first. Each section becomes that release's notes.
 
+## 0.1.1
+
+- Removed a leftover library for reaching Google Play services. ReMap never used it to find your location, but app scanners could report it. Location works as before, from Android itself.
+
 ## 0.1.0
 
 The first release.

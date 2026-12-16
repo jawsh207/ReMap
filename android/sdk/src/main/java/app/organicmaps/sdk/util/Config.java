@@ -33,7 +33,6 @@ public final class Config
 
   private static final String KEY_DOWNLOADER_AUTO = "AutoDownloadEnabled";
   private static final String KEY_PREF_ZOOM_BUTTONS = "ZoomButtonsEnabled";
-  private static final String KEY_PREF_USE_GS = "UseGoogleServices";
 
   private static final String KEY_MISC_DISCLAIMER_ACCEPTED = "IsDisclaimerApproved";
   private static final String KEY_MISC_TTS_MESSAGE_DELIVERED = "TtsMessageDelivered";
@@ -212,12 +211,6 @@ public final class Config
   public static void setShowOnLockScreenEnabled(boolean enabled)
   {
     setBool(KEY_MISC_SHOW_ON_LOCK_SCREEN, enabled);
-  }
-
-  public static boolean useGoogleServices()
-  {
-    // ReMap is meant to work without Google services, so this stays off for good.
-    return false;
   }
 
   public static boolean isRoutingDisclaimerAccepted()

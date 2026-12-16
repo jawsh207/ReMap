@@ -8,7 +8,6 @@ jetbrainsKotlinBom = "2.4.21"
 androidGradlePlugin = "9.4.1"
 androidToolsDesugar = "2.1.5"
 tripletPlayPublisher = "4.1.1"
-microgServicesLocation = "0.3.14.250932"
 appDevNextAndroidChart = "3.1.0.31" # 4.x requires minSDK 23
 dependencyUpdatesPlugin = "0.66.0"
 
@@ -45,7 +44,6 @@ jetbrains-kotlin-bom = { module = "org.jetbrains.kotlin:kotlin-bom", version.ref
 android-tools-desugar = { module = "com.android.tools:desugar_jdk_libs", version.ref = "androidToolsDesugar" }
 triplet-play-publisher = { module = "com.github.triplet.gradle:play-publisher", version.ref = "tripletPlayPublisher" }
 appdevnext-androidchart = { module = "com.github.AppDevNext:AndroidChart", version.ref = "appDevNextAndroidChart" }
-microg-services-location = { module = "org.microg.gms:play-services-location", version.ref = "microgServicesLocation" }
 
 # Testing
 junit = { module = "junit:junit", version.ref = "jUnit" }

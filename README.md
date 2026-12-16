@@ -81,7 +81,8 @@ code; the place behind it is known only to Google's servers. The app itself neve
 
 - Its own app ID, `app.remap.maps`, so it installs beside CoMaps.
 - The ReMap name, icons (including the Android 13 themed icon) and store listings.
-- No Google services: the option to use Google Play location services is gone for good.
+- No Google services: location always comes from Android itself, and the library CoMaps uses to reach
+  Google Play services (microG's) isn't in the app.
 - A privacy policy in the app (Settings → Privacy, and About), in [data/privacy.html](data/privacy.html).
 - "Report a bug" opens a new GitHub issue with the app version, Android version, device and
   language filled in. After a crash, the logs go into a zip file that the user can share.

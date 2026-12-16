@@ -406,19 +406,6 @@ dependencies {
     implementation(project(":sdk"))
     coreLibraryDesugaring(libs.android.tools.desugar)
 
-    // Google Play Location Services
-    // TODO(@pastk): enabled via microG in all flavors,
-    // so move google/java/app/organicmaps/location/* into main/ and remove symlinks.
-    //
-    // Please add symlinks to google/java/app/organicmaps/location for each new gms-enabled flavor below:
-    // ```
-    // mkdir -p src/$flavor/java/app/organicmaps/
-    // ln -sf ../../../../google/java/app/organicmaps/location src/$flavor/java/app/organicmaps/
-    // ls -la src/$flavor/java/app/organicmaps/location/GoogleFusedLocationProvider.java
-    // ```
-    //
-    // microG project's FOSS re-implementation of the proprietary libs.google.services.location
-    implementation(libs.microg.services.location)
     implementation(composeBom)
     implementation(libs.androidx.core)
     implementation(libs.androidx.core.ktx)
