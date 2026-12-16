@@ -592,6 +592,7 @@
          library adds these entries by itself, so they are taken out again here. -->
     <service
         android:name="androidx.car.app.CarAppMetadataHolderService"
+        tools:ignore="Instantiatable"
         tools:node="remove" />
     <activity
         android:name="androidx.car.app.CarAppPermissionActivity"
