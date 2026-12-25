@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-  <!-- Background of the Remap launcher icon. Matches the tile colour of
-       docs/badges/icon-dark.png; the foreground is cut from that file. -->
-  <color name="bg_app_icon_remap">#222632</color>
-</resources>

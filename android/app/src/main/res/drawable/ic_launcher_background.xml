@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Adaptive icon background, light theme. It fills the whole 108dp layer with the
+  tile colours of docs/badges/icon-light.png and has no corners or shadow of its
+  own: the launcher cuts the shape.
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+  <gradient
+      android:angle="270"
+      android:startColor="#F8F9FD"
+      android:endColor="#ECEFF4"
+      android:type="linear"/>
+</shape>
